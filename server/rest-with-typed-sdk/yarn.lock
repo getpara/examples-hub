@@ -201,11 +201,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/rest-sdk@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/rest-sdk@npm:3.30.0"
+"@getpara/rest-sdk@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/rest-sdk@npm:3.31.0"
   dependencies:
-    "@getpara/shared": "npm:^1.46.0"
+    "@getpara/shared": "npm:^1.47.0"
   peerDependencies:
     "@solana/addresses": ^2.2.1
     "@solana/keys": ^2.2.1
@@ -226,11 +226,11 @@ __metadata:
       optional: true
     viem:
       optional: true
-  checksum: 10c0/025c78803fd214892e4131a9619b42952bf0ca8a67af62dea06b2df73f9b0ab4c7b12483d7028e09b9ae5aea2d01455081f4ff75f4b4dc66a8e1fb4734ab7649
+  checksum: 10c0/5a5e7a59a987049c68634c80ca9808c6dc8e0ed60f715434654c98a7f10d26c26bc00a9c9153a9c5de9c231b0881e9b93a5ec32b14cab2ddab6d85e26250c42e
   languageName: node
   linkType: hard
 
-"@getpara/shared@npm:^1.46.0":
+"@getpara/shared@npm:^1.47.0":
   version: 1.47.0
   resolution: "@getpara/shared@npm:1.47.0"
   dependencies:
@@ -889,7 +889,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "rest-with-typed-sdk@workspace:."
   dependencies:
-    "@getpara/rest-sdk": "npm:3.30.0"
+    "@getpara/rest-sdk": "npm:3.31.0"
     "@solana/addresses": "npm:^2.2.1"
     "@solana/keys": "npm:^2.2.1"
     "@solana/signers": "npm:^2.2.1"

@@ -499,13 +499,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/core-sdk@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/core-sdk@npm:3.30.0"
+"@getpara/core-sdk@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/core-sdk@npm:3.31.0"
   dependencies:
     "@celo/utils": "npm:^8.0.2"
-    "@getpara/shared": "npm:^1.46.0"
-    "@getpara/user-management-client": "npm:3.30.0"
+    "@getpara/shared": "npm:^1.47.0"
+    "@getpara/user-management-client": "npm:3.31.0"
     "@noble/curves": "npm:^1.9.7"
     "@noble/hashes": "npm:^1.5.0"
     "@opentelemetry/api": "npm:^1.9.1"
@@ -526,26 +526,26 @@ __metadata:
     node-forge: "npm:^1.4.0"
     uuid: "npm:^11.1.1"
     xstate: "npm:^5.24.0"
-  checksum: 10c0/acb543d2d6d48620857bc14c1f535ee620b311de1b65c20968c35f8736f2a8e8ce55790044f246674f7e48f6718b142ec49446aa36b14210525ec3122f0ddfbf
+  checksum: 10c0/55ef7c14092c98688d68071cee6c9f6ef5d1aea25650392a6e45833428a899fd2c43457dabe052b6d99b6b5c56769d4f7560510fa61ce633ea1357e532949b63
   languageName: node
   linkType: hard
 
-"@getpara/react-common@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/react-common@npm:3.30.0"
+"@getpara/react-common@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/react-common@npm:3.31.0"
   dependencies:
-    "@getpara/user-management-client": "npm:3.30.0"
-    "@getpara/web-sdk": "npm:3.30.0"
+    "@getpara/user-management-client": "npm:3.31.0"
+    "@getpara/web-sdk": "npm:3.31.0"
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/30e008e3757bf9e8354c6934366266f2344d53a672c1bc153614a12cfc7ab487a3e1d5e071103029b7d48506de2a1cdc22c7de834fdaf775c8e3d3a85d52447c
+  checksum: 10c0/246bef16aecac00a72eb5c604f0b1246e4502d355cdd9c6d70607b336fdb1568a993e9839bbc084bba61ef8cba5bf20e75be4fc62f8b168c48e9d03c5ddcc91b
   languageName: node
   linkType: hard
 
-"@getpara/react-component-library@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/react-component-library@npm:3.30.0"
+"@getpara/react-component-library@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/react-component-library@npm:3.31.0"
   dependencies:
     "@radix-ui/react-avatar": "npm:^1.1.2"
     "@radix-ui/react-checkbox": "npm:^1.3.3"
@@ -583,15 +583,15 @@ __metadata:
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/dbbaaf0782a2002bec8065749f965b922c686ffe96b44acc1538cbf53ab28a736ad6da9606382651c299cde3f60c83e4553ac8ae6dd805758d818dbaba5ddba9
+  checksum: 10c0/bf9980b3446159ec068ac86c73e047e58cb95e8f3f3597501b184302b6d6e348c3cbe99b1ee038976e5ad53ff3189ed5632ef8f3518fd41a646194e24bb4f975
   languageName: node
   linkType: hard
 
-"@getpara/react-core@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/react-core@npm:3.30.0"
+"@getpara/react-core@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/react-core@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
     zustand: "npm:^5.0.0"
   peerDependencies:
     "@cosmjs/amino": ">=0.32.4"
@@ -663,21 +663,21 @@ __metadata:
       optional: true
     viem:
       optional: true
-  checksum: 10c0/59ec5d6e2e0cdbf440b74d158aee43640c0b44d843e3bbcba136513abc2c89436aef08cdfa934d5f429e5b51962921cac525bfd9fb62a692b34e0e3ad6d665cf
+  checksum: 10c0/ac10539bb90509b0168bfa85e40db1224cc5c1b0a78a1f6f28909adea9c08642497fd78bc87fad2117f5bb4c5ca7b1b0e7b22ac96d955d6209768c90ae9daa90
   languageName: node
   linkType: hard
 
-"@getpara/react-sdk-lite@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/react-sdk-lite@npm:3.30.0"
+"@getpara/react-sdk-lite@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/react-sdk-lite@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
-    "@getpara/react-common": "npm:3.30.0"
-    "@getpara/react-component-library": "npm:3.30.0"
-    "@getpara/react-core": "npm:3.30.0"
-    "@getpara/shared": "npm:^1.46.0"
-    "@getpara/user-management-client": "npm:3.30.0"
-    "@getpara/web-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
+    "@getpara/react-common": "npm:3.31.0"
+    "@getpara/react-component-library": "npm:3.31.0"
+    "@getpara/react-core": "npm:3.31.0"
+    "@getpara/shared": "npm:^1.47.0"
+    "@getpara/user-management-client": "npm:3.31.0"
+    "@getpara/web-sdk": "npm:3.31.0"
     "@opentelemetry/api": "npm:^1.9.1"
     date-fns: "npm:^3.6.0"
     detect-browser: "npm:^5.3.0"
@@ -767,11 +767,11 @@ __metadata:
       optional: true
   bin:
     setup-para: dist/cli/cli.mjs
-  checksum: 10c0/c3ef7900fec0bd18296c28b3b7d9e7e155b45a37344961a45d7e6b1a1726d56175e8031948cf72eafd47ef2ac09bc236144bb47eb3ce0546f9407aaec4275127
+  checksum: 10c0/2290a2aa685c146d71e3292631c637d8e955ca520043cbe9607ca05f1214fdbc9dd2d6338e76ff2f51568f83d4d7afe3c35c6b1b9c1853d4e3bcab86b3d4cd2e
   languageName: node
   linkType: hard
 
-"@getpara/shared@npm:^1.46.0":
+"@getpara/shared@npm:^1.47.0":
   version: 1.47.0
   resolution: "@getpara/shared@npm:1.47.0"
   dependencies:
@@ -780,11 +780,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/solana-signers-v2-integration@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/solana-signers-v2-integration@npm:3.30.0"
+"@getpara/solana-signers-v2-integration@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/solana-signers-v2-integration@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
     "@solana/addresses": "npm:^2.2.1"
     "@solana/keys": "npm:^2.2.1"
     "@solana/rpc-api": "npm:^2.2.1"
@@ -792,16 +792,16 @@ __metadata:
     "@solana/signers": "npm:^2.2.1"
     "@solana/transactions": "npm:^2.2.1"
     bs58: "npm:^6.0.0"
-  checksum: 10c0/fe1923371a65973fea5f68b67acbbaa6bca5c2e27f28a4d51ba2c923d20ace6e57cb515dd5d45faf163834f8042b85e67d57781e64c6d2a78e1d294b8b89ab52
+  checksum: 10c0/5ca933feb7d3421f6d51eefed7047d4060bc90b6b24ed3fa6dff0c0182cdf86f4eba6da8e237791d55664a683347ed09f99574573a3335c75fdd24f69de58c56
   languageName: node
   linkType: hard
 
-"@getpara/solana-wallet-connectors@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/solana-wallet-connectors@npm:3.30.0"
+"@getpara/solana-wallet-connectors@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/solana-wallet-connectors@npm:3.31.0"
   dependencies:
-    "@getpara/react-common": "npm:3.30.0"
-    "@getpara/web-sdk": "npm:3.30.0"
+    "@getpara/react-common": "npm:3.31.0"
+    "@getpara/web-sdk": "npm:3.31.0"
     "@solana/signers": "npm:^2.2.1"
     bs58: "npm:^6.0.0"
   peerDependencies:
@@ -816,29 +816,29 @@ __metadata:
   peerDependenciesMeta:
     "@farcaster/mini-app-solana":
       optional: true
-  checksum: 10c0/0b924c4d4c5adbb92ccc4ebff3f45aaffacdf26af3d4d59426f83fa41fdc7aad23cdccfefefb7331eaeddacc53c7982985a33499fc694696e1b0ac4cc6b16e7c
+  checksum: 10c0/2a899065cf11319541c6ccd26e3410f2a643f6c82239cb12d4b7cbe3a37f5fdb12b37f499d39249aa170a391d37730ce87be28545adfbdc39391d30a73edb0b0
   languageName: node
   linkType: hard
 
-"@getpara/user-management-client@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/user-management-client@npm:3.30.0"
+"@getpara/user-management-client@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/user-management-client@npm:3.31.0"
   dependencies:
-    "@getpara/shared": "npm:^1.46.0"
+    "@getpara/shared": "npm:^1.47.0"
     "@opentelemetry/api": "npm:^1.9.1"
     axios: "npm:^1.8.4"
     axios-retry: "npm:^4.5.0"
     libphonenumber-js: "npm:^1.11.7"
-  checksum: 10c0/3d61b7c5d932f81bc007f7b50c38340b890ee02c48ff737ec86a6ae60131bade06cfc6423332f4bd0f64eaf74d19fff180825579feed2e3848ec6ef1e825b6cb
+  checksum: 10c0/a5c995875f9bfdcd98ffbec97233db37340d4d9c52c5bc4b61f3bc27df93892ad7ba3ad44009dbb4dd2b5475ba804994cf884f110023a61afda177b0651e5f41
   languageName: node
   linkType: hard
 
-"@getpara/web-sdk@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/web-sdk@npm:3.30.0"
+"@getpara/web-sdk@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/web-sdk@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
-    "@getpara/user-management-client": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
+    "@getpara/user-management-client": "npm:3.31.0"
     "@opentelemetry/api": "npm:^1.9.1"
     "@scure/base": "npm:^1.2.6"
     buffer: "npm:6.0.3"
@@ -846,7 +846,7 @@ __metadata:
     node-forge: "npm:^1.4.0"
     ua-parser-js: "npm:^2.0.2"
     uuid: "npm:^11.1.1"
-  checksum: 10c0/85c8c81e389cdec1ad0567397e66a7ad32998fd05bb692d13ee7cccdc3ff118ffd10c7eb3d6ddcd6085762f8c01e8a8bbbfe2cf123346308279a36c31291a4f1
+  checksum: 10c0/899350bd4dcef99007dfd5783a3a4bbd2d631d0bfc73d774cf30be02dafd945eebcc8714dc859dfb4e3dd4192843c1a1c8c3e9ce9a15732646da736c79302931
   languageName: node
   linkType: hard
 
@@ -8923,9 +8923,9 @@ __metadata:
   resolution: "signer-solana-signers-v2@workspace:."
   dependencies:
     "@eslint/js": "npm:10.0.1"
-    "@getpara/react-sdk-lite": "npm:3.30.0"
-    "@getpara/solana-signers-v2-integration": "npm:3.30.0"
-    "@getpara/solana-wallet-connectors": "npm:3.30.0"
+    "@getpara/react-sdk-lite": "npm:3.31.0"
+    "@getpara/solana-signers-v2-integration": "npm:3.31.0"
+    "@getpara/solana-wallet-connectors": "npm:3.31.0"
     "@solana-mobile/wallet-adapter-mobile": "npm:2.2.9"
     "@solana-program/system": "npm:0.7.0"
     "@solana/addresses": "npm:2.3.0"

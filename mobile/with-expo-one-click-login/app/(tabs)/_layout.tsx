@@ -25,6 +25,13 @@ export default function TabsLayout() {
           headerBackTitle: 'Back',
         }}
       />
+      <Stack.Screen
+        name="on-ramp"
+        options={{
+          title: 'Fund & Withdraw',
+          headerBackTitle: 'Back',
+        }}
+      />
     </Stack>
   );
 }
