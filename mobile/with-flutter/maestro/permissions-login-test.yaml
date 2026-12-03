@@ -60,15 +60,6 @@ appId: com.usecapsule.example.flutter
     commands:
       - tapOn: "Just once"
       - waitForAnimationToEnd
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      # Chrome Custom Tabs can stay visually on top after the custom-scheme
-      # callback succeeds. Close it so Maestro targets the running app again.
-      - tapOn:
-          point: "6%,9%"
-      - waitForAnimationToEnd
 
 # Wait for wallets screen
 - waitForAnimationToEnd

@@ -84,6 +84,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A20000000000000000000001 /* Signing */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Signing; sourceTree = "<group>"; };
 		A20000000000000000000002 /* Configuration */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Configuration; sourceTree = "<group>"; };
+		A20000000000000000000003 /* Balance */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Balance; sourceTree = "<group>"; };
 		A10000000000000000000002 /* exampleTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = exampleTests; sourceTree = "<group>"; };
 		8FE93AA82D80F58C00CE018E /* exampleUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = exampleUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -215,6 +216,7 @@
 				8F5D7E372E203463001C77C6 /* Config.xcconfig */,
 				8FE94DE12DA9AC1E009CBD28 /* App */,
 				A20000000000000000000002 /* Configuration */,
+				A20000000000000000000003 /* Balance */,
 				A20000000000000000000001 /* Signing */,
 				8FA0077C2D56ECC9009EF0C3 /* Auth */,
 				8FA0077D2D56ECDA009EF0C3 /* Wallet */,
@@ -256,6 +258,7 @@
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000002 /* exampleTests */,
 				A20000000000000000000002 /* Configuration */,
+				A20000000000000000000003 /* Balance */,
 				A20000000000000000000001 /* Signing */,
 			);
 			name = exampleTests;
@@ -303,6 +306,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				A20000000000000000000002 /* Configuration */,
+				A20000000000000000000003 /* Balance */,
 				A20000000000000000000001 /* Signing */,
 			);
 			name = example;

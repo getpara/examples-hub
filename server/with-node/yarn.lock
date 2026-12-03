@@ -1598,13 +1598,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/core-sdk@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/core-sdk@npm:3.30.0"
+"@getpara/core-sdk@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/core-sdk@npm:3.31.0"
   dependencies:
     "@celo/utils": "npm:^8.0.2"
-    "@getpara/shared": "npm:^1.46.0"
-    "@getpara/user-management-client": "npm:3.30.0"
+    "@getpara/shared": "npm:^1.47.0"
+    "@getpara/user-management-client": "npm:3.31.0"
     "@noble/curves": "npm:^1.9.7"
     "@noble/hashes": "npm:^1.5.0"
     "@opentelemetry/api": "npm:^1.9.1"
@@ -1625,51 +1625,51 @@ __metadata:
     node-forge: "npm:^1.4.0"
     uuid: "npm:^11.1.1"
     xstate: "npm:^5.24.0"
-  checksum: 10c0/acb543d2d6d48620857bc14c1f535ee620b311de1b65c20968c35f8736f2a8e8ce55790044f246674f7e48f6718b142ec49446aa36b14210525ec3122f0ddfbf
+  checksum: 10c0/55ef7c14092c98688d68071cee6c9f6ef5d1aea25650392a6e45833428a899fd2c43457dabe052b6d99b6b5c56769d4f7560510fa61ce633ea1357e532949b63
   languageName: node
   linkType: hard
 
-"@getpara/cosmjs-v0-integration@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/cosmjs-v0-integration@npm:3.30.0"
+"@getpara/cosmjs-v0-integration@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/cosmjs-v0-integration@npm:3.31.0"
   dependencies:
     "@cosmjs/amino": "npm:>=0.32.4"
     "@cosmjs/crypto": "npm:>=0.32.4"
     "@cosmjs/proto-signing": "npm:>=0.32.4"
     "@cosmjs/stargate": "npm:>=0.32.4"
-    "@getpara/core-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
     cosmjs-types: "npm:>=0.9.0"
-  checksum: 10c0/e5ab77efe7c75e47c9850dae256c908f4ecf4d206c06aa69fcf000d52dc310da3c0bd7de3834b597906f2750baf26b06fe2ba154df9f59049fe9de29a933bc07
+  checksum: 10c0/706745ae89738db739481246bf0d83b03c12d45531e122f64a077f36a456f7d9de83d4766c72b2d85a9b8879d1e1195b1b745c3932ab4e7c9fd883db5108d222
   languageName: node
   linkType: hard
 
-"@getpara/ethers-v6-integration@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/ethers-v6-integration@npm:3.30.0"
+"@getpara/ethers-v6-integration@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/ethers-v6-integration@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
   peerDependencies:
     ethers: ^6.13.5
-  checksum: 10c0/175559bf5db5728f9f9c0d1bf3ff09540c90f8e7c477458469ad35709c7a915d184e8bf0bcb701eb79916c218971d47ff8656dc1a4541bdf53eb70ba6969a616
+  checksum: 10c0/f4721da4f1cb468c1b679e4ef68dc8e739b04fb0c5caeab11a70fecca2cd3b0b5b69aebebb07c17daa63712ec9e4a1a3b6c574bd57d430dc86a790674537bb4a
   languageName: node
   linkType: hard
 
-"@getpara/server-sdk@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/server-sdk@npm:3.30.0"
+"@getpara/server-sdk@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/server-sdk@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
-    "@getpara/user-management-client": "npm:3.30.0"
-    "@getpara/viem-v2-integration": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
+    "@getpara/user-management-client": "npm:3.31.0"
+    "@getpara/viem-v2-integration": "npm:3.31.0"
     axios: "npm:^1.8.4"
     uuid: "npm:^11.1.1"
     viem: "npm:^2.39.0"
     ws: "npm:^8.21.0"
-  checksum: 10c0/77cc9ed1762c2ef33a6dfc73de15f0008457ec2bafcdd5b829a22a16b49d0d64c4cf7b04b2508e53201e13f091f2b4fcac4754e3f2ebe4ad1c765a6d3a18fa9c
+  checksum: 10c0/5344dc063d4b26f891f3a555c87291be13a14a2dda9179fbe16cf212941edd196536404e7f19b3ee48f5dbbc3867f0f512718309ecf10013e3c515a15f758c80
   languageName: node
   linkType: hard
 
-"@getpara/shared@npm:^1.46.0":
+"@getpara/shared@npm:^1.47.0":
   version: 1.47.0
   resolution: "@getpara/shared@npm:1.47.0"
   dependencies:
@@ -1678,39 +1678,39 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/solana-web3.js-v1-integration@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/solana-web3.js-v1-integration@npm:3.30.0"
+"@getpara/solana-web3.js-v1-integration@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/solana-web3.js-v1-integration@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
     bs58: "npm:^6.0.0"
   peerDependencies:
     "@solana/web3.js": ^1.98.0
-  checksum: 10c0/f5f020b4f40a8fb27258cfce4753766616e0e10c953faffa5096958267492bd35d11f2a922d030a82137d20fc7b2f4e2647078b8089cd5f8078b0f19161896e8
+  checksum: 10c0/a1765a3f7ff156e588105aa020378208bd464897f420903b32a444093da028ea7fd7dacab9fa554d091d893789b566a77bf306e559cc2c874937c497bc63bf79
   languageName: node
   linkType: hard
 
-"@getpara/user-management-client@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/user-management-client@npm:3.30.0"
+"@getpara/user-management-client@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/user-management-client@npm:3.31.0"
   dependencies:
-    "@getpara/shared": "npm:^1.46.0"
+    "@getpara/shared": "npm:^1.47.0"
     "@opentelemetry/api": "npm:^1.9.1"
     axios: "npm:^1.8.4"
     axios-retry: "npm:^4.5.0"
     libphonenumber-js: "npm:^1.11.7"
-  checksum: 10c0/3d61b7c5d932f81bc007f7b50c38340b890ee02c48ff737ec86a6ae60131bade06cfc6423332f4bd0f64eaf74d19fff180825579feed2e3848ec6ef1e825b6cb
+  checksum: 10c0/a5c995875f9bfdcd98ffbec97233db37340d4d9c52c5bc4b61f3bc27df93892ad7ba3ad44009dbb4dd2b5475ba804994cf884f110023a61afda177b0651e5f41
   languageName: node
   linkType: hard
 
-"@getpara/viem-v2-integration@npm:3.30.0":
-  version: 3.30.0
-  resolution: "@getpara/viem-v2-integration@npm:3.30.0"
+"@getpara/viem-v2-integration@npm:3.31.0":
+  version: 3.31.0
+  resolution: "@getpara/viem-v2-integration@npm:3.31.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
   peerDependencies:
     viem: ^2.10.0
-  checksum: 10c0/ff3c9df7e50943b4451072c6130b496cbb60ee6e516745917d0d8f6eec9a2d20f8e0e956de905dcc434d06d7001ad97ae30d3d33428605bf6215ebe1ee48e032
+  checksum: 10c0/51a8a44fa7ded3099b4d1ba490f3ff31cc5d901848b485edb9c9a01ff3926e018a99f1e569bc934532c81a9117bd0937b5e43641b0be0d78addbd2e03af71057
   languageName: node
   linkType: hard
 
@@ -9175,12 +9175,12 @@ __metadata:
     "@account-kit/smart-contracts": "npm:4.81.3"
     "@cosmjs/stargate": "npm:0.34.0"
     "@eslint/js": "npm:^9.29.0"
-    "@getpara/core-sdk": "npm:3.30.0"
-    "@getpara/cosmjs-v0-integration": "npm:3.30.0"
-    "@getpara/ethers-v6-integration": "npm:3.30.0"
-    "@getpara/server-sdk": "npm:3.30.0"
-    "@getpara/solana-web3.js-v1-integration": "npm:3.30.0"
-    "@getpara/viem-v2-integration": "npm:3.30.0"
+    "@getpara/core-sdk": "npm:3.31.0"
+    "@getpara/cosmjs-v0-integration": "npm:3.31.0"
+    "@getpara/ethers-v6-integration": "npm:3.31.0"
+    "@getpara/server-sdk": "npm:3.31.0"
+    "@getpara/solana-web3.js-v1-integration": "npm:3.31.0"
+    "@getpara/viem-v2-integration": "npm:3.31.0"
     "@solana/web3.js": "npm:1.98.2"
     "@types/crypto-js": "npm:^4.2.2"
     "@types/express": "npm:^4.17.17"

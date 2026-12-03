@@ -6,11 +6,15 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 
+        <!-- No android:taskAffinity here: flutter_web_auth_2's CallbackActivity
+             must share MainActivity's task so the sign-in callback brings the
+             app back to the foreground. With taskAffinity="" the callback
+             opens in a task of its own, and when it finishes Android shows the
+             Chrome Custom Tab again, leaving the app in the background. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:taskAffinity=""
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"

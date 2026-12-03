@@ -5,7 +5,12 @@ import { useRouter } from 'expo-router';
 import { useState, useCallback, useEffect } from 'react';
 
 import { WalletCard, Button } from '@/components/ui';
-import { useWallet, useLogout, useIsFullyLoggedIn, useSignMessage } from '@getpara/react-native-wallet';
+import {
+  useWallet,
+  useLogout,
+  useIsFullyLoggedIn,
+  useSignMessage,
+} from '@getpara/react-native-wallet';
 import { useViemClient } from '@/hooks/useViemClient';
 
 export default function HomeScreen() {
@@ -69,6 +74,10 @@ export default function HomeScreen() {
     router.push('/(tabs)/account');
   };
 
+  const handleOnRamp = () => {
+    router.push('/(tabs)/on-ramp');
+  };
+
   const handleSign = async () => {
     setSignature(null);
     if (!wallet?.id) return;
@@ -123,6 +132,13 @@ export default function HomeScreen() {
         )}
 
         <View className="mt-6 gap-3">
+          <Button
+            title="Fund &amp; Withdraw (Ramps)"
+            testID="on-ramp-button"
+            variant="secondary"
+            onPress={handleOnRamp}
+            icon={<Ionicons name="card-outline" size={20} color="#374151" />}
+          />
           <Button
             title="Smart Account (AA)"
             testID="smart-account-button"

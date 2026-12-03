@@ -16,6 +16,7 @@ struct SolanaWalletView: View {
     @State private var isFetching = false
     @State private var isLoading = false
     @State private var balance: String?
+    @State private var balanceUnavailable = false
     
     // Solana RPC URL (devnet for testing)
     private let rpcUrl = "https://api.devnet.solana.com"
@@ -31,7 +32,15 @@ struct SolanaWalletView: View {
         }
     }
 
-    private func fetchBalance() {
+    /// True when the SOL balance is known and zero or very low.
+    private var needsFunding: Bool {
+        guard let balanceString = balance,
+              let balanceDouble = Double(balanceString.replacingOccurrences(of: " SOL", with: ""))
+        else { return false }
+        return balanceDouble < 0.001
+    }
+
+    private func fetchBalance(trigger: BalanceFetchTrigger) {
         Task {
             do {
                 // Using unified getBalance API with RPC URL
@@ -52,8 +61,17 @@ struct SolanaWalletView: View {
                 } else {
                     balance = balanceString // Use as-is if parsing fails
                 }
+                balanceUnavailable = false
             } catch {
-                result = ("Error", "Failed to fetch balance: \(error.localizedDescription)")
+                // Drop the old value so the card never shows a stale balance as current.
+                balance = nil
+                balanceUnavailable = true
+                // Only a refresh the user asked for reports the error in an alert. An automatic
+                // fetch shows the inline unavailable state, so a throttled RPC cannot cover the
+                // signing controls.
+                if let alert = BalanceFetchFailure.alert(for: trigger, error: error) {
+                    result = alert
+                }
             }
         }
     }
@@ -309,49 +327,47 @@ struct SolanaWalletView: View {
                     .background(Color(.systemGray6))
                     .cornerRadius(10)
 
-                    if let balanceString = balance {
-                        HStack {
-                            Text("Balance:")
-                                .foregroundColor(.secondary)
-                            Text(balanceString)
-                                .bold()
-                            Spacer()
-                            Button(action: fetchBalance) {
-                                Image(systemName: "arrow.clockwise")
-                            }
-                            .buttonStyle(.borderless)
-                            .accessibilityIdentifier("refreshBalanceButton")
+                    // The balance row and the fund button are always laid out, whatever the fetch
+                    // state. The balance arrives asynchronously, and a row appearing late would move
+                    // the signing controls under a tap that is already on its way.
+                    HStack {
+                        Text("Balance:")
+                            .foregroundColor(.secondary)
+                        Text(balance ?? (balanceUnavailable ? "Unavailable" : "Loading…"))
+                            .bold()
+                            .foregroundColor(balance == nil ? .secondary : .primary)
+                            .lineLimit(1)
+                        Spacer()
+                        Button(action: { fetchBalance(trigger: .userInitiated) }) {
+                            Image(systemName: "arrow.clockwise")
                         }
-                        .padding(.vertical, 8)
-
-                        // Show fund wallet button if balance is zero or very low
-                        let balanceValue = balanceString.replacingOccurrences(of: " SOL", with: "")
-                        if let balanceDouble = Double(balanceValue), balanceDouble < 0.001 {
-                            Button(action: {
-                                if let address = selectedWallet.address {
-                                    UIPasteboard.general.string = address
-                                    result = ("Wallet Address Copied",
-                                              "Your address has been copied to clipboard.\n\n" +
-                                                  "To fund your wallet:\n" +
-                                                  "1. Visit https://faucet.solana.com\n" +
-                                                  "2. Paste your address: \(address)\n" +
-                                                  "3. Request SOL from the faucet\n\n" +
-                                                  "Note: Devnet SOL has no real value")
-                                }
-                            }) {
-                                Label("Fund Wallet (Devnet)", systemImage: "plus.circle.fill")
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
-                            .frame(maxWidth: .infinity)
-                        }
-                    } else {
-                        Button("Fetch Balance") {
-                            fetchBalance()
-                        }
-                        .buttonStyle(.bordered)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .buttonStyle(.borderless)
+                        .accessibilityIdentifier("refreshBalanceButton")
                     }
+                    .padding(.vertical, 8)
+
+                    // Shown when the balance is zero or very low. Hidden rather than removed
+                    // otherwise, so it keeps its place in the layout.
+                    Button(action: {
+                        if let address = selectedWallet.address {
+                            UIPasteboard.general.string = address
+                            result = ("Wallet Address Copied",
+                                      "Your address has been copied to clipboard.\n\n" +
+                                          "To fund your wallet:\n" +
+                                          "1. Visit https://faucet.solana.com\n" +
+                                          "2. Paste your address: \(address)\n" +
+                                          "3. Request SOL from the faucet\n\n" +
+                                          "Note: Devnet SOL has no real value")
+                        }
+                    }) {
+                        Label("Fund Wallet (Devnet)", systemImage: "plus.circle.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
+                    .frame(maxWidth: .infinity)
+                    .opacity(needsFunding ? 1 : 0)
+                    .disabled(!needsFunding)
+                    .accessibilityHidden(!needsFunding)
                 }
                 .padding()
                 .background(Color(.systemBackground))
@@ -461,7 +477,7 @@ struct SolanaWalletView: View {
         }
         .onAppear {
             // Fetch balance on appear
-            fetchBalance()
+            fetchBalance(trigger: .automatic)
         }
         .overlay {
             if isLoading {

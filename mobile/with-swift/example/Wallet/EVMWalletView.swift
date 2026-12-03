@@ -18,6 +18,7 @@ struct EVMWalletView: View {
     @State private var isLoading = false
     @State private var balance: String?
     @State private var usdcBalance: String?
+    @State private var balanceUnavailable = false
 
     // Removed ParaEvmSigner - now using unified API
 
@@ -48,8 +49,21 @@ struct EVMWalletView: View {
         }
     }
 
-    private func fetchBalance() {
+    private func balancePlaceholder(for symbol: String) -> String {
+        balanceUnavailable ? "\(symbol) balance unavailable" : "Loading \(symbol) balance…"
+    }
+
+    /// True when the ETH balance is known and too low to send the sample transaction.
+    private var needsFunding: Bool {
+        guard let balanceString = balance,
+              let balanceDouble = Double(balanceString.replacingOccurrences(of: " ETH", with: ""))
+        else { return false }
+        return balanceDouble < 0.001
+    }
+
+    private func fetchBalance(trigger: BalanceFetchTrigger) {
         Task {
+            var refreshedEthBalance = false
             do {
                 // Fetch ETH balance using Para SDK
                 // Need to specify Sepolia RPC URL for correct network
@@ -69,6 +83,7 @@ struct EVMWalletView: View {
                     print("Failed to convert ETH balance to Double")
                     self.balance = "0.0000 ETH"
                 }
+                refreshedEthBalance = true
                 
                 // Fetch USDC balance using Para SDK
                 // USDC on Sepolia: 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238
@@ -95,8 +110,20 @@ struct EVMWalletView: View {
                     print("Failed to convert USDC balance to Double")
                     self.usdcBalance = "0.00 USDC"
                 }
+                balanceUnavailable = false
             } catch {
-                result = ("Error", "Failed to fetch balance: \(error.localizedDescription)")
+                // Drop what this fetch could not refresh so the card never shows a stale value as current.
+                if !refreshedEthBalance {
+                    balance = nil
+                }
+                usdcBalance = nil
+                balanceUnavailable = true
+                // Only a refresh the user asked for reports the error in an alert. An automatic
+                // fetch shows the inline unavailable state, so a throttled RPC cannot cover the
+                // signing controls.
+                if let alert = BalanceFetchFailure.alert(for: trigger, error: error) {
+                    result = alert
+                }
             }
         }
     }
@@ -195,7 +222,7 @@ struct EVMWalletView: View {
                 
                 result = ("Transaction Broadcast", "Hash: \(txResult.hash)\nTo: \(txResult.to)\nValue: 0.0001 ETH\nGas Used: ~21000\nStatus: Pending\n\nView on Etherscan:\n\(etherscanUrl)\n\nDuration: \(String(format: "%.3f", duration))s")
                 // Refresh balance after successful transaction
-                fetchBalance()
+                fetchBalance(trigger: .automatic)
             }
             isLoading = false
         }
@@ -340,67 +367,64 @@ struct EVMWalletView: View {
                     .background(Color(.systemGray6))
                     .cornerRadius(10)
 
-                    if let balanceString = balance {
-                        VStack(spacing: 8) {
-                            HStack {
-                                Text("Balance:")
-                                    .foregroundColor(.secondary)
-                                Spacer()
-                                Button(action: fetchBalance) {
-                                    Image(systemName: "arrow.clockwise")
-                                }
-                                .buttonStyle(.borderless)
-                                .accessibilityIdentifier("refreshBalanceButton")
+                    // Every row below is always laid out, whatever the fetch state. The balance
+                    // arrives asynchronously, and a row appearing late would move the signing
+                    // controls under a tap that is already on its way.
+                    VStack(spacing: 8) {
+                        HStack {
+                            Text("Balance:")
+                                .foregroundColor(.secondary)
+                            Spacer()
+                            Button(action: { fetchBalance(trigger: .userInitiated) }) {
+                                Image(systemName: "arrow.clockwise")
                             }
-                            
-                            HStack {
-                                Text(balanceString)
-                                    .bold()
-                                Spacer()
-                            }
-                            
-                            if let usdcBalanceString = usdcBalance {
-                                HStack {
-                                    Text(usdcBalanceString)
-                                        .bold()
-                                        .foregroundColor(.blue)
-                                    Spacer()
-                                }
-                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityIdentifier("refreshBalanceButton")
                         }
-                        .padding(.vertical, 8)
 
-                        // Show fund wallet button if balance is zero or very low
-                        let balanceValue = balanceString.replacingOccurrences(of: " ETH", with: "")
-                        if let balanceDouble = Double(balanceValue), balanceDouble < 0.001 {
-                            Button(action: {
-                                if let address = selectedWallet.address {
-                                    UIPasteboard.general.string = address
-                                    result = ("Wallet Address Copied",
-                                              "Your address has been copied to clipboard.\n\n" +
-                                                  "To fund your wallet on Sepolia testnet:\n" +
-                                                  "1. Visit https://sepoliafaucet.com\n" +
-                                                  "2. Paste your address: \(address)\n" +
-                                                  "3. Request test ETH\n\n" +
-                                                  "Alternative faucets:\n" +
-                                                  "• https://www.alchemy.com/faucets/ethereum-sepolia\n" +
-                                                  "• https://faucets.chain.link/sepolia\n\n" +
-                                                  "Note: Sepolia ETH has no real value")
-                                }
-                            }) {
-                                Label("Fund Wallet (Sepolia)", systemImage: "plus.circle.fill")
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
-                            .frame(maxWidth: .infinity)
+                        HStack {
+                            Text(balance ?? balancePlaceholder(for: "ETH"))
+                                .bold()
+                                .foregroundColor(balance == nil ? .secondary : .primary)
+                                .lineLimit(1)
+                            Spacer()
                         }
-                    } else {
-                        Button("Fetch Balance") {
-                            fetchBalance()
+
+                        HStack {
+                            Text(usdcBalance ?? balancePlaceholder(for: "USDC"))
+                                .bold()
+                                .foregroundColor(usdcBalance == nil ? .secondary : .blue)
+                                .lineLimit(1)
+                            Spacer()
                         }
-                        .buttonStyle(.bordered)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
                     }
+                    .padding(.vertical, 8)
+
+                    // Shown when the balance is zero or very low. Hidden rather than removed
+                    // otherwise, so it keeps its place in the layout.
+                    Button(action: {
+                        if let address = selectedWallet.address {
+                            UIPasteboard.general.string = address
+                            result = ("Wallet Address Copied",
+                                      "Your address has been copied to clipboard.\n\n" +
+                                          "To fund your wallet on Sepolia testnet:\n" +
+                                          "1. Visit https://sepoliafaucet.com\n" +
+                                          "2. Paste your address: \(address)\n" +
+                                          "3. Request test ETH\n\n" +
+                                          "Alternative faucets:\n" +
+                                          "• https://www.alchemy.com/faucets/ethereum-sepolia\n" +
+                                          "• https://faucets.chain.link/sepolia\n\n" +
+                                          "Note: Sepolia ETH has no real value")
+                        }
+                    }) {
+                        Label("Fund Wallet (Sepolia)", systemImage: "plus.circle.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
+                    .frame(maxWidth: .infinity)
+                    .opacity(needsFunding ? 1 : 0)
+                    .disabled(!needsFunding)
+                    .accessibilityHidden(!needsFunding)
                 }
                 .padding()
                 .background(Color(.systemBackground))
@@ -543,7 +567,7 @@ struct EVMWalletView: View {
         }
         .onAppear {
             // No signer initialization needed - using unified API
-            fetchBalance()
+            fetchBalance(trigger: .automatic)
         }
         .overlay {
             if isLoading {
