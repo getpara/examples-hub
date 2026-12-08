@@ -522,11 +522,12 @@ struct WalletsView: View {
                     
                     Button("Logout") {
                         Task {
+                            // Show sign-in only after logout succeeds, so a new sign-in can't start over the old session.
                             do {
+                                try await paraManager.logout()
                                 await MainActor.run {
                                     appRootManager.setAuthenticated(false)
                                 }
-                                try await paraManager.logout()
                             } catch {
                                 // Handle logout error - could show an alert or log the error
                                 print("Logout failed: \(error.localizedDescription)")

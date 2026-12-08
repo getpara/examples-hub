@@ -199,35 +199,28 @@ enum TestHelper {
         XCTAssertTrue(webViewAppeared, "Safari web view failed to load for One-Click verification.")
         guard webViewAppeared else { return }
 
-        var otpFields = webView.textFields.allElementsBoundByIndex + webView.secureTextFields.allElementsBoundByIndex
-        let otpDeadline = Date().addingTimeInterval(TestConstants.longTimeout)
-        while otpFields.isEmpty && Date() < otpDeadline {
-            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
-            otpFields = webView.textFields.allElementsBoundByIndex + webView.secureTextFields.allElementsBoundByIndex
+        // The portal's code input is a single <input maxlength="6"> drawn as six slots, so type the whole code into it.
+        // It stays disabled until the portal has sent the code.
+        let otpField = webView.textFields.firstMatch
+        let otpFieldEnabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND isEnabled == true"), object: otpField)
+        let otpFieldReady = XCTWaiter.wait(for: [otpFieldEnabled], timeout: TestConstants.longTimeout) == .completed
+        XCTAssertTrue(otpFieldReady, "OTP input was not found or never enabled in One-Click web view.")
+        guard otpFieldReady else { return }
+        otpField.tap()
+        otpField.typeText(otpCode)
+
+        // Poll only Safari's state here: querying its elements while it closes fails the test.
+        let safariCloses = { (timeout: TimeInterval) -> Bool in
+            let deadline = Date().addingTimeInterval(timeout)
+            while safariApp.state == .runningForeground && Date() < deadline {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            }
+            return safariApp.state != .runningForeground
         }
-
-        let hasOtpFields = !otpFields.isEmpty
-        XCTAssertTrue(hasOtpFields, "OTP input fields were not found in One-Click web view.")
-        guard hasOtpFields else { return }
-
-        let otpFieldCountSufficient = otpFields.count >= otpCode.count
-        XCTAssertTrue(otpFieldCountSufficient, "Not enough OTP fields were present in One-Click web view.")
-        guard otpFieldCountSufficient else { return }
-
-        let digits = Array(otpCode)
-        for (index, digit) in digits.enumerated() {
-            let field = otpFields[index]
-            let fieldExists = field.waitForExistence(timeout: 1)
-            XCTAssertTrue(fieldExists, "OTP digit field \(index + 1) did not appear.")
-            guard fieldExists else { return }
-            field.tap()
-            field.typeText(String(digit))
-            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
-        }
-
-        let dismissalDeadline = Date().addingTimeInterval(TestConstants.longTimeout)
-        while safariApp.state == .runningForeground && Date() < dismissalDeadline {
-            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        // Partners with a permissions policy show a consent page after the code, which keeps Safari open.
+        if !safariCloses(15) {
+            webView.buttons["Approve"].robustTap(timeout: TestConstants.defaultTimeout)
+            _ = safariCloses(TestConstants.longTimeout)
         }
 
         let mainAppReturned = app.wait(for: .runningForeground, timeout: TestConstants.defaultTimeout)
