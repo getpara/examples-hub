@@ -8,7 +8,8 @@ import XCTest
 
 final class EVMWalletUITests: XCTestCase {
     private var app: XCUIApplication!
-    private let testEmail = "evmtesting@test.getpara.com"
+    // A user new to this run. A shared user has wallets from other apps, so the portal stops to ask which to use.
+    private let testEmail = "evm\(Int(Date().timeIntervalSince1970))@test.getpara.com"
 
     // MARK: - Lifecycle
 
