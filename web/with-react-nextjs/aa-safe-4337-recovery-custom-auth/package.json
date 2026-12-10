@@ -11,9 +11,9 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@getpara/viem-v2-integration": "3.31.0",
-    "@getpara/web-sdk": "3.31.0",
-    "next": "16.4.3",
+    "@getpara/viem-v2-integration": "3.32.0",
+    "@getpara/web-sdk": "3.32.0",
+    "next": "16.4.5",
     "permissionless": "^0.2.12",
     "react": "19.2.7",
     "react-dom": "19.2.7",

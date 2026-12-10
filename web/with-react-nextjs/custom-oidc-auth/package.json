@@ -11,10 +11,10 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@getpara/react-sdk": "3.31.0",
+    "@getpara/react-sdk": "3.32.0",
     "@tanstack/react-query": "5.101.0",
     "ethers": "6.16.0",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "qrcode": "1.5.3",
     "react": "19.2.7",
     "react-dom": "19.2.7",
