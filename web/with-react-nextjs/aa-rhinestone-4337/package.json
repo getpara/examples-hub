@@ -11,10 +11,10 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@getpara/react-sdk": "3.31.0",
+    "@getpara/react-sdk": "3.32.0",
     "@rhinestone/sdk": "1.7.0",
     "@tanstack/react-query": "5.101.0",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "viem": "2.55.1"

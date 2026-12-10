@@ -11,13 +11,13 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@getpara/react-sdk": "3.31.0",
+    "@getpara/react-sdk": "3.32.0",
     "@solana/rpc": "2.3.0",
     "@solana/wallet-adapter-base": "0.9.27",
     "@solana/wallet-adapter-react": "0.15.39",
     "@solana/web3.js": "1.98.4",
     "@tanstack/react-query": "5.101.0",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

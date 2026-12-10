@@ -478,13 +478,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/core-sdk@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/core-sdk@npm:3.31.0"
+"@getpara/core-sdk@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/core-sdk@npm:3.32.0"
   dependencies:
     "@celo/utils": "npm:^8.0.2"
     "@getpara/shared": "npm:^1.47.0"
-    "@getpara/user-management-client": "npm:3.31.0"
+    "@getpara/user-management-client": "npm:3.32.0"
     "@noble/curves": "npm:^1.9.7"
     "@noble/hashes": "npm:^1.5.0"
     "@opentelemetry/api": "npm:^1.9.1"
@@ -505,26 +505,26 @@ __metadata:
     node-forge: "npm:^1.4.0"
     uuid: "npm:^11.1.1"
     xstate: "npm:^5.24.0"
-  checksum: 10c0/55ef7c14092c98688d68071cee6c9f6ef5d1aea25650392a6e45833428a899fd2c43457dabe052b6d99b6b5c56769d4f7560510fa61ce633ea1357e532949b63
+  checksum: 10c0/24ade6493fa910b08ce29e5ce4852710810879de4af1f2d489f24216a5ac3617f6fa9403ed9a307ea90aabc8a8fa61de8139c5e23197589ba1bb9b2ad2b27dfd
   languageName: node
   linkType: hard
 
-"@getpara/react-common@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/react-common@npm:3.31.0"
+"@getpara/react-common@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/react-common@npm:3.32.0"
   dependencies:
-    "@getpara/user-management-client": "npm:3.31.0"
-    "@getpara/web-sdk": "npm:3.31.0"
+    "@getpara/user-management-client": "npm:3.32.0"
+    "@getpara/web-sdk": "npm:3.32.0"
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/246bef16aecac00a72eb5c604f0b1246e4502d355cdd9c6d70607b336fdb1568a993e9839bbc084bba61ef8cba5bf20e75be4fc62f8b168c48e9d03c5ddcc91b
+  checksum: 10c0/51bac8d0a5d7ca226b916207168f3c9d8491764e2c0e1945a24868b933221932cb4d45a84508b7570433c132747351c55df9c89769bd74cacc40cfaebf12c7ae
   languageName: node
   linkType: hard
 
-"@getpara/react-component-library@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/react-component-library@npm:3.31.0"
+"@getpara/react-component-library@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/react-component-library@npm:3.32.0"
   dependencies:
     "@radix-ui/react-avatar": "npm:^1.1.2"
     "@radix-ui/react-checkbox": "npm:^1.3.3"
@@ -562,15 +562,15 @@ __metadata:
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/bf9980b3446159ec068ac86c73e047e58cb95e8f3f3597501b184302b6d6e348c3cbe99b1ee038976e5ad53ff3189ed5632ef8f3518fd41a646194e24bb4f975
+  checksum: 10c0/70c3ed7c991036b267f944971ac5b80f39ae5296c1b22aff7b7ef9dca96f2f3a695db1da02fb7d9299baed94fa2edae7f480817823070ec003f7927637f48bbd
   languageName: node
   linkType: hard
 
-"@getpara/react-core@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/react-core@npm:3.31.0"
+"@getpara/react-core@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/react-core@npm:3.32.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.31.0"
+    "@getpara/core-sdk": "npm:3.32.0"
     zustand: "npm:^5.0.0"
   peerDependencies:
     "@cosmjs/amino": ">=0.32.4"
@@ -642,21 +642,21 @@ __metadata:
       optional: true
     viem:
       optional: true
-  checksum: 10c0/ac10539bb90509b0168bfa85e40db1224cc5c1b0a78a1f6f28909adea9c08642497fd78bc87fad2117f5bb4c5ca7b1b0e7b22ac96d955d6209768c90ae9daa90
+  checksum: 10c0/1dd5f8b1d66872d7b1e36d6943d3e7faa830c3bbf5837c0eb98f8e0b2cdf883ac902c7642eb877f7a67cf168b94f58c1fbd48e5acf5e896a7684ad0771567de2
   languageName: node
   linkType: hard
 
-"@getpara/react-sdk-lite@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/react-sdk-lite@npm:3.31.0"
+"@getpara/react-sdk-lite@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/react-sdk-lite@npm:3.32.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.31.0"
-    "@getpara/react-common": "npm:3.31.0"
-    "@getpara/react-component-library": "npm:3.31.0"
-    "@getpara/react-core": "npm:3.31.0"
+    "@getpara/core-sdk": "npm:3.32.0"
+    "@getpara/react-common": "npm:3.32.0"
+    "@getpara/react-component-library": "npm:3.32.0"
+    "@getpara/react-core": "npm:3.32.0"
     "@getpara/shared": "npm:^1.47.0"
-    "@getpara/user-management-client": "npm:3.31.0"
-    "@getpara/web-sdk": "npm:3.31.0"
+    "@getpara/user-management-client": "npm:3.32.0"
+    "@getpara/web-sdk": "npm:3.32.0"
     "@opentelemetry/api": "npm:^1.9.1"
     date-fns: "npm:^3.6.0"
     detect-browser: "npm:^5.3.0"
@@ -746,7 +746,7 @@ __metadata:
       optional: true
   bin:
     setup-para: dist/cli/cli.mjs
-  checksum: 10c0/2290a2aa685c146d71e3292631c637d8e955ca520043cbe9607ca05f1214fdbc9dd2d6338e76ff2f51568f83d4d7afe3c35c6b1b9c1853d4e3bcab86b3d4cd2e
+  checksum: 10c0/1247153599f5a5ee7111f1088b670167d0f82a86ea43d4eb224f27ec30c1b99befc63794bdd38b848ed483fd771da0a2ec3ba1d2d73469df0bb2601e1cd806ea
   languageName: node
   linkType: hard
 
@@ -759,39 +759,39 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/stellar-sdk-v14-integration@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/stellar-sdk-v14-integration@npm:3.31.0"
+"@getpara/stellar-sdk-v14-integration@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/stellar-sdk-v14-integration@npm:3.32.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.31.0"
+    "@getpara/core-sdk": "npm:3.32.0"
     "@types/json-schema": "npm:^7.0.15"
     "@types/urijs": "npm:^1.19.26"
     bs58: "npm:^6.0.0"
   peerDependencies:
     "@stellar/stellar-sdk": ^14.0.0
-  checksum: 10c0/99dd64e2c894beecacb7988f407cf0c728352d6afba41e20d326b4acc6dd787c1ad285e6212d09cba2ae9cd6a4bcde038df55f5e946415317a8119d7bff121d6
+  checksum: 10c0/97bd8b1b76aa3f4cd982d1692a83e9c88202e7ff8dd7389d913fcc905229514d06e000ea1632bb41849b8ac2d547d5a194b3b4d82e9e61c9bd1fe99a11ccc482
   languageName: node
   linkType: hard
 
-"@getpara/user-management-client@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/user-management-client@npm:3.31.0"
+"@getpara/user-management-client@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/user-management-client@npm:3.32.0"
   dependencies:
     "@getpara/shared": "npm:^1.47.0"
     "@opentelemetry/api": "npm:^1.9.1"
     axios: "npm:^1.8.4"
     axios-retry: "npm:^4.5.0"
     libphonenumber-js: "npm:^1.11.7"
-  checksum: 10c0/a5c995875f9bfdcd98ffbec97233db37340d4d9c52c5bc4b61f3bc27df93892ad7ba3ad44009dbb4dd2b5475ba804994cf884f110023a61afda177b0651e5f41
+  checksum: 10c0/3d730606f5fa99633fe857ec01cc4f5b836a184dc7f492dc313942183a573fde162467e4a08912033af385daa732bf84806511d8b71a481a7a01d54d4f830880
   languageName: node
   linkType: hard
 
-"@getpara/web-sdk@npm:3.31.0":
-  version: 3.31.0
-  resolution: "@getpara/web-sdk@npm:3.31.0"
+"@getpara/web-sdk@npm:3.32.0":
+  version: 3.32.0
+  resolution: "@getpara/web-sdk@npm:3.32.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.31.0"
-    "@getpara/user-management-client": "npm:3.31.0"
+    "@getpara/core-sdk": "npm:3.32.0"
+    "@getpara/user-management-client": "npm:3.32.0"
     "@opentelemetry/api": "npm:^1.9.1"
     "@scure/base": "npm:^1.2.6"
     buffer: "npm:6.0.3"
@@ -799,7 +799,7 @@ __metadata:
     node-forge: "npm:^1.4.0"
     ua-parser-js: "npm:^2.0.2"
     uuid: "npm:^11.1.1"
-  checksum: 10c0/899350bd4dcef99007dfd5783a3a4bbd2d631d0bfc73d774cf30be02dafd945eebcc8714dc859dfb4e3dd4192843c1a1c8c3e9ce9a15732646da736c79302931
+  checksum: 10c0/06ea4be03ad9805969fcbfe4c80945ced46225b67181b7f0c251cd66fcef55b4fabc25199c54b22579112a656320006f2a1d70e13b7445af5f4a67a3b8a02ad5
   languageName: node
   linkType: hard
 
@@ -1145,65 +1145,65 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/env@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/env@npm:16.4.3"
-  checksum: 10c0/9502fdaed8caa4a31aa05fec41c71c573ea5def37ecc2f3f935c06443f6c38e74074f62ffbd924605621f105161189d4f37fdb105d3ddeeac9cee03007b61f43
+"@next/env@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/env@npm:16.4.5"
+  checksum: 10c0/5c93b1fcc7aa2718a6043a043bb3a98213b543a96876f61def80a21ce42c2a150887448be894d3ef47622d2fde7639c01b411a52fae8fee30b67ce85c90b17dd
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-arm64@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-darwin-arm64@npm:16.4.3"
+"@next/swc-darwin-arm64@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-darwin-arm64@npm:16.4.5"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-x64@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-darwin-x64@npm:16.4.3"
+"@next/swc-darwin-x64@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-darwin-x64@npm:16.4.5"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-gnu@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-linux-arm64-gnu@npm:16.4.3"
+"@next/swc-linux-arm64-gnu@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-linux-arm64-gnu@npm:16.4.5"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-musl@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-linux-arm64-musl@npm:16.4.3"
+"@next/swc-linux-arm64-musl@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-linux-arm64-musl@npm:16.4.5"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-gnu@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-linux-x64-gnu@npm:16.4.3"
+"@next/swc-linux-x64-gnu@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-linux-x64-gnu@npm:16.4.5"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-musl@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-linux-x64-musl@npm:16.4.3"
+"@next/swc-linux-x64-musl@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-linux-x64-musl@npm:16.4.5"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-win32-arm64-msvc@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-win32-arm64-msvc@npm:16.4.3"
+"@next/swc-win32-arm64-msvc@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-win32-arm64-msvc@npm:16.4.5"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-win32-x64-msvc@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/swc-win32-x64-msvc@npm:16.4.3"
+"@next/swc-win32-x64-msvc@npm:16.4.5":
+  version: 16.4.5
+  resolution: "@next/swc-win32-x64-msvc@npm:16.4.5"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -4780,19 +4780,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"next@npm:16.4.3":
-  version: 16.4.3
-  resolution: "next@npm:16.4.3"
+"next@npm:16.4.5":
+  version: 16.4.5
+  resolution: "next@npm:16.4.5"
   dependencies:
-    "@next/env": "npm:16.4.3"
-    "@next/swc-darwin-arm64": "npm:16.4.3"
-    "@next/swc-darwin-x64": "npm:16.4.3"
-    "@next/swc-linux-arm64-gnu": "npm:16.4.3"
-    "@next/swc-linux-arm64-musl": "npm:16.4.3"
-    "@next/swc-linux-x64-gnu": "npm:16.4.3"
-    "@next/swc-linux-x64-musl": "npm:16.4.3"
-    "@next/swc-win32-arm64-msvc": "npm:16.4.3"
-    "@next/swc-win32-x64-msvc": "npm:16.4.3"
+    "@next/env": "npm:16.4.5"
+    "@next/swc-darwin-arm64": "npm:16.4.5"
+    "@next/swc-darwin-x64": "npm:16.4.5"
+    "@next/swc-linux-arm64-gnu": "npm:16.4.5"
+    "@next/swc-linux-arm64-musl": "npm:16.4.5"
+    "@next/swc-linux-x64-gnu": "npm:16.4.5"
+    "@next/swc-linux-x64-musl": "npm:16.4.5"
+    "@next/swc-win32-arm64-msvc": "npm:16.4.5"
+    "@next/swc-win32-x64-msvc": "npm:16.4.5"
     "@swc/helpers": "npm:0.5.23"
     baseline-browser-mapping: "npm:^2.9.19"
     caniuse-lite: "npm:^1.0.30001579"
@@ -4836,7 +4836,7 @@ __metadata:
       optional: true
   bin:
     next: dist/bin/next
-  checksum: 10c0/a61625eb95fa29f15d84a71333d24ebb5a2666bf7a8235aa3d6eb3ac8c9ea1159c12ffbfe5f4c315646a34b6fcaf87b3b3f737222b364e331f7e6da16d1d857e
+  checksum: 10c0/d88fdc4f837f62882cbb31df613a4746371645b231e2e34611e2c99b464c01aef3c9e0272af8d2e1ed60aa15c83aa2b596b379baea28d56bb4caf331b25510c2
   languageName: node
   linkType: hard
 
@@ -5396,8 +5396,8 @@ __metadata:
   resolution: "signer-stellar-sdk@workspace:."
   dependencies:
     "@eslint/js": "npm:10.0.1"
-    "@getpara/react-sdk-lite": "npm:3.31.0"
-    "@getpara/stellar-sdk-v14-integration": "npm:3.31.0"
+    "@getpara/react-sdk-lite": "npm:3.32.0"
+    "@getpara/stellar-sdk-v14-integration": "npm:3.32.0"
     "@stellar/stellar-sdk": "npm:14.6.1"
     "@tailwindcss/postcss": "npm:4.3.0"
     "@tanstack/react-query": "npm:5.101.0"
@@ -5406,7 +5406,7 @@ __metadata:
     "@types/react-dom": "npm:19.2.3"
     buffer: "npm:6.0.3"
     eslint: "npm:10.4.1"
-    next: "npm:16.4.3"
+    next: "npm:16.4.5"
     postcss: "npm:8.5.32"
     react: "npm:19.2.7"
     react-dom: "npm:19.2.7"
