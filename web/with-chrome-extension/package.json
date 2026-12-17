@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@getpara/react-sdk": "3.32.0",
+    "@getpara/react-sdk": "3.33.0",
     "@tanstack/react-query": "5.81.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -29,7 +29,7 @@
     "tailwindcss": "^4.1.11",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.22.0",
-    "vite": "^6.1.0",
+    "vite": "^6.4.6",
     "vite-plugin-node-polyfills": "0.23.0"
   },
   "resolutions": {
