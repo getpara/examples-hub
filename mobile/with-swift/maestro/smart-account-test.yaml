@@ -5,11 +5,14 @@ appId: com.usecapsule.example.swift
     env:
       EMAIL_PREFIX: maestro-aa
 
-# Permissions consent screen may appear depending on partner policy state.
 - extendedWaitUntil:
-    visible: "Approve"
+    visible: "Approve|Wallets"
     timeout: 15000
-- tapOn: "Approve"
+- runFlow:
+    when:
+      visible: "Approve"
+    commands:
+      - tapOn: "Approve"
 
 # Wait for wallets screen
 - waitForAnimationToEnd

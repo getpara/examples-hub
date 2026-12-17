@@ -30,23 +30,33 @@ appId: com.usecapsule.example.flutter
           optional: true
       - waitForAnimationToEnd
 
-# Permissions consent screen should appear.
 - waitForAnimationToEnd
 - runFlow:
     when:
       platform: Android
     commands:
-      - waitForAnimationToEnd
-      - tapOn:
-          point: "50%,52%"
+      - extendedWaitUntil:
+          visible: "Approve|Wallets"
+          timeout: 20000
+          optional: true
+      - runFlow:
+          when:
+            notVisible: "Wallets"
+          commands:
+            - tapOn:
+                point: "50%,52%"
 - runFlow:
     when:
       platform: iOS
     commands:
       - extendedWaitUntil:
-          visible: "Approve"
+          visible: "Approve|Wallets"
           timeout: 15000
-      - tapOn: "Approve"
+      - runFlow:
+          when:
+            visible: "Approve"
+          commands:
+            - tapOn: "Approve"
 - runFlow:
     when:
       platform: Android

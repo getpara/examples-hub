@@ -7,6 +7,7 @@ covers the core operations exposed by the REST surface:
 2. Poll a wallet until it becomes `ready` (so it has an address and public key).
 3. Ask Para to sign raw bytes for that wallet.
 4. Sign a full EVM transaction (EIP-1559) and get a broadcast-ready hex string.
+5. Archive a wallet that is no longer needed, then restore it.
 
 It defaults to the Beta environment (`https://api.beta.getpara.com`) so you can try it safely. For additional REST
 endpoints, check the docs—this sample intentionally sticks to the minimal create/read/sign flow.
@@ -71,6 +72,53 @@ curl -X POST http://localhost:4000/rest/wallets/wal_123/sign-transaction \
           "maxPriorityFeePerGas": "0x3b9aca00"
         }
       }'
+```
+
+Archive a wallet that is no longer needed. Archiving only works on unclaimed wallets created or migrated through
+REST; keys and funds stay untouched. The response shows `"status": "archived"`:
+
+```bash
+curl -X POST http://localhost:4000/rest/wallets/wal_123/archive
+```
+
+An archived wallet drops out of the wallet list unless you ask for `status=archived`, and signing, transfers,
+bridging and identifier updates on it return HTTP 409 with code `WALLET_ARCHIVED`:
+
+```bash
+curl "http://localhost:4000/rest/wallets?userIdentifier=your-unique-id@example.com&userIdentifierType=EMAIL&status=archived"
+```
+
+Restore it to sign again. The wallet comes back exactly as it was:
+
+```bash
+curl -X POST http://localhost:4000/rest/wallets/wal_123/restore
+```
+
+Archive returns HTTP 409 `WALLET_BUSY` while a sponsored transfer, transfer recovery, or yield or bridge operation is
+still pending for the wallet, and `WALLET_ALREADY_CLAIMED` once a user has claimed it. Both calls are idempotent.
+
+Bridge USDC to another chain through Circle CCTP (here Sepolia to Base Sepolia), then poll the returned
+operation `id` until `status` is `confirmed` or `failed`. Retry with the same body and `Idempotency-Key`:
+
+```bash
+curl -X POST http://localhost:4000/rest/wallets/wal_123/bridge \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: bridge-001" \
+  -d '{ "chainId": 11155111, "destinationChainId": 84532, "recipient": "0x000000000000000000000000000000000000dEaD", "amount": "1" }'
+
+curl http://localhost:4000/rest/wallets/wal_123/bridge/operations/op_123  # replace with the returned id
+```
+
+To bridge from Solana devnet, use a Solana wallet with devnet USDC and about 0.002 SOL for the fee and Circle's
+event-account rent, and set `chainId` to `"SOLANA_DEVNET"`. For a Solana destination, set `destinationChainId` to
+`"SOLANA_DEVNET"` and `recipient` to a Solana wallet address. Beta accepts `"SOLANA_DEVNET"`; only production accepts
+`"SOLANA"`:
+
+```bash
+curl -X POST http://localhost:4000/rest/wallets/wal_sol_123/bridge \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: bridge-solana-001" \
+  -d '{ "chainId": "SOLANA_DEVNET", "destinationChainId": 84532, "recipient": "0x000000000000000000000000000000000000dEaD", "amount": "1" }'
 ```
 
 ## Gated Solana Devnet sponsored transfer (direct HTTP)
@@ -150,6 +198,10 @@ All routes live under `/rest/*` to make them easy to spot:
 | `GET /rest/wallets/:walletId` | Reads wallet metadata (status, address, etc). Returns the bare wallet object (no wrapping). |
 | `POST /rest/wallets/:walletId/sign-raw` | Signs raw bytes. Body: `{ "data": "0x..." }`. |
 | `POST /rest/wallets/:walletId/sign-transaction` | Signs an EVM transaction. Body: `{ "transaction": { "to", "chainId", ... } }`. Returns `{ "signedTransaction": "0x..." }`. |
+| `POST /rest/wallets/:walletId/archive` | Archives an unclaimed wallet. No body. Returns the wallet with `"status": "archived"`. |
+| `POST /rest/wallets/:walletId/restore` | Restores an archived wallet. No body. Returns the wallet as it was before archiving. |
+| `POST /rest/wallets/:walletId/bridge` | Bridges USDC between EVM chains and Solana. Header: `Idempotency-Key`. Body: `chainId`, `destinationChainId` (EVM chain ID, `"SOLANA"` or `"SOLANA_DEVNET"`), `recipient`, `amount`, optional `speed` and `screeningRelease`. |
+| `GET /rest/wallets/:walletId/bridge/operations/:operationId` | Reads a bridge operation's status and transactions. |
 
 Every handler calls the same helper (`callPara`) so you can inspect one tiny function to understand the HTTP wiring
 (headers, base URL, JSON parsing, and error handling).

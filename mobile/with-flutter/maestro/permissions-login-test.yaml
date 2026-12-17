@@ -1,10 +1,8 @@
 appId: com.usecapsule.example.flutter
 ---
-# Tests the login flow for partners with policiesEnabled + configured policies.
-# Verifies that the permissions consent screen appears after OTP and that
-# signing works after the user approves.
-#
-# Requires: partner with policiesEnabled=true and at least one policy (e.g. Message Signing).
+# Tests the Flutter login, EVM message signing, and Stellar wallet signing flows.
+# Guards the optional legacy consent step so the flow passes both before and
+# after Permissions V1 removal.
 
 - runFlow:
     file: subflows/login.yaml
@@ -36,23 +34,33 @@ appId: com.usecapsule.example.flutter
           optional: true
       - waitForAnimationToEnd
 
-# Permissions consent screen should appear
 - waitForAnimationToEnd
 - runFlow:
     when:
       platform: Android
     commands:
-      - waitForAnimationToEnd
-      - tapOn:
-          point: "50%,52%"
+      - extendedWaitUntil:
+          visible: "Approve|Wallets"
+          timeout: 20000
+          optional: true
+      - runFlow:
+          when:
+            notVisible: "Wallets"
+          commands:
+            - tapOn:
+                point: "50%,52%"
 - runFlow:
     when:
       platform: iOS
     commands:
       - extendedWaitUntil:
-          visible: "Approve"
+          visible: "Approve|Wallets"
           timeout: 15000
-      - tapOn: "Approve"
+      - runFlow:
+          when:
+            visible: "Approve"
+          commands:
+            - tapOn: "Approve"
 - runFlow:
     when:
       platform: Android
@@ -88,7 +96,7 @@ appId: com.usecapsule.example.flutter
     text: "0x.*"
 - waitForAnimationToEnd
 
-# Sign a message (should succeed without popup since permissions were granted)
+# Sign a message
 - tapOn: "Enter a message to sign"
 - inputText: "Hello from Para!"
 - pressKey: "Enter"

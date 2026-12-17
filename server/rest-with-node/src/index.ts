@@ -23,7 +23,7 @@ type Wallet = {
   id: string;
   type: WalletType;
   scheme: WalletScheme;
-  status: 'creating' | 'ready' | 'error';
+  status: 'creating' | 'ready' | 'archived';
   address?: string;
   publicKey?: string;
   createdAt: string;
@@ -47,16 +47,23 @@ class ParaError extends Error {
   }
 }
 
-async function callPara<T>(path: string, options: { method?: 'GET' | 'POST' | 'PATCH'; body?: unknown } = {}): Promise<T> {
+async function callPara<T>(
+  path: string,
+  options: { method?: 'GET' | 'POST' | 'PATCH'; body?: unknown; idempotencyKey?: string } = {},
+): Promise<T> {
   if (!PARA_API_KEY) {
     throw new Error('Set PARA_API_KEY in your .env first.');
   }
 
-  const { method = 'GET', body } = options;
+  const { method = 'GET', body, idempotencyKey } = options;
   const headers: Record<string, string> = {
     'X-API-Key': PARA_API_KEY,
     'X-Request-Id': randomUUID(),
   };
+
+  if (idempotencyKey) {
+    headers['Idempotency-Key'] = idempotencyKey;
+  }
 
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
@@ -117,16 +124,21 @@ app.post('/rest/wallets', async (req: Request<unknown, unknown, CreateWalletBody
 });
 
 app.get('/rest/wallets', async (req: Request, res: Response) => {
-  const { userIdentifier, userIdentifierType } = req.query;
+  const { userIdentifier, userIdentifierType, status } = req.query;
 
   if (!userIdentifier || !userIdentifierType) {
     return res.status(400).json({ error: 'userIdentifier and userIdentifierType query params are required' });
   }
 
+  // Archived wallets are left out unless status=archived is passed, which lists only them.
+  const query = new URLSearchParams({
+    userIdentifier: String(userIdentifier),
+    userIdentifierType: String(userIdentifierType),
+  });
+  if (status) query.set('status', String(status));
+
   try {
-    const result = await callPara<{ data: Wallet[] }>(
-      `/v1/wallets?userIdentifier=${encodeURIComponent(String(userIdentifier))}&userIdentifierType=${encodeURIComponent(String(userIdentifierType))}`,
-    );
+    const result = await callPara<{ data: Wallet[] }>(`/v1/wallets?${query}`);
     res.json(result);
   } catch (error) {
     handleError(res, error);
@@ -153,6 +165,31 @@ app.patch('/rest/wallets/:walletId', async (req: Request<{ walletId: string }>, 
     const wallet = await callPara<Wallet>(`/v1/wallets/${req.params.walletId}`, {
       method: 'PATCH',
       body: { userIdentifier, userIdentifierType },
+    });
+    res.json(wallet);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+// Archive retires an unclaimed wallet: it drops out of GET /v1/wallets and every new operation on it (signing,
+// transfers, identifier updates) returns 409 WALLET_ARCHIVED. Keys and funds are untouched. Restore puts it back
+// exactly as it was. Both are idempotent and take no body.
+app.post('/rest/wallets/:walletId/archive', async (req: Request<{ walletId: string }>, res: Response) => {
+  try {
+    const wallet = await callPara<Wallet>(`/v1/wallets/${encodeURIComponent(req.params.walletId)}/archive`, {
+      method: 'POST',
+    });
+    res.json(wallet);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.post('/rest/wallets/:walletId/restore', async (req: Request<{ walletId: string }>, res: Response) => {
+  try {
+    const wallet = await callPara<Wallet>(`/v1/wallets/${encodeURIComponent(req.params.walletId)}/restore`, {
+      method: 'POST',
     });
     res.json(wallet);
   } catch (error) {
@@ -276,6 +313,42 @@ app.post(
   },
 );
 
+// Bridge USDC between EVM chains and Solana through Circle CCTP. chainId and destinationChainId are EVM chain IDs or
+// "SOLANA" / "SOLANA_DEVNET". Replay the same body and Idempotency-Key to retry safely.
+app.post('/rest/wallets/:walletId/bridge', async (req: Request<{ walletId: string }>, res: Response) => {
+  const idempotencyKey = req.header('Idempotency-Key');
+  const { chainId, destinationChainId, recipient, amount, speed, screeningRelease } = req.body;
+
+  if (!idempotencyKey) {
+    return res.status(400).json({ error: 'Idempotency-Key header is required' });
+  }
+
+  if (!chainId || !destinationChainId || !recipient || !amount) {
+    return res.status(400).json({ error: 'chainId, destinationChainId, recipient and amount are required' });
+  }
+
+  try {
+    const operation = await callPara<{ id: string; status: string }>(`/v1/wallets/${req.params.walletId}/bridge`, {
+      method: 'POST',
+      body: { chainId, destinationChainId, recipient, amount, speed, screeningRelease },
+      idempotencyKey,
+    });
+    res.json(operation);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get('/rest/wallets/:walletId/bridge/operations/:operationId', async (req: Request, res: Response) => {
+  try {
+    const operation = await callPara<{ id: string; status: string }>(
+      `/v1/wallets/${req.params.walletId}/bridge/operations/${req.params.operationId}`,
+    );
+    res.json(operation);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
 
 app.listen(PORT, () => {
   console.log(`Para REST example listening on http://localhost:${PORT}`);
