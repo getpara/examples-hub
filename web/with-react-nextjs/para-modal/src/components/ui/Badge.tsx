@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/classNames";
 
-export type BadgeVariant = "solid" | "outline" | "success" | "accent";
+export type BadgeVariant =
+  | "solid"
+  | "secondary"
+  | "tonal"
+  | "outline"
+  | "success"
+  | "accent"
+  | "warning"
+  | "destructive";
 
 interface BadgeProps {
   variant?: BadgeVariant;
@@ -11,14 +19,20 @@ interface BadgeProps {
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   solid: "border-transparent bg-primary text-on-primary",
+  secondary: "border-transparent bg-secondary text-on-secondary",
+  tonal: "border-transparent bg-surface-muted text-foreground",
   outline: "border-border-strong bg-transparent text-foreground",
   success: "border-border bg-surface text-foreground",
   accent: "border-border bg-surface text-foreground",
+  warning: "border-border bg-surface text-foreground",
+  destructive: "border-transparent bg-destructive text-on-destructive",
 };
 
 const DOT_CLASSES: Partial<Record<BadgeVariant, string>> = {
+  tonal: "bg-accent",
   success: "bg-success",
   accent: "bg-accent",
+  warning: "bg-warning",
 };
 
 export function Badge({ variant = "outline", children, className }: BadgeProps) {
@@ -27,7 +41,7 @@ export function Badge({ variant = "outline", children, className }: BadgeProps) 
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 border px-2 py-0.5 text-label whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-label whitespace-nowrap",
         VARIANT_CLASSES[variant],
         className
       )}>

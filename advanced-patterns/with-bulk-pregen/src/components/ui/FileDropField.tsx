@@ -46,9 +46,15 @@ export function FileDropField({
 
   return (
     <div className={cx("grid min-w-0 gap-2", disabled && "opacity-50")}>
-      {fileName ? <span className={LABEL_CLASS}>{label}</span> : <label htmlFor={inputId} className={LABEL_CLASS}>{label}</label>}
       {fileName ? (
-        <div className="flex min-h-control-lg items-center gap-3 border border-border-strong bg-surface py-2 pr-2 pl-4">
+        <span className={cx(LABEL_CLASS, error && "text-destructive")}>{label}</span>
+      ) : (
+        <label htmlFor={inputId} className={cx(LABEL_CLASS, error && "text-destructive")}>
+          {label}
+        </label>
+      )}
+      {fileName ? (
+        <div className="flex min-h-control-lg items-center gap-3 rounded-md border border-border-strong bg-surface py-2 pr-2 pl-4">
           <span className="grid min-w-0 gap-1">
             <span className="truncate font-mono text-code">{fileName}</span>
             {fileDetail && <span className="text-caption text-muted">{fileDetail}</span>}
@@ -64,8 +70,12 @@ export function FileDropField({
           </Button>
         </div>
       ) : (
-        <div className="relative grid min-h-40 place-content-center justify-items-center gap-3 border border-dashed border-border-strong bg-surface p-6 text-center transition-colors duration-200 ease-brand has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus-ring hover:bg-surface-2 motion-reduce:transition-none">
-          <span aria-hidden="true" className="pixel-grid size-10" />
+        <div
+          className={cx(
+            "relative grid min-h-40 place-content-center justify-items-center gap-3 rounded-lg border border-dashed bg-surface p-6 text-center transition-colors duration-200 ease-brand has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus-ring hover:bg-surface-2 motion-reduce:transition-none",
+            error ? "border-destructive shadow-focus-destructive" : "border-border-strong"
+          )}>
+          <span aria-hidden="true" className="pixel-grid size-10 rounded-md border border-border bg-background" />
           <span className="text-label">{prompt}</span>
           {hint && <span className="text-caption text-muted">{hint}</span>}
           <input

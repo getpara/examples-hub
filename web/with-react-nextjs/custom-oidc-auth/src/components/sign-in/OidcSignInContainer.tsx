@@ -2,6 +2,7 @@ import type { FormEvent } from "react";
 import { Alert } from "@/components/ui/Alert";
 import { BackupCodeList } from "@/components/ui/BackupCodeList";
 import { Button } from "@/components/ui/Button";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import { OtpInput } from "@/components/ui/OtpInput";
 import { QrCode } from "@/components/ui/QrCode";
 import { SecretValue } from "@/components/ui/SecretValue";
@@ -32,6 +33,7 @@ export function OidcSignInContainer({ auth, mfa, network }: OidcSignInContainerP
 
   if (!mfa.mode) {
     const status = describeSignInPhase(auth.authPhase, auth.hasPasskeyUrl);
+    const isWaiting = (auth.isPending || Boolean(status)) && !auth.error;
 
     return (
       <SignInPanel title="Sign in with OIDC" description={SIGN_IN_DESCRIPTION} network={network}>
@@ -40,19 +42,24 @@ export function OidcSignInContainer({ auth, mfa, network }: OidcSignInContainerP
             {formatErrorMessage(auth.error)}
           </Alert>
         )}
-        <Button
-          size="lg"
-          fullWidth
-          isLoading={auth.isPending}
-          disabled={!auth.isReady}
-          onClick={() => void auth.signIn()}
-          data-testid="custom-oidc-signin">
-          Sign in with OIDC Provider
-        </Button>
-        {status && (
-          <StatusHint>
-            <span data-testid="custom-oidc-status">{status}</span>
-          </StatusHint>
+        {isWaiting ? (
+          <div data-testid="custom-oidc-status">
+            <OperationProgress
+              variant="sheet"
+              title="Signing in with OIDC"
+              subtitle={status || "Verifying your identity provider session with Para."}
+            />
+          </div>
+        ) : (
+          <Button
+            size="lg"
+            fullWidth
+            isLoading={auth.isPending}
+            disabled={!auth.isReady}
+            onClick={() => void auth.signIn()}
+            data-testid="custom-oidc-signin">
+            Sign in with OIDC provider
+          </Button>
         )}
       </SignInPanel>
     );
@@ -84,13 +91,21 @@ export function OidcSignInContainer({ auth, mfa, network }: OidcSignInContainerP
             : "Enter the 6-digit code from your authenticator app to finish signing in."
         }
         network={network}>
-        {isWaitingForSecret && (
-          <StatusHint>
-            <span data-testid="custom-oidc-mfa-loading">
-              {mfa.isEnrolling ? "Preparing your secret…" : "Two-factor setup is unavailable."}
-            </span>
-          </StatusHint>
-        )}
+        {isWaitingForSecret &&
+          (mfa.isEnrolling ? (
+            <div data-testid="custom-oidc-mfa-loading">
+              <OperationProgress
+                variant="sheet"
+                size="compact"
+                title="Preparing two-factor setup"
+                subtitle="Preparing your secret…"
+              />
+            </div>
+          ) : (
+            <StatusHint>
+              <span data-testid="custom-oidc-mfa-loading">Two-factor setup is unavailable.</span>
+            </StatusHint>
+          ))}
         {mfa.enrollment && (
           <>
             {!qrCode.hasFailed && (

@@ -25,12 +25,12 @@ const TONE_CLASSES: Record<FactTone, string> = {
 
 export function Facts({ rows, className }: FactsProps) {
   return (
-    <dl className={cx("grid border-t border-border", className)}>
+    <dl className={cx("grid rounded-lg border border-border bg-surface px-4", className)}>
       {rows.map((row) => (
         <div
           key={row.label}
-          className="grid grid-cols-[128px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3 sm:grid-cols-[168px_minmax(0,1fr)]">
-          <dt className="font-mono text-mono-label text-muted uppercase">{row.label}</dt>
+          className="grid grid-cols-[112px_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3 last:border-b-0 sm:grid-cols-[140px_minmax(0,1fr)]">
+          <dt className="text-caption text-muted">{row.label}</dt>
           <dd
             title={row.title}
             data-testid={row.testId}

@@ -5,7 +5,7 @@ import SwiftUI
 /// for the active Para EOA, then send a gasless zero-value transaction on Sepolia.
 ///
 /// Mirrors the Expo reference implementation at
-/// `examples-hub/mobile/with-expo-one-click-login/app/(tabs)/smart-account.tsx`.
+/// `examples-hub/mobile/with-expo/src/screens/smart-account/AlchemyAccount.tsx`.
 struct SmartAccountView: View {
     @EnvironmentObject var paraManager: ParaManager
 

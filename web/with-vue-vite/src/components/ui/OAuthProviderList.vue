@@ -45,7 +45,7 @@ withDefaults(
           height="20"
           class="size-icon-md" />
       </template>
-      {{ `${labelPrefix} ${provider.label}` }}
+      {{ `${labelPrefix} ${provider.label}`.trim() }}
     </Button>
   </div>
 </template>

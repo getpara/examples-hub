@@ -7,7 +7,7 @@ import '../../client/para.dart';
 import '../../config/alchemy_config.dart';
 
 /// Mirrors the Expo example at
-/// `examples-hub/mobile/with-expo-one-click-login/app/(tabs)/smart-account.tsx`.
+/// `examples-hub/mobile/with-expo/src/screens/smart-account/AlchemyAccount.tsx`.
 ///
 /// Creates an Alchemy smart account on init, shows the EOA + smart-account
 /// addresses, and lets the user fire a zero-value sponsored transaction on

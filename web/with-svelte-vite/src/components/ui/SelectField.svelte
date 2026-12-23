@@ -27,7 +27,7 @@
 <div class={cx("grid min-w-0 gap-2", disabled && "opacity-50", className)}>
   <label for={selectId} class="truncate text-label tracking-ui">{label}</label>
   <div
-    class="relative flex min-h-control-md items-stretch border border-border-strong bg-surface transition-[border-color,box-shadow] duration-200 ease-brand focus-within:border-foreground focus-within:shadow-[inset_0_-2px_0_var(--color-accent)] motion-reduce:transition-none">
+    class="relative flex min-h-control-md items-stretch rounded-md border border-border-strong bg-surface transition-[border-color,background-color,box-shadow] duration-200 ease-brand focus-within:border-foreground focus-within:bg-background focus-within:shadow-focus motion-reduce:transition-none">
     <select
       id={selectId}
       {disabled}

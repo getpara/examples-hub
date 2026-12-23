@@ -11,12 +11,12 @@ const FRAME_PERMISSIONS = "publickey-credentials-get *; publickey-credentials-cr
 
 export function VerificationFrame({ url, label = "Para verification", title = label }: VerificationFrameProps) {
   return (
-    <div className="grid border border-border-strong bg-surface">
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2 font-mono text-mono-label text-muted">
+    <div className="grid overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-2 text-caption text-muted">
         <Icon name="lock-simple" />
         {label}
       </div>
-      <div className="bg-[radial-gradient(var(--color-border)_1px,transparent_1.5px)] bg-size-[12px_12px]">
+      <div className="dot-grid">
         <iframe
           src={url}
           title={title}

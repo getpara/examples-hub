@@ -36,7 +36,8 @@ export function BridgeExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description={`Connect to bridge USDC from ${BASE.name} to ${ARC.name}. Your wallet is created the first time you sign in.`}
+          title="Bridge USDC"
+          description={`Connect with Para to bridge USDC from ${BASE.name} to ${ARC.name}.`}
           network={ROUTE.networkLabel}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

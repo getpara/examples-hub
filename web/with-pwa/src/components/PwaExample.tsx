@@ -52,7 +52,7 @@ export function PwaExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. Your wallet is created the first time you sign in."
+          description="Connect your wallet to sign messages in Acme."
           network={SEPOLIA.networkLabel}>
           {!isOnline && (
             <Alert variant="warning" title="You are offline">

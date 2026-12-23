@@ -52,7 +52,7 @@ export function ParaModalMultichainExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. One Para account holds a wallet on each chain."
+          description="Connect once to manage EVM, Solana, Cosmos, and Stellar wallets in Acme."
           network={SIGN_IN_NETWORK_LABEL}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

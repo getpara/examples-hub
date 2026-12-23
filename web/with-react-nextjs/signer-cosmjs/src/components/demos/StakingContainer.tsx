@@ -7,7 +7,7 @@ import { Aside } from "@/components/ui/Aside";
 import { Button } from "@/components/ui/Button";
 import { DemoNav } from "@/components/ui/DemoNav";
 import { Facts } from "@/components/ui/Facts";
-import { LoadingMark } from "@/components/ui/LoadingMark";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import { ResultPanel } from "@/components/ui/ResultPanel";
 import { SelectField } from "@/components/ui/SelectField";
 import { StatusHint } from "@/components/ui/StatusHint";
@@ -53,7 +53,7 @@ export function StakingContainer() {
     <RouteWorkbench
       nav={<DemoNav items={DEMOS} currentHref="/staking" />}
       aside={
-        <>
+        <div className="grid content-start divide-y divide-border">
           <ResultPanel
             status={getResultStatus({
               isPending: staking.isLoading,
@@ -71,14 +71,16 @@ export function StakingContainer() {
             errorTitle="Delegation failed"
             errorMessage={formatErrorMessage(staking.error?.message ?? null)}
           />
-          <Aside title="Your delegations" status={staking.isDelegationsLoading ? <LoadingMark /> : undefined}>
-            {delegationRows.length > 0 ? (
+          <Aside title="Your delegations">
+            {staking.isDelegationsLoading && delegationRows.length === 0 ? (
+              <OperationProgress variant="panel" size="compact" title="Loading delegations" />
+            ) : delegationRows.length > 0 ? (
               <Facts rows={delegationRows} />
             ) : (
-              <StatusHint>{staking.isDelegationsLoading ? "Loading delegations." : "No delegations yet."}</StatusHint>
+              <StatusHint>No delegations yet.</StatusHint>
             )}
           </Aside>
-        </>
+        </div>
       }>
       <form onSubmit={delegate}>
         <ActionPanel

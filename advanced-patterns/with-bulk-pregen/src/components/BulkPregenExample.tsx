@@ -52,7 +52,7 @@ export function BulkPregenExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Sign in to create pregen wallets in bulk for X and Telegram handles."
+          description="Sign in to Acme to create pregen wallets in bulk for X and Telegram handles."
           network={SEPOLIA.networkLabel}>
           {!isParaApiKeyConfigured() && (
             <Alert variant="warning" title="Missing API key">
@@ -90,8 +90,9 @@ export function BulkPregenExample() {
             title="Summary"
             status={SUMMARY_STATUS[bulk.stage]}
             emptyMessage="Progress and totals appear here after you create wallets."
-            pendingLabel="Processing"
+            pendingLabel="Creating wallets"
             pendingMessage={`Creating ${pluralizeWallets(bulk.progress.total)}.`}
+            pendingContext={`${bulk.progress.completed} of ${bulk.progress.total}`}
             successLabel="Complete"
             fields={bulk.stage === "processing" ? getProgressFields(bulk.progress) : getSummaryFields(bulk.summary)}>
             {bulk.stage === "complete" && bulk.summary.failed > 0 && (

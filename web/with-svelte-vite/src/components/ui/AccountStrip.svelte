@@ -44,7 +44,7 @@
 
 <section aria-label="Account" class="border-b border-border bg-surface">
   <div
-    class="mx-auto flex max-w-sheet flex-wrap border-border md:min-h-[88px] md:flex-nowrap md:border-x max-md:*:basis-1/2 max-md:[&>*:first-child]:basis-full max-md:[&>*:nth-child(n+2)]:border-t max-md:[&>*:nth-child(2n+3)]:border-l md:[&>*+*]:border-l">
+    class="mx-auto flex max-w-sheet flex-wrap md:min-h-[88px] md:flex-nowrap max-md:*:basis-1/2 max-md:[&>*:first-child]:basis-full max-md:[&>*:nth-child(n+2)]:border-t max-md:[&>*:nth-child(2n+3)]:border-l md:[&>*+*]:border-l">
     <AccountStripCell label={addressLabel} isWide>
       <span class="truncate font-mono text-code">{address}</span>
       {#if addressBadge}
@@ -71,7 +71,7 @@
     {#if showsBalance}
       <AccountStripCell label={balanceLabel} isBusy={isBalanceLoading}>
         {#if isBalanceLoading}
-          <span aria-hidden="true" class="h-3 w-full max-w-24 bg-surface-muted"></span>
+          <span aria-hidden="true" class="h-3 w-full max-w-24 rounded-sm bg-border motion-safe:animate-skeleton-pulse"></span>
         {:else}
           <span data-testid="account-balance-display" class="truncate font-mono text-data tabular-nums">{balance}</span>
         {/if}

@@ -10,8 +10,9 @@ import { Alert } from "@/components/ui/Alert";
 import { Aside } from "@/components/ui/Aside";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Facts } from "@/components/ui/Facts";
+import { Facts, type FactRow } from "@/components/ui/Facts";
 import { Icon } from "@/components/ui/Icon";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import { SignInPanel } from "@/components/ui/SignInPanel";
 import { useAccountBalance } from "@/hooks/useAccountBalance";
 import { useParaModalWallet } from "@/hooks/useParaModalWallet";
@@ -64,7 +65,22 @@ export function Porto7702Example() {
   const keys = portoKeys.keys;
   const isChecking = signer.isLoading || portoKeys.isChecking;
   const isUpgraded = upgrade.isUpgraded || keys.length > 0;
+  const isBusy = isChecking || upgrade.isPending;
   const shortAddress = shortenAddress(wallet.address);
+  const accountFacts: FactRow[] = isBusy
+    ? [
+        { label: "Para EOA", value: shortAddress, tone: "mono", title: wallet.address },
+        { label: "Chain", value: BASE_SEPOLIA.name },
+        { label: "Relay", value: PORTO_RELAY_LABEL, tone: "mono" },
+      ]
+    : [
+        { label: "Para EOA", value: shortAddress, tone: "mono", title: wallet.address },
+        { label: "Porto account", value: shortAddress, tone: "mono", title: wallet.address },
+        { label: "Chain", value: BASE_SEPOLIA.name },
+        { label: "Relay", value: PORTO_RELAY_LABEL, tone: "mono" },
+        { label: "Admin keys", value: countKeysByRole(keys, "admin"), tone: "data" },
+        { label: "Session keys", value: countKeysByRole(keys, "session"), tone: "data" },
+      ];
 
   return (
     <AppShell header={header} footer={footer}>
@@ -84,30 +100,24 @@ export function Porto7702Example() {
         aside={
           <Aside
             title="Account"
-            status={
-              isChecking ? (
-                <Badge>Checking</Badge>
-              ) : isUpgraded ? (
-                <Badge variant="success">Upgraded</Badge>
-              ) : (
-                <Badge>Ready</Badge>
-              )
-            }>
-            <Facts
-              rows={[
-                { label: "Para EOA", value: shortAddress, tone: "mono", title: wallet.address },
-                {
-                  label: "Porto account",
-                  value: isChecking ? "Checking…" : shortAddress,
-                  tone: "mono",
-                  title: isChecking ? undefined : wallet.address,
-                },
-                { label: "Chain", value: BASE_SEPOLIA.name },
-                { label: "Relay", value: PORTO_RELAY_LABEL, tone: "mono" },
-                { label: "Admin keys", value: countKeysByRole(keys, "admin"), tone: "data" },
-                { label: "Session keys", value: countKeysByRole(keys, "session"), tone: "data" },
-              ]}
-            />
+            status={isBusy ? undefined : isUpgraded ? <Badge variant="success">Upgraded</Badge> : <Badge>Ready</Badge>}>
+            {isChecking && (
+              <OperationProgress
+                variant="panel"
+                size="compact"
+                title="Checking account"
+                subtitle={`Verifying Porto delegation status on ${BASE_SEPOLIA.name}.`}
+              />
+            )}
+            {!isChecking && upgrade.isPending && (
+              <OperationProgress
+                variant="panel"
+                size="compact"
+                title="Upgrading account"
+                subtitle={`Authorizing Porto delegation on ${BASE_SEPOLIA.name}.`}
+              />
+            )}
+            <Facts rows={accountFacts} />
           </Aside>
         }>
         <ActionPanel

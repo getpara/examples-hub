@@ -24,7 +24,7 @@ export function OtpInput({
 
   return (
     <div
-      className={cx("group relative grid gap-2", disabled && "opacity-50", className)}
+      className={cx("group relative grid gap-2", isInvalid && "motion-safe:animate-verify-shake", disabled && "opacity-50", className)}
       style={{ gridTemplateColumns: `repeat(${length}, minmax(0, 1fr))` }}>
       <input
         type="text"
@@ -47,16 +47,17 @@ export function OtpInput({
             key={index}
             aria-hidden="true"
             className={cx(
-              "relative flex h-14 items-center justify-center border bg-surface font-mono text-heading tabular-nums transition-[border-color,box-shadow] duration-200 ease-brand motion-reduce:transition-none",
+              "relative flex h-otp-cell items-center justify-center rounded-md border font-mono text-heading tabular-nums transition-[border-color,background-color,box-shadow] duration-200 ease-brand motion-reduce:transition-none",
               isInvalid
-                ? "border-destructive text-destructive"
+                ? "border-destructive bg-background text-destructive shadow-focus-destructive"
                 : digit
-                  ? "border-foreground text-foreground"
-                  : "border-border-strong text-foreground",
-              isActive && "group-focus-within:border-foreground group-focus-within:shadow-[inset_0_-2px_0_var(--color-accent)]"
+                  ? "border-foreground bg-surface text-foreground"
+                  : "border-border-strong bg-surface text-foreground",
+              isActive &&
+                "group-focus-within:border-foreground group-focus-within:bg-background group-focus-within:shadow-focus"
             )}>
             {digit}
-            {isActive && <span className="absolute hidden h-6 w-0.5 bg-accent group-focus-within:block" />}
+            {isActive && <span className="absolute hidden h-icon-lg w-0.5 bg-accent group-focus-within:block" />}
           </span>
         );
       })}

@@ -59,7 +59,7 @@ examples-hub/
 │   └── with-pwa/                 # Progressive Web App
 │
 ├── mobile/                       # Mobile application examples
-│   ├── with-expo-one-click-login/ # Expo with one-click login
+│   ├── with-expo/                # Expo
 │   ├── with-react-native/        # React Native
 │   ├── with-flutter/             # Flutter
 │   └── with-swift/               # Native Swift (iOS)

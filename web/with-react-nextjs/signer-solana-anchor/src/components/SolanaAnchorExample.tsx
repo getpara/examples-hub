@@ -37,7 +37,7 @@ export function SolanaAnchorExample({ children }: { children: ReactNode }) {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. Your wallet is created the first time you sign in."
+          description="Connect your wallet to sign transactions and call Anchor programs in Acme."
           network={SOLANA_DEVNET.networkLabel}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

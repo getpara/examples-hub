@@ -73,7 +73,7 @@ function closeOnEscape(event: KeyboardEvent) {
       <section
         role="dialog"
         :aria-labelledby="titleId"
-        class="grid w-90 max-w-full gap-5 border border-border-strong bg-background p-6 text-foreground shadow-menu">
+        class="grid w-90 max-w-full gap-5 rounded-lg border border-border bg-surface-raised p-6 text-foreground shadow-md">
         <header class="flex items-center justify-between gap-4">
           <h2
             :id="titleId"
@@ -94,8 +94,8 @@ function closeOnEscape(event: KeyboardEvent) {
           </Button>
         </header>
         <div class="grid gap-2">
-          <span class="font-mono text-mono-label text-muted uppercase">{{ connectionLabel }}</span>
-          <code class="border border-border bg-surface p-3 font-mono text-code [overflow-wrap:anywhere]">{{ address }}</code>
+          <span class="text-caption text-muted">{{ connectionLabel }}</span>
+          <code class="rounded-md border border-border bg-surface p-3 font-mono text-code [overflow-wrap:anywhere]">{{ address }}</code>
         </div>
         <div
           v-if="onCopyAddress || explorerHref"
@@ -112,7 +112,7 @@ function closeOnEscape(event: KeyboardEvent) {
             :href="explorerHref"
             target="_blank"
             rel="noreferrer"
-            class="focus-ring state-layer inline-flex min-h-control-md items-center gap-2 px-control-x text-label tracking-ui text-foreground">
+            class="focus-ring state-layer inline-flex min-h-control-md items-center gap-2 rounded-md px-control-x text-label font-medium tracking-ui text-foreground">
             <Icon
               name="arrow-up-right"
               class-name="size-icon-md" />

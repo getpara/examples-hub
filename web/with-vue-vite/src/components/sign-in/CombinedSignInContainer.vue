@@ -55,7 +55,7 @@ const isVerifying = computed(
             name="fingerprint-simple"
             class-name="size-icon-md" />
         </template>
-        Open Passkey Verification
+        Open passkey verification
       </Button>
       <StatusHint>Waiting for the passkey window to finish.</StatusHint>
     </template>
@@ -105,7 +105,7 @@ const isVerifying = computed(
         :is-loading="auth.email.isPending"
         :disabled="!auth.email.email.trim()"
         data-testid="continue-email-button">
-        Continue with Email
+        Continue with email
       </Button>
     </form>
 
@@ -135,7 +135,7 @@ const isVerifying = computed(
         :is-loading="auth.phone.isPending"
         :disabled="!auth.phone.phoneNumber.trim()"
         data-testid="continue-phone-button">
-        Continue with Phone
+        Continue with phone
       </Button>
     </form>
 

@@ -11,12 +11,12 @@ const FRAME_PERMISSIONS = "publickey-credentials-get *; publickey-credentials-cr
 </script>
 
 <template>
-  <div class="grid border border-border-strong bg-surface">
-    <div class="flex items-center gap-2 border-b border-border px-3 py-2 font-mono text-mono-label text-muted">
+  <div class="grid overflow-hidden rounded-lg border border-border bg-surface">
+    <div class="flex items-center gap-2 border-b border-border px-3 py-2 text-caption text-muted">
       <Icon name="lock-simple" />
       {{ label }}
     </div>
-    <div class="bg-[radial-gradient(var(--color-border)_1px,transparent_1.5px)] bg-size-[12px_12px]">
+    <div class="dot-grid">
       <iframe
         :src="url"
         :title="props.title ?? label"

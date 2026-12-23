@@ -14,7 +14,7 @@ export function ExternalLink({ href, children, testId }: ExternalLinkProps) {
       data-testid={testId}
       target="_blank"
       rel="noreferrer"
-      className="focus-ring inline-flex w-fit items-center gap-1 text-label text-foreground underline decoration-border-strong underline-offset-4">
+      className="focus-ring inline-flex w-fit items-center gap-1 rounded-sm text-label text-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-200 ease-brand hover:decoration-foreground motion-reduce:transition-none">
       {children}
       <Icon name="arrow-up-right" className="size-icon-sm" />
     </a>

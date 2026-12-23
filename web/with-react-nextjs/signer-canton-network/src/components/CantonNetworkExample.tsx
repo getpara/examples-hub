@@ -12,6 +12,7 @@ import { Aside } from "@/components/ui/Aside";
 import { Button } from "@/components/ui/Button";
 import { Facts } from "@/components/ui/Facts";
 import { Icon } from "@/components/ui/Icon";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import { SignInPanel } from "@/components/ui/SignInPanel";
 import { StepList } from "@/components/ui/StepList";
 import { SubmissionResult } from "@/components/ui/SubmissionResult";
@@ -239,12 +240,22 @@ export function CantonNetworkExample() {
           {onboardingError}
         </Alert>
       )}
-      <Facts rows={getPartyFacts(party.partyId, party.multiHash)} />
+      {party.isPending ? (
+        <OperationProgress
+          variant="panel"
+          size="compact"
+          title="Allocating Canton party"
+          subtitle="Signing the topology hash and registering on Canton DevNet."
+        />
+      ) : (
+        <Facts rows={getPartyFacts(party.partyId, party.multiHash)} />
+      )}
     </Aside>,
     <SubmissionResult
       key="preapproval"
       status={getResultStatus({ isPending: preapproval.isPending, errorMessage: preapproval.errorMessage, value: preapproval.updateId })}
       emptyMessage="The update ID appears here after Canton accepts the preapproval."
+      pendingTitle="Installing preapproval"
       successTitle="Preapproval submitted"
       successMessage="The validator accepts the proposal shortly."
       errorTitle="Preapproval failed"
@@ -255,6 +266,7 @@ export function CantonNetworkExample() {
       key="tap"
       status={getResultStatus({ isPending: tap.isPending, errorMessage: tap.errorMessage, value: tap.updateId })}
       emptyMessage="The update ID appears here after Canton accepts the tap."
+      pendingTitle="Funding Canton party"
       successTitle="Tap confirmed"
       successMessage="The party now holds Amulet it can spend."
       errorTitle="Tap failed"
@@ -265,6 +277,7 @@ export function CantonNetworkExample() {
       key="transfer"
       status={getResultStatus({ isPending: transfer.isPending, errorMessage: transfer.errorMessage, value: transfer.updateId })}
       emptyMessage="The update ID appears here after Canton accepts the transfer."
+      pendingTitle="Sending Amulet"
       successTitle="Transfer submitted"
       successMessage="Canton accepted the signed transaction."
       errorTitle="Transfer failed"

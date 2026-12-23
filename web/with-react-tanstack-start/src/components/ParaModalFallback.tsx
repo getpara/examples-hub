@@ -16,7 +16,7 @@ export function ParaModalFallback() {
       header={<ExampleHeader scope={EXAMPLE.scope} isConnected={false} isConnecting />}
       footer={<ExampleFooter docsHref={EXAMPLE.docsHref} sourceHref={EXAMPLE.sourceHref} />}>
       <AccountStripSkeleton network={SEPOLIA.name} />
-      <Workbench aside={<ResultPanel status="empty" emptyMessage="The signature appears here after you sign." />}>
+      <Workbench aside={<ResultPanel status="pending" pendingMessage="Restoring your saved Para session." />}>
         <ActionPanel
           title="Sign a message"
           api="useSignMessage().signMessage({ walletId, messageBase64 })"

@@ -42,7 +42,7 @@ export function PhoneSignInContainer({ auth, network }: PhoneSignInContainerProp
               fullWidth
               onClick={auth.openPasskeyWindow}
               icon={<Icon name="fingerprint-simple" className="size-icon-md" />}>
-              Open Passkey Verification
+              Open passkey verification
             </Button>
             <StatusHint>Waiting for the passkey window to finish.</StatusHint>
           </>

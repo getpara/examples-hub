@@ -47,7 +47,7 @@ function moveSelection(event: KeyboardEvent) {
     role="radiogroup"
     :aria-label="label"
     :aria-disabled="disabled || undefined"
-    :class="cx('flex border border-border bg-surface text-label tracking-ui', className)"
+    :class="cx('flex gap-1 rounded-md border border-border bg-surface-2 p-1 text-label tracking-ui', className)"
     @keydown="moveSelection">
     <button
       v-for="(option, index) in options"
@@ -60,9 +60,8 @@ function moveSelection(event: KeyboardEvent) {
       :data-testid="option.testId"
       :class="
         cx(
-          'focus-ring inline-flex min-h-[calc(var(--spacing-control-md)-2px)] flex-1 items-center justify-center gap-2 px-3 whitespace-nowrap transition-colors duration-200 ease-brand motion-reduce:transition-none',
-          index > 0 && 'border-l border-border',
-          option.value === value ? 'bg-primary text-on-primary' : 'text-muted',
+          'focus-ring inline-flex min-h-control-md flex-1 items-center justify-center gap-2 rounded-sm px-3 whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 ease-brand motion-reduce:transition-none',
+          option.value === value ? 'bg-background font-semibold text-foreground shadow-sm' : 'text-muted',
           option.value !== value && !disabled && 'cursor-pointer hover:text-foreground',
           option.value !== value && disabled && 'cursor-not-allowed opacity-50'
         )

@@ -10,14 +10,16 @@ interface PressableRowProps extends Omit<ComponentPropsWithoutRef<"button">, "ti
   trailing?: ReactNode;
   position?: PressableRowPosition;
   tone?: "default" | "accent";
+  isBusy?: boolean;
 }
 
 const POSITION_CLASSES: Record<PressableRowPosition, string> = {
-  standalone: "border-y",
-  "group-first": "border-t",
-  "group-middle": "before:absolute before:top-0 before:right-0 before:left-17 before:border-t before:border-border",
+  standalone: "rounded-lg",
+  "group-first": "rounded-t-lg border-b-0",
+  "group-middle":
+    "rounded-none border-y-0 before:absolute before:inset-x-4 before:top-0 before:border-t before:border-border before:content-['']",
   "group-last":
-    "border-b before:absolute before:top-0 before:right-0 before:left-17 before:border-t before:border-border",
+    "rounded-b-lg border-t-0 before:absolute before:inset-x-4 before:top-0 before:border-t before:border-border before:content-['']",
 };
 
 export function PressableRow({
@@ -27,6 +29,7 @@ export function PressableRow({
   trailing,
   position = "standalone",
   tone = "default",
+  isBusy = false,
   className,
   type = "button",
   ...buttonProps
@@ -37,7 +40,8 @@ export function PressableRow({
     <button
       type={type}
       className={cx(
-        "focus-ring state-layer relative flex min-h-16 w-full cursor-pointer items-center gap-4 border-border px-gutter py-4 text-left text-foreground",
+        "focus-ring relative flex min-h-16 w-full items-center gap-4 border border-border px-4 py-4 text-left text-foreground transition-[background-color,border-color] duration-200 ease-brand motion-reduce:transition-none",
+        isBusy ? "cursor-progress bg-surface-2" : "state-layer cursor-pointer bg-surface",
         POSITION_CLASSES[position],
         className
       )}
@@ -46,7 +50,7 @@ export function PressableRow({
         <span
           aria-hidden="true"
           className={cx(
-            "inline-flex size-8 flex-none items-center justify-center border border-border bg-background",
+            "inline-flex size-mark flex-none items-center justify-center rounded-md border border-border bg-background",
             iconTone
           )}>
           {leading}
@@ -57,7 +61,7 @@ export function PressableRow({
         {subtitle && <span className="truncate text-caption text-muted">{subtitle}</span>}
       </span>
       {trailing && (
-        <span aria-hidden="true" className={cx("inline-flex flex-none items-center", tone === "accent" ? "text-accent" : "text-muted")}>
+        <span aria-hidden="true" className="inline-flex flex-none items-center gap-2 text-caption text-muted">
           {trailing}
         </span>
       )}

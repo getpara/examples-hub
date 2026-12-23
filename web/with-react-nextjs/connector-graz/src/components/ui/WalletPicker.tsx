@@ -1,6 +1,7 @@
 import { useId, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { LoadingMark } from "@/components/ui/LoadingMark";
 import { PickerIcon } from "@/components/ui/PickerIcon";
 import { PressableRow, type PressableRowPosition } from "@/components/ui/PressableRow";
 
@@ -70,14 +71,15 @@ export function WalletPicker({
 
   return (
     <div
-      className="fixed inset-0 z-20 grid items-end bg-foreground/48 md:place-items-center"
+      className="fixed inset-0 z-20 grid items-end bg-scrim md:place-items-center"
       onClick={closeOnBackdrop}
       onKeyDown={closeOnEscape}>
       <section
         role="dialog"
+        aria-modal="true"
         aria-labelledby={titleId}
         data-testid={testId}
-        className="grid w-full gap-5 border-t border-border-strong bg-background px-gutter py-5 text-foreground shadow-menu md:w-105 md:border md:p-6">
+        className="grid w-full gap-5 rounded-t-xl border-t border-border bg-surface-raised px-gutter py-5 text-foreground shadow-lg md:w-105 md:rounded-xl md:border md:p-6 md:shadow-md">
         <header className="flex items-center justify-between gap-4">
           <h2 id={titleId} className="text-heading tracking-snug">
             {title}
@@ -105,9 +107,10 @@ export function WalletPicker({
                   title={option.name}
                   subtitle={isConnecting ? (option.connectingDescription ?? "Continue in your wallet") : option.description}
                   leading={option.mark}
-                  trailing={<PickerIcon name={isConnecting ? "clock" : "caret-right"} className="size-6" />}
+                  trailing={isConnecting ? <LoadingMark /> : <PickerIcon name="caret-right" className="size-icon-sm" />}
                   position={rowPosition(index, options.length)}
                   tone={index === 0 ? "accent" : "default"}
+                  isBusy={isConnecting}
                   aria-busy={isConnecting || undefined}
                   onClick={() => {
                     if (!isConnecting) {

@@ -60,7 +60,7 @@ export function EmailSignInContainer({ auth, isReady, errorMessage, network }: E
             data-testid="custom-auth-otp-input"
           />
           <Button type="submit" size="lg" fullWidth isLoading={auth.isPending} data-testid="verify-code-button">
-            Verify Code
+            Verify code
           </Button>
         </form>
         {cancelButton}
@@ -81,7 +81,7 @@ export function EmailSignInContainer({ auth, isReady, errorMessage, network }: E
           onClick={auth.openPasskeyWindow}
           icon={<Icon name="fingerprint-simple" className="size-icon-md" />}
           data-testid="open-passkey-button">
-          Open Passkey Verification
+          Open passkey verification
         </Button>
         {auth.isPasskeyWindowOpen && <StatusHint>Waiting for the passkey window to finish.</StatusHint>}
         {cancelButton}

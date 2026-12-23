@@ -1556,144 +1556,144 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/aa-alchemy@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-alchemy@npm:3.33.0"
+"@getpara/aa-alchemy@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-alchemy@npm:3.34.0"
   dependencies:
     "@aa-sdk/core": "npm:^4.84.1"
     "@account-kit/infra": "npm:^4.84.1"
     "@account-kit/smart-contracts": "npm:^4.84.1"
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
   peerDependencies:
     viem: ^2.45.0
-  checksum: 10c0/1e1988996846fcbd4cb14166ef02230460763d5930fe1d9d2ceb5ceef47256d25186171942b43c2c44675695cf3764e2bfaa980e8229997c064d7a0ff857a0c8
+  checksum: 10c0/add8a222409ab4f2760dceee27a2a9daee8f880adbc22d75ebbdf1c97947566fdfb9dd720d2b0b1520ca2c289040dfd2b83b5f7d60b13d65b7184ba4785b255b
   languageName: node
   linkType: hard
 
-"@getpara/aa-biconomy@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-biconomy@npm:3.33.0"
+"@getpara/aa-biconomy@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-biconomy@npm:3.34.0"
   dependencies:
     "@biconomy/abstractjs": "npm:1.1.21"
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     "@metamask/delegation-toolkit": "npm:^0.11.0"
     "@rhinestone/module-sdk": "npm:0.4.0"
     "@safe-global/types-kit": "npm:^3.0.0"
   peerDependencies:
     viem: ^2.26.2
-  checksum: 10c0/efcbe2559cf0574a5785abf33a33703a4d9e2224102bd6e0bb9ee9d9256e8b07db641b71a7ba29b664091c5b3f45f469f3315561f2192d6fc9b0405cd89222aa
+  checksum: 10c0/59bc8ab634224c9d8840eda782576baaa6affb3bf98e623d4ce695330eed550cfddb3fb11d5a13c6a12c6ef668efe49a47784e2d8076a451ed0dca541850ce7a
   languageName: node
   linkType: hard
 
-"@getpara/aa-cdp@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-cdp@npm:3.33.0"
+"@getpara/aa-cdp@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-cdp@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
   peerDependencies:
     viem: ^2.18.0
-  checksum: 10c0/704153e48ac316d5ce35b8772467c200bda3770f978d4947e042bdb720c3042964a7a5f90f4bdb35850bb871180758a5e94380b48802302bcfbabb6d2ede1b7f
+  checksum: 10c0/a90796a7f93f3ae9ccb7c38dd0295cdaf914258baa7fc99198d8a14a6d9e0632ed3d729fee54d0781a34efced7b79a460d080b749a7216a72f8a8c1908afda7f
   languageName: node
   linkType: hard
 
-"@getpara/aa-gelato@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-gelato@npm:3.33.0"
+"@getpara/aa-gelato@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-gelato@npm:3.34.0"
   dependencies:
     "@gelatocloud/gasless": "npm:^0.0.12"
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
   peerDependencies:
     viem: ^2.28.0
-  checksum: 10c0/472a185961ec7e3c03638234b3de2dbefe8d6e7dad2e49bce6070c2123cea1fde0bddfc2344a8cd050f52f585241d1b191e5ee1b5d58d77165d6bc60cc29c883
+  checksum: 10c0/b0f6281b98094a9ba31e0169437c65a602cfa4020cd2dea99160e78783aad156f5a3fd5130f5e3a7e7e4c9cf68331024e3319308d101abf25d0d8db4ff5bf778
   languageName: node
   linkType: hard
 
-"@getpara/aa-pimlico@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-pimlico@npm:3.33.0"
+"@getpara/aa-pimlico@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-pimlico@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     ox: "npm:^0.8.0"
     permissionless: "npm:^0.2.12"
   peerDependencies:
     viem: ^2.28.1
-  checksum: 10c0/9c6e7be696747b8adc0a034a9fe8785f59ff5c2f5672fa71335dd395cfa0bb6d1d4f2e6b07c55d313158fa59ea957f2dfb4e9d0ae35471837ac0b0139a4c6d1f
+  checksum: 10c0/16193961d9f32f570895f47705a3b662b8d267519c247a764a0f074a760e3464eb4eeefea0244a94c7a518d1374037dab473d7658d8c8c376cf12140e0cbfa23
   languageName: node
   linkType: hard
 
-"@getpara/aa-porto@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-porto@npm:3.33.0"
+"@getpara/aa-porto@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-porto@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     porto: "npm:^0.2.37"
   peerDependencies:
     "@wagmi/core": ^2.16.7 || ^3.0.0
     viem: ^2.37.0
-  checksum: 10c0/26ecb3dcc81e9c49537fa405ca949265c8d81fb4f5346903cf1213602d3874a2cfb502835fb7bdfa2871c1226864b629f913ddbe61fcfea65a603bd1e30df03f
+  checksum: 10c0/c742890e1bea48dc462588d0cf840d526af68d77df2467054037d49dbf0d9f0cdf0b4b561b40d8661eeec7a10c57c042ad1129b692c624e165294eb6f7d72707
   languageName: node
   linkType: hard
 
-"@getpara/aa-rhinestone@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-rhinestone@npm:3.33.0"
+"@getpara/aa-rhinestone@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-rhinestone@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     "@rhinestone/module-sdk": "npm:0.4.0"
     "@rhinestone/sdk": "npm:~1.2.16"
   peerDependencies:
     viem: ^2.38.0
-  checksum: 10c0/c62d40c0449321b2b337346b0517ca846746476de6c28d0ab2c7c31cc4c7fb767c37ee0102d4773a0a1543e86cf4b11da588d472ebef868395fcc9b5895d3167
+  checksum: 10c0/5edfc5488f3561d1e1a27630dc931cb6344991834b4e3348677396a78afbef967fdf986e2dd9d03aa02f8f74f80b3ab7e0f3056999c1ccf5df16554d336bc22d
   languageName: node
   linkType: hard
 
-"@getpara/aa-safe@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-safe@npm:3.33.0"
+"@getpara/aa-safe@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-safe@npm:3.34.0"
   dependencies:
-    "@getpara/aa-pimlico": "npm:3.33.0"
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/aa-pimlico": "npm:3.34.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     ox: "npm:^0.8.0"
     permissionless: "npm:^0.2.12"
   peerDependencies:
     viem: ^2.28.1
-  checksum: 10c0/4b2bcf9e80dc47850179042ab243153f85b491df016b38447e205e2ea5c7f03593af96010eafff0bc4b331c92a7126328b2f66da08aa88461bb2ee5558203f34
+  checksum: 10c0/f04ac3592c71dc22b76bddebee9e7dbadb499363481e53dd326a0e2862916ff5e9069f22ac343c0b3bec268e9c1c46bc2ebb95ba965d70e529f7938161a5b9c2
   languageName: node
   linkType: hard
 
-"@getpara/aa-thirdweb@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-thirdweb@npm:3.33.0"
+"@getpara/aa-thirdweb@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-thirdweb@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     thirdweb: "npm:^5.118.2"
   peerDependencies:
     viem: ^2.10.0
-  checksum: 10c0/e7342759023346bed29e8c8972b10737d1e56b92e33a890c78939ec7cf1e75266cec43ba2273a26c8fb518cb7ed6ba1d3ab0807a9b4b8029e8dd4366129c50b7
+  checksum: 10c0/1058736c455571d887ca518cb06c2d577e165a6559a25bc38213f1313f9c8e6701de8c5357067b652c620e19bd856abe7a69f23adad4cf8e200a2f1f0f36e1b8
   languageName: node
   linkType: hard
 
-"@getpara/aa-zerodev@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/aa-zerodev@npm:3.33.0"
+"@getpara/aa-zerodev@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/aa-zerodev@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     "@zerodev/ecdsa-validator": "npm:^5.4.3"
     "@zerodev/sdk": "npm:^5.4.3"
     events: "npm:^3.3.0"
   peerDependencies:
     viem: ^2.28.0
-  checksum: 10c0/284f7dfe0e952cb5a76471fd4ab61e63daaada1b1c19302a2330fc833d722314de1cf8a1e54e326ab71f9a7389e8d0bcedfe397e8da6612534f7ffec7d8d105a
+  checksum: 10c0/1afa0717026a0745c23a950dbd2d4ba575bc4cef4efb36fff4fca99a8c30bdb335cc85d770c6a071f26ccdaebedb11f652c981dc1652709046a7ab29c75303ec
   languageName: node
   linkType: hard
 
-"@getpara/core-sdk@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/core-sdk@npm:3.33.0"
+"@getpara/core-sdk@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/core-sdk@npm:3.34.0"
   dependencies:
     "@celo/utils": "npm:^8.0.2"
     "@getpara/shared": "npm:^1.47.0"
-    "@getpara/user-management-client": "npm:3.33.0"
+    "@getpara/user-management-client": "npm:3.34.0"
     "@noble/curves": "npm:^1.9.7"
     "@noble/hashes": "npm:^1.5.0"
     "@opentelemetry/api": "npm:^1.9.1"
@@ -1714,31 +1714,31 @@ __metadata:
     node-forge: "npm:^1.4.0"
     uuid: "npm:^11.1.1"
     xstate: "npm:^5.24.0"
-  checksum: 10c0/7af19fa959003e1bd28cb502890be7a1984f29b844c38e3ce96de1bd8eb5a812d0f15a8ddf18e428558aea68d59efd0b5ced916d652ecd8c18d06abc8bf4c400
+  checksum: 10c0/cc64415534fa71be5f5d6a616d5986b62194d53630d37b1432be457ccc6526ca6f6632ce18d2b1c39566c78a777b8154c21ebde252d3b0c25110ce53dc27ff4d
   languageName: node
   linkType: hard
 
-"@getpara/cosmjs-v0-integration@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/cosmjs-v0-integration@npm:3.33.0"
+"@getpara/cosmjs-v0-integration@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/cosmjs-v0-integration@npm:3.34.0"
   dependencies:
     "@cosmjs/amino": "npm:>=0.32.4"
     "@cosmjs/crypto": "npm:>=0.32.4"
     "@cosmjs/proto-signing": "npm:>=0.32.4"
     "@cosmjs/stargate": "npm:>=0.32.4"
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
     cosmjs-types: "npm:>=0.9.0"
-  checksum: 10c0/70a8a62871334390080c8a262f889e8ddc9a7870ab8f651f893c6215ec4c7250bb406e8e3faa1e7fef1eabbe67c691dd9691aecf76910ce4f8f2b4a816591070
+  checksum: 10c0/c0411e0190774d0eee2994790abe9ad90b09cfc60b6d4eb1282a1864e542e15060d5afec229c835015e75e04fa27d424fc936fdd11db0167463a6a0056124811
   languageName: node
   linkType: hard
 
-"@getpara/cosmos-wallet-connectors@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/cosmos-wallet-connectors@npm:3.33.0"
+"@getpara/cosmos-wallet-connectors@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/cosmos-wallet-connectors@npm:3.34.0"
   dependencies:
-    "@getpara/graz-connector": "npm:3.33.0"
-    "@getpara/react-common": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/graz-connector": "npm:3.34.0"
+    "@getpara/react-common": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
     zustand: "npm:^4.5.2"
     zustand-sync-tabs: "npm:^0.2.2"
   peerDependencies:
@@ -1750,29 +1750,29 @@ __metadata:
     graz: ">=0.4.1"
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/88ff5825e547ab13ae5c814adaf95abc95d0b951d7ef111a1cd72e66e0693a88fe7ec822e357e450e72aa64d72fe37d9e0b4585f3ac8ce36be70c5ea6ca71109
+  checksum: 10c0/f7d1bb935bddf74bd56c14c7625f3e45d6df4f95f22bfc4817479dc3c903a4636adb94e46e682f70e8e7d490373f4ed97fc91cc6b0e322602d42ca994c7ef009
   languageName: node
   linkType: hard
 
-"@getpara/ethers-v6-integration@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/ethers-v6-integration@npm:3.33.0"
+"@getpara/ethers-v6-integration@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/ethers-v6-integration@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
   peerDependencies:
     ethers: ^6.13.5
-  checksum: 10c0/33b31914def0db112181807d8da9518932b3f9bf59348b47da6645f5d56ae6dee6e7bd01e9eb6d3c4fe51dcd75d0c9453cbf348f0e7bcb5395c527d225626413
+  checksum: 10c0/aee0b4cd646a7d338c853301f160e4c319c89d63e7c66df3b649018fb75b0cb73bbda1e5caa354a12a74c0480280434c94161bcbf6c7fb30d6b87aab3e5f6805
   languageName: node
   linkType: hard
 
-"@getpara/evm-wallet-connectors@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/evm-wallet-connectors@npm:3.33.0"
+"@getpara/evm-wallet-connectors@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/evm-wallet-connectors@npm:3.34.0"
   dependencies:
     "@coinbase/wallet-sdk": "npm:4.3.0"
-    "@getpara/react-common": "npm:3.33.0"
-    "@getpara/wagmi-v2-connector": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/react-common": "npm:3.34.0"
+    "@getpara/wagmi-v2-connector": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
     "@safe-global/safe-apps-provider": "npm:0.18.6"
     "@safe-global/safe-apps-sdk": "npm:9.1.0"
     "@walletconnect/ethereum-provider": "npm:2.23.0"
@@ -1789,17 +1789,17 @@ __metadata:
   peerDependenciesMeta:
     "@farcaster/miniapp-wagmi-connector":
       optional: true
-  checksum: 10c0/ca157d9c979ad47bde59e93ada1285d9750b6611efa04e64d84a2f1c1aa288943b5e1238a1b56da95d1914fe8291d05de70ca9d4e99e21cfa529c5dce46129e7
+  checksum: 10c0/26c3bafaa15ce5643e1bb047f1bb9fde8ee0e0774fc15e7587993ee806f6eeaaf5abf84c13e13832fda9f957336ca63148ebd76cd84e40f6740f2cba430801a0
   languageName: node
   linkType: hard
 
-"@getpara/graz-connector@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/graz-connector@npm:3.33.0"
+"@getpara/graz-connector@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/graz-connector@npm:3.34.0"
   dependencies:
     "@cosmjs/encoding": "npm:>=0.32.4"
-    "@getpara/cosmjs-v0-integration": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/cosmjs-v0-integration": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
   peerDependencies:
     "@cosmjs/amino": ">=0.32.4"
     "@cosmjs/cosmwasm-stargate": ">=0.32.4"
@@ -1808,26 +1808,26 @@ __metadata:
     cosmjs-types: ">=0.9.0"
     graz: ">=0.4.1"
     react: ">=18"
-  checksum: 10c0/d98def724a38c4412a00e7e0667f99941d2949454d20fd5ce1151066beaa1c06887a8638c8125c0d3a5bbebd965e8430538cdedbc15fdcf1f1ca1b3d02a8d038
+  checksum: 10c0/ffbddb3a967e5a39b430a53c1fceb90e543a3da955044a4788bc8e99861bcd6e925778eb6e9ba69bcfe03b1b6092b498d56062fdd2358d2d005bac0185508403
   languageName: node
   linkType: hard
 
-"@getpara/react-common@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/react-common@npm:3.33.0"
+"@getpara/react-common@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/react-common@npm:3.34.0"
   dependencies:
-    "@getpara/user-management-client": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/user-management-client": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/0f6d808370bd1c81c1f3ac390b78e80d16b472723e71a4ba82586423c7f7e6b2738bf85407993c14049f24edf4f97b857de7176a75bf36214c52ab4848d4ad8d
+  checksum: 10c0/ae34084ffa77b7a8ae6518a26568dbdf23de1f48669a5d6c80ff0a2ca457f90d4264fd8b8022f68dbcff0fce2e10f3caffcb742355d1dc742d6d6b7bc67d5b6b
   languageName: node
   linkType: hard
 
-"@getpara/react-component-library@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/react-component-library@npm:3.33.0"
+"@getpara/react-component-library@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/react-component-library@npm:3.34.0"
   dependencies:
     "@radix-ui/react-avatar": "npm:^1.1.2"
     "@radix-ui/react-checkbox": "npm:^1.3.3"
@@ -1865,15 +1865,15 @@ __metadata:
   peerDependencies:
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/08cf0c6563d83c692933c621793ccafe732bd16b90f9b9d071b5c2c92c3cc97bbfbc589bc2462eeb4738416d57ec111783ea39b1f9ee14398bb833dfbceb30b0
+  checksum: 10c0/6d533cea8f499127c5284fb262fbe0b32cd58c0af49033c138b9cc5a7f24afab18143eb28e33ce488af32b9f0ffb0569a8561956259ccbe5c9a751891541ba79
   languageName: node
   linkType: hard
 
-"@getpara/react-core@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/react-core@npm:3.33.0"
+"@getpara/react-core@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/react-core@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
     zustand: "npm:^5.0.0"
   peerDependencies:
     "@cosmjs/amino": ">=0.32.4"
@@ -1945,21 +1945,21 @@ __metadata:
       optional: true
     viem:
       optional: true
-  checksum: 10c0/a160960a67ac293bb39ba8768b551cc9e6423981121970f9232fe69c9d2b46e8afc1079e6f49fecdc37e8b35d367a8268d915abc3c137c3c85fa844fb6a0923e
+  checksum: 10c0/1ae19a94cf14051b2a7c5e6c65c4730ea414132fa7ee86246a058288cb9dbe6345b363a5be67835db5de74547ed028255738d390deae0e70956527e09907e39d
   languageName: node
   linkType: hard
 
-"@getpara/react-sdk-lite@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/react-sdk-lite@npm:3.33.0"
+"@getpara/react-sdk-lite@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/react-sdk-lite@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
-    "@getpara/react-common": "npm:3.33.0"
-    "@getpara/react-component-library": "npm:3.33.0"
-    "@getpara/react-core": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
+    "@getpara/react-common": "npm:3.34.0"
+    "@getpara/react-component-library": "npm:3.34.0"
+    "@getpara/react-core": "npm:3.34.0"
     "@getpara/shared": "npm:^1.47.0"
-    "@getpara/user-management-client": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/user-management-client": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
     "@opentelemetry/api": "npm:^1.9.1"
     date-fns: "npm:^3.6.0"
     detect-browser: "npm:^5.3.0"
@@ -2046,13 +2046,13 @@ __metadata:
       optional: true
   bin:
     setup-para: dist/cli/cli.mjs
-  checksum: 10c0/f75bb5f7e3f457cbac5718fd559251d8d3602a7d788d4186ddc64ec15194810133f98dcc0d72d7e418991888cd569dae65033009db24dd4b60700f93d227315d
+  checksum: 10c0/fd7b1310b3e9a9682545a36f8959a898b6e6280442d976d2dfa538c5a8def3bc226f668b723e0f257994191f875f77937aec39a8bfdbfbb28a1d1047a1e65d81
   languageName: node
   linkType: hard
 
-"@getpara/react-sdk@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/react-sdk@npm:3.33.0"
+"@getpara/react-sdk@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/react-sdk@npm:3.34.0"
   dependencies:
     "@cosmjs/amino": "npm:>=0.32.4"
     "@cosmjs/cosmwasm-stargate": "npm:>=0.32.4"
@@ -2060,27 +2060,27 @@ __metadata:
     "@cosmjs/proto-signing": "npm:>=0.32.4"
     "@cosmjs/stargate": "npm:>=0.32.4"
     "@cosmjs/tendermint-rpc": "npm:>=0.32.4"
-    "@getpara/aa-alchemy": "npm:3.33.0"
-    "@getpara/aa-biconomy": "npm:3.33.0"
-    "@getpara/aa-cdp": "npm:3.33.0"
-    "@getpara/aa-gelato": "npm:3.33.0"
-    "@getpara/aa-pimlico": "npm:3.33.0"
-    "@getpara/aa-porto": "npm:3.33.0"
-    "@getpara/aa-rhinestone": "npm:3.33.0"
-    "@getpara/aa-safe": "npm:3.33.0"
-    "@getpara/aa-thirdweb": "npm:3.33.0"
-    "@getpara/aa-zerodev": "npm:3.33.0"
-    "@getpara/cosmjs-v0-integration": "npm:3.33.0"
-    "@getpara/cosmos-wallet-connectors": "npm:3.33.0"
-    "@getpara/ethers-v6-integration": "npm:3.33.0"
-    "@getpara/evm-wallet-connectors": "npm:3.33.0"
-    "@getpara/react-core": "npm:3.33.0"
-    "@getpara/react-sdk-lite": "npm:3.33.0"
-    "@getpara/solana-signers-v2-integration": "npm:3.33.0"
-    "@getpara/solana-wallet-connectors": "npm:3.33.0"
-    "@getpara/stellar-sdk-v14-integration": "npm:3.33.0"
-    "@getpara/sui-sdk-integration": "npm:3.33.0"
-    "@getpara/viem-v2-integration": "npm:3.33.0"
+    "@getpara/aa-alchemy": "npm:3.34.0"
+    "@getpara/aa-biconomy": "npm:3.34.0"
+    "@getpara/aa-cdp": "npm:3.34.0"
+    "@getpara/aa-gelato": "npm:3.34.0"
+    "@getpara/aa-pimlico": "npm:3.34.0"
+    "@getpara/aa-porto": "npm:3.34.0"
+    "@getpara/aa-rhinestone": "npm:3.34.0"
+    "@getpara/aa-safe": "npm:3.34.0"
+    "@getpara/aa-thirdweb": "npm:3.34.0"
+    "@getpara/aa-zerodev": "npm:3.34.0"
+    "@getpara/cosmjs-v0-integration": "npm:3.34.0"
+    "@getpara/cosmos-wallet-connectors": "npm:3.34.0"
+    "@getpara/ethers-v6-integration": "npm:3.34.0"
+    "@getpara/evm-wallet-connectors": "npm:3.34.0"
+    "@getpara/react-core": "npm:3.34.0"
+    "@getpara/react-sdk-lite": "npm:3.34.0"
+    "@getpara/solana-signers-v2-integration": "npm:3.34.0"
+    "@getpara/solana-wallet-connectors": "npm:3.34.0"
+    "@getpara/stellar-sdk-v14-integration": "npm:3.34.0"
+    "@getpara/sui-sdk-integration": "npm:3.34.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
     "@meldcrypto/sdk": "npm:^0.8.0"
     "@mysten/sui": "npm:^2.0.0"
     "@solana-mobile/wallet-adapter-mobile": "npm:^2.2.0"
@@ -2111,7 +2111,7 @@ __metadata:
   peerDependenciesMeta:
     wagmi:
       optional: true
-  checksum: 10c0/4ce8260c7ddab219c16b174573d7575cc89f8c282d5e3436d06c6079667f3c20988d52a45dcdf2e9e04a17fdf77b917bd1c0086521af3a922a4b00d21ffceb95
+  checksum: 10c0/83bbd1b2183c3795aea353700383a5c44c5ed146d0281a68bb77debc0a191a96c883939979ca035555601ed65d036a762452b29493a2a0f5e2d0b93bd8d96ef5
   languageName: node
   linkType: hard
 
@@ -2124,11 +2124,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/solana-signers-v2-integration@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/solana-signers-v2-integration@npm:3.33.0"
+"@getpara/solana-signers-v2-integration@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/solana-signers-v2-integration@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
     "@solana/addresses": "npm:^2.2.1"
     "@solana/keys": "npm:^2.2.1"
     "@solana/rpc-api": "npm:^2.2.1"
@@ -2136,16 +2136,16 @@ __metadata:
     "@solana/signers": "npm:^2.2.1"
     "@solana/transactions": "npm:^2.2.1"
     bs58: "npm:^6.0.0"
-  checksum: 10c0/4564a86e438a0708aacf05dcbebd9f7e31d502a7b1acd9d8a0c3bfdc05ce7ca36c39dbf90b95ad225184661d90ca6d7d68135286d23d97b7886e59ca0cc9db04
+  checksum: 10c0/8a41dcca1822c2e2b8005ba145d654874777a50e5930d42b0af706080584d52f8572c107bf816c3be7a93bbfe4ed99a600b7264907a82d7bb0be0bfb4527aab5
   languageName: node
   linkType: hard
 
-"@getpara/solana-wallet-connectors@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/solana-wallet-connectors@npm:3.33.0"
+"@getpara/solana-wallet-connectors@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/solana-wallet-connectors@npm:3.34.0"
   dependencies:
-    "@getpara/react-common": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/react-common": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
     "@solana/signers": "npm:^2.2.1"
     bs58: "npm:^6.0.0"
   peerDependencies:
@@ -2160,81 +2160,81 @@ __metadata:
   peerDependenciesMeta:
     "@farcaster/mini-app-solana":
       optional: true
-  checksum: 10c0/f946e880b5a33c2eb792aebbb7423f9029080eda01b8b6830619d789b003aa7a5e8c266610ca368239a993afce428c898237d863818003cf7f372a348477573e
+  checksum: 10c0/f23f4ab6b43551b689f9f87aba366a6386e3464e3360ee4b3df626ca77f1909647c3fbf960951e42f2bae128a5d8cb0b99378f0a07a03ba387352e696ba736a4
   languageName: node
   linkType: hard
 
-"@getpara/stellar-sdk-v14-integration@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/stellar-sdk-v14-integration@npm:3.33.0"
+"@getpara/stellar-sdk-v14-integration@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/stellar-sdk-v14-integration@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
     "@types/json-schema": "npm:^7.0.15"
     "@types/urijs": "npm:^1.19.26"
     bs58: "npm:^6.0.0"
   peerDependencies:
     "@stellar/stellar-sdk": ^14.0.0
-  checksum: 10c0/aee2a68f838ed3cd3f0bb4e506fc79f4e0f987eb9e448aee1297bbefe203c682902ab20473aff5c98f9aed13ea1dccf899c506d8355bc9bd451f6867e8a1e535
+  checksum: 10c0/4e767cadb7a19ec1a99ac07ef719766cd5ca1a3a64a156f07fa7d78c80f464154dd59e061ccd67541d30783d5479c3e83b824ea0a437a299751374446c6356b3
   languageName: node
   linkType: hard
 
-"@getpara/sui-sdk-integration@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/sui-sdk-integration@npm:3.33.0"
+"@getpara/sui-sdk-integration@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/sui-sdk-integration@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
     "@noble/hashes": "npm:^1.5.0"
     bs58: "npm:^6.0.0"
   peerDependencies:
     "@mysten/sui": ^2.0.0
-  checksum: 10c0/dc5a7a9d448398ec7d62514fc144b5036f850922c5229828aa5b0741bbf85f351a7db7afae8ae6f42a824aedf4cbdc3933ed0e608df054e9135fe109c2b41bdd
+  checksum: 10c0/55b31cfee067ecb9af8108552e3cc764e49154b373debd78f257a0064be878bda1388ed3667c6cd7d3bd940cb8360e43acd14e3774f922197854ddbf3f574386
   languageName: node
   linkType: hard
 
-"@getpara/user-management-client@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/user-management-client@npm:3.33.0"
+"@getpara/user-management-client@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/user-management-client@npm:3.34.0"
   dependencies:
     "@getpara/shared": "npm:^1.47.0"
     "@opentelemetry/api": "npm:^1.9.1"
     axios: "npm:^1.8.4"
     axios-retry: "npm:^4.5.0"
     libphonenumber-js: "npm:^1.11.7"
-  checksum: 10c0/a895fce8c0cea6e50175f41e93be53ee5333942db608a328e19d10db70e3c8d21c4b9f1189190e22cfab6cee635b55591e2fd5152e5b8d391500e9ad03063109
+  checksum: 10c0/8d6d46c40401fe84b23e4b71f5f74f51bf49ab55f0ac7ee128dbb03e8eceab005eabec3a89c588d4ee76a4cc6ee83e4f07555242c8de1a595cd918bad0ad0e66
   languageName: node
   linkType: hard
 
-"@getpara/viem-v2-integration@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/viem-v2-integration@npm:3.33.0"
+"@getpara/viem-v2-integration@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/viem-v2-integration@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
   peerDependencies:
     viem: ^2.10.0
-  checksum: 10c0/9583ca4a6b7ee0825ecabbd7f6814358c8c4d60d594f714fc084002a7a7195ce0d419784feb3e433b4239ffd7268b5be1d5c2c474f80b5237365d0b5c6f122b7
+  checksum: 10c0/ec6792f567367f920d4461d9c41714c39cda25b06dfa8a6f453f7371ec63341299807a1b267a8c6efa4a83aca85c645cc53a37ca68cf78000c34473133a5f667
   languageName: node
   linkType: hard
 
-"@getpara/wagmi-v2-connector@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/wagmi-v2-connector@npm:3.33.0"
+"@getpara/wagmi-v2-connector@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/wagmi-v2-connector@npm:3.34.0"
   dependencies:
-    "@getpara/viem-v2-integration": "npm:3.33.0"
-    "@getpara/web-sdk": "npm:3.33.0"
+    "@getpara/viem-v2-integration": "npm:3.34.0"
+    "@getpara/web-sdk": "npm:3.34.0"
     eventemitter3: "npm:^5.0.1"
   peerDependencies:
     "@wagmi/core": ^2.16.7 || ^3.0.0
     viem: ^2.10.0
-  checksum: 10c0/a9bf411f227318e1f79e82cc4327d72b37141613d6cda0852620c3b06dda656adbf2931ef63666ae8450770813b2b650c29141a50dc6af15d3f351cce254c39a
+  checksum: 10c0/c007a2d3bc1aa125dc1949cd1ea20726fab401b3c4f6e7b8b9f6d5248189aef8594a9c1dc4163b4099ca32e996bf5bf94a3e715b56af7579307c237f29e20ef5
   languageName: node
   linkType: hard
 
-"@getpara/web-sdk@npm:3.33.0":
-  version: 3.33.0
-  resolution: "@getpara/web-sdk@npm:3.33.0"
+"@getpara/web-sdk@npm:3.34.0":
+  version: 3.34.0
+  resolution: "@getpara/web-sdk@npm:3.34.0"
   dependencies:
-    "@getpara/core-sdk": "npm:3.33.0"
-    "@getpara/user-management-client": "npm:3.33.0"
+    "@getpara/core-sdk": "npm:3.34.0"
+    "@getpara/user-management-client": "npm:3.34.0"
     "@opentelemetry/api": "npm:^1.9.1"
     "@scure/base": "npm:^1.2.6"
     buffer: "npm:6.0.3"
@@ -2242,7 +2242,7 @@ __metadata:
     node-forge: "npm:^1.4.0"
     ua-parser-js: "npm:^2.0.2"
     uuid: "npm:^11.1.1"
-  checksum: 10c0/97c6227a1baa83221a000c1d660b82686d8f421d5cb9935f0930285029ebf1b86c6f6e8f741da2044a2667bfd1927b4a437354136c34cbc0c89469d5740e4f06
+  checksum: 10c0/359e940c12755b5f6708142fa1405aa37a4222fdb76d895cef804a261c3c0a4fc0c033f72f4053448c51b30b6258191ff4ff0248c134971600049cefa1beff77
   languageName: node
   linkType: hard
 
@@ -14544,7 +14544,7 @@ __metadata:
     "@cosmjs/stargate": "npm:0.39.0"
     "@cosmjs/tendermint-rpc": "npm:0.39.0"
     "@eslint/js": "npm:10.0.1"
-    "@getpara/react-sdk": "npm:3.33.0"
+    "@getpara/react-sdk": "npm:3.34.0"
     "@tailwindcss/postcss": "npm:4.3.0"
     "@tanstack/react-query": "npm:5.101.0"
     "@types/node": "npm:25.9.1"

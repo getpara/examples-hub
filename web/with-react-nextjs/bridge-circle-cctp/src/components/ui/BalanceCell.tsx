@@ -12,7 +12,7 @@ export function BalanceCell({ label, value, isLoading = false, unavailableLabel 
   return (
     <AccountStripCell label={label} isBusy={isLoading}>
       {isLoading ? (
-        <span aria-hidden="true" className="h-3 w-full max-w-24 bg-surface-muted" />
+        <span aria-hidden="true" className="h-3 w-full max-w-24 rounded-sm bg-border motion-safe:animate-skeleton-pulse" />
       ) : (
         <span data-testid={testId} className="truncate font-mono text-data tabular-nums">
           {value ?? unavailableLabel}

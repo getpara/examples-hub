@@ -46,7 +46,7 @@ export function ReownAppKitExample() {
       <AppShell header={header} footer={footer}>
         <SignInPanel
           title="Connect a wallet"
-          description="Open Reown AppKit and choose Para."
+          description="Open Reown AppKit and choose Para, or any wallet AppKit supports."
           network={network.networkName}>
           <Button size="lg" fullWidth onClick={wallet.openAppKit} data-testid="auth-connect-button">
             Connect wallet
