@@ -6,7 +6,7 @@ Native and cross-platform mobile application examples.
 
 ```
 mobile/
-├── with-expo-one-click-login/   # Expo with one-click login flow
+├── with-expo/                   # Expo with auth, wallets, signing, smart accounts and ramps
 ├── with-react-native/           # React Native (bare workflow)
 ├── with-flutter/                # Flutter (Dart)
 └── with-swift/                  # Native Swift (iOS)
@@ -16,7 +16,7 @@ mobile/
 
 | Example | Framework | Platform | Description |
 |---------|-----------|----------|-------------|
-| `with-expo-one-click-login` | Expo | iOS, Android | One-click login with passkeys |
+| `with-expo` | Expo | iOS, Android | Auth, wallets on five chains, signing, smart accounts and ramps |
 | `with-react-native` | React Native | iOS, Android | Bare React Native workflow |
 | `with-flutter` | Flutter | iOS, Android | Cross-platform Flutter app |
 | `with-swift` | Swift | iOS | Native iOS implementation |
@@ -25,7 +25,7 @@ mobile/
 
 ### Expo
 ```bash
-cd with-expo-one-click-login
+cd with-expo
 yarn install
 npx expo start
 ```

@@ -6,7 +6,7 @@ interface ChainCardGridProps {
 
 export function ChainCardGrid({ children }: ChainCardGridProps) {
   return (
-    <div className="grid grid-cols-1 *:border-border max-md:[&>*+*]:border-t md:grid-cols-2 md:[&>*:nth-child(even)]:border-l md:[&>*:nth-child(n+3)]:border-t">
+    <div className="grid grid-cols-1 gap-4 px-gutter pb-6 md:grid-cols-2 md:gap-5 md:px-sheet-x md:pb-10">
       {children}
     </div>
   );

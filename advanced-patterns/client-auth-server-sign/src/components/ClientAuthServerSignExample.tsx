@@ -22,6 +22,12 @@ import { formatBalance, formatErrorMessage } from "@/lib/format";
 import { getResultStatus } from "@/lib/resultStatus";
 import { useCopyToClipboard } from "@/lib/useCopyToClipboard";
 
+const PENDING_LABELS: Record<TransferPhase, string | undefined> = {
+  idle: undefined,
+  signing: "Signing on server",
+  confirming: "Confirming transaction",
+};
+
 const PENDING_MESSAGES: Record<TransferPhase, string> = {
   idle: "",
   signing: "Your server is signing and broadcasting the transaction.",
@@ -53,7 +59,7 @@ export function ClientAuthServerSignExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Sign in on the client. Your server then signs transactions with the session you hand it."
+          description="Sign in to Acme on the client. Your server then signs transactions with the session you hand it."
           network={SEPOLIA.networkLabel}>
           {!PARA_API_KEY && (
             <Alert variant="warning" title="API key missing">
@@ -105,6 +111,7 @@ export function ClientAuthServerSignExample() {
               value: transactionHash,
             })}
             emptyMessage="The server-signed transaction appears here after you send."
+            pendingLabel={PENDING_LABELS[transfer.phase]}
             pendingMessage={PENDING_MESSAGES[transfer.phase]}
             successLabel="Confirmed"
             fields={

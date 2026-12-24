@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import Button, { type ButtonSize, type ButtonVariant } from "@/components/ui/Button.vue";
 import Icon, { type IconName } from "@/components/ui/Icon.vue";
+import { cx } from "@/lib/classNames";
 import type { CopyStatus } from "@/lib/useCopyToClipboard";
 
 const props = withDefaults(
@@ -23,6 +24,12 @@ const ICON_NAMES: Record<CopyStatus, IconName> = {
   failed: "warning",
 };
 
+const ICON_STATUS_CLASSES: Record<CopyStatus, string> = {
+  idle: "",
+  copied: "text-success",
+  failed: "text-destructive",
+};
+
 const FAILED_MESSAGE = "Could not copy to the clipboard";
 
 const visibleLabel = computed(() => {
@@ -34,18 +41,24 @@ const statusMessage = computed(() => {
   const statusMessages: Record<CopyStatus, string> = { idle: "", copied: props.copiedMessage, failed: FAILED_MESSAGE };
   return statusMessages[props.status];
 });
+
+const iconToneClass = computed(() =>
+  props.size === "icon" && props.status === "idle"
+    ? "text-muted group-hover:text-foreground"
+    : ICON_STATUS_CLASSES[props.status]
+);
 </script>
 
 <template>
   <Button
     :variant="variant"
     :size="size"
-    :class-name="className"
+    :class-name="cx(size === 'icon' && 'group', className)"
     @click="onCopy">
     <template #icon>
       <Icon
         :name="ICON_NAMES[status]"
-        class-name="size-icon-md" />
+        :class-name="cx('size-icon-md', iconToneClass)" />
     </template>
     {{ visibleLabel }}
   </Button>

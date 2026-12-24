@@ -16,17 +16,17 @@ interface WalletResultTableProps {
   rows: WalletResultRow[];
 }
 
-const HEADER_CELL_CLASS = "px-4 py-3 text-left font-mono text-mono-label font-medium text-muted uppercase";
+const HEADER_CELL_CLASS = "px-4 py-3 text-left text-caption font-medium text-muted";
 
 const STATUS_BADGES: Record<WalletResultStatus, { label: string; variant: BadgeVariant }> = {
   pending: { label: "Pending", variant: "accent" },
   success: { label: "Created", variant: "success" },
-  failed: { label: "Failed", variant: "outline" },
+  failed: { label: "Failed", variant: "destructive" },
 };
 
 export function WalletResultTable({ caption, rows }: WalletResultTableProps) {
   return (
-    <div className="overflow-x-auto border border-border bg-surface">
+    <div className="overflow-x-auto rounded-lg border border-border bg-surface">
       <table className="w-full border-collapse">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -47,7 +47,7 @@ export function WalletResultTable({ caption, rows }: WalletResultTableProps) {
         </thead>
         <tbody className="divide-y divide-border">
           {rows.map((row) => (
-            <tr key={row.key} data-status={row.status} className="align-top">
+            <tr key={row.key} data-status={row.status} className="align-top transition-colors duration-200 ease-brand hover:bg-surface-2 motion-reduce:transition-none">
               <td className="px-4 py-3 font-mono text-code [overflow-wrap:anywhere]">{row.handle}</td>
               <td className="px-4 py-3 text-label whitespace-nowrap">{row.typeLabel}</td>
               <td title={row.walletAddress || undefined} data-address={row.walletAddress} className="px-4 py-3 font-mono text-code whitespace-nowrap">

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Facts } from "@/components/ui/Facts";
 import { FlushPanel } from "@/components/ui/FlushPanel";
 import { KeyIcon } from "@/components/ui/KeyIcon";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import { StepList } from "@/components/ui/StepList";
 import { TextField } from "@/components/ui/TextField";
 import { useAccountBalance } from "@/hooks/useAccountBalance";
@@ -72,7 +73,16 @@ export function PregenClaimExample() {
       <Workbench
         aside={
           <Aside title="Wallet state">
-            <AsideHeading>{account.isConnected ? "Connected wallet" : "Awaiting claim"}</AsideHeading>
+            {isClaiming ? (
+              <OperationProgress
+                variant="panel"
+                size="compact"
+                title="Claiming wallet"
+                subtitle="Finish signing in with Para to take ownership of this wallet."
+              />
+            ) : (
+              <AsideHeading>{account.isConnected ? "Connected wallet" : "Awaiting claim"}</AsideHeading>
+            )}
             <Facts rows={getWalletStateFacts({ wallet, connectedAddress: account.address, isClaimed })} />
           </Aside>
         }>

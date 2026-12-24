@@ -17,9 +17,9 @@ export function BackupCodeList({ label, codes, testId }: BackupCodeListProps) {
       <ul
         aria-labelledby={labelId}
         data-testid={testId}
-        className="grid grid-cols-2 border-t border-l border-border sm:grid-cols-4">
+        className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-4">
         {codes.map((code) => (
-          <li key={code} className="border-r border-b border-border p-2 font-mono text-code [overflow-wrap:anywhere]">
+          <li key={code} className="bg-surface p-2 text-center font-mono text-code [overflow-wrap:anywhere]">
             {code}
           </li>
         ))}

@@ -1,6 +1,6 @@
 export const STELLAR_TESTNET = {
   name: "Stellar Testnet",
-  networkLabel: "Stellar testnet",
+  networkLabel: "Stellar Testnet",
   currencySymbol: "XLM",
   horizonUrl: "https://horizon-testnet.stellar.org",
   friendbotUrl: "https://friendbot.stellar.org",

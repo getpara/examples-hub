@@ -35,7 +35,7 @@ export function SuiSdkExample({ children }: { children: ReactNode }) {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. Your wallet is created the first time you sign in."
+          description="Connect your wallet to sign and send Sui transactions in Acme."
           network={SUI_TESTNET.name}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

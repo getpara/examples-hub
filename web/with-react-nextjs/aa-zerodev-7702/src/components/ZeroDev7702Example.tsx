@@ -57,6 +57,7 @@ export function ZeroDev7702Example() {
   }
 
   const accountAddress = smartAccount.address ?? wallet.address;
+  const isPreparingAccount = smartAccount.isLoading && !smartAccount.smartAccount;
 
   return (
     <AppShell header={header} footer={footer}>
@@ -76,12 +77,17 @@ export function ZeroDev7702Example() {
         aside={
           <ResultPanel
             status={getResultStatus({
-              isPending: transaction.isPending,
+              isPending: isPreparingAccount || transaction.isPending,
               errorMessage: transaction.errorMessage,
               value: transaction.transactionHash,
             })}
             emptyMessage="The transaction hash appears here after you send."
-            pendingMessage="Sending gas-sponsored EIP-7702 transaction."
+            pendingLabel={isPreparingAccount ? "Preparing account" : "Sending transaction"}
+            pendingMessage={
+              isPreparingAccount
+                ? "Preparing your ZeroDev EIP-7702 smart account."
+                : "Sending gas-sponsored EIP-7702 transaction."
+            }
             successLabel="Confirmed"
             fields={
               transaction.transactionHash
@@ -106,10 +112,10 @@ export function ZeroDev7702Example() {
             <Button
               size="lg"
               isLoading={transaction.isPending}
-              disabled={!smartAccount.smartAccount}
+              disabled={!smartAccount.smartAccount || smartAccount.isLoading}
               onClick={() => void transaction.send()}
               data-testid="send-sponsored-transaction-button">
-              Send Sponsored Transaction
+              Send sponsored transaction
             </Button>
           }>
           {smartAccount.errorMessage && (

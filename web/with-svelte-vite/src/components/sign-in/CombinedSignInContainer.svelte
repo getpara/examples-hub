@@ -62,7 +62,7 @@
         {#snippet icon()}
           <Icon name="fingerprint-simple" className="size-icon-md" />
         {/snippet}
-        Open Passkey Verification
+        Open passkey verification
       </Button>
       <StatusHint>Waiting for the passkey window to finish.</StatusHint>
     {/if}
@@ -97,7 +97,7 @@
           isLoading={email.isPending}
           disabled={!email.email.trim()}
           data-testid="continue-email-button">
-          Continue with Email
+          Continue with email
         </Button>
       </form>
     {:else if auth.activeTab === "phone"}
@@ -126,7 +126,7 @@
           isLoading={phone.isPending}
           disabled={!phone.phoneNumber.trim()}
           data-testid="continue-phone-button">
-          Continue with Phone
+          Continue with phone
         </Button>
       </form>
     {:else}

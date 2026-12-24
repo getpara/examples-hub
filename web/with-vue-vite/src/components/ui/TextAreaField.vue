@@ -29,7 +29,7 @@ const message = computed(() => props.error ?? props.hint);
   <div :class="cx('grid min-w-0 gap-2', disabled && 'opacity-50', className)">
     <label
       :for="textAreaId"
-      class="text-label tracking-ui">
+      :class="cx('text-label tracking-ui', error && 'text-destructive')">
       {{ label }}
     </label>
     <textarea
@@ -41,10 +41,10 @@ const message = computed(() => props.error ?? props.hint);
       :aria-describedby="message ? messageId : undefined"
       :class="
         cx(
-          'min-h-[88px] w-full resize-none border bg-surface px-3 py-2 text-body text-foreground caret-accent outline-none [overflow-wrap:anywhere] transition-[border-color,box-shadow] duration-200 ease-brand placeholder:text-muted disabled:cursor-not-allowed motion-reduce:transition-none',
+          'min-h-[88px] w-full resize-none rounded-md border px-4 py-3 text-body text-foreground caret-accent outline-none [overflow-wrap:anywhere] transition-[border-color,background-color,box-shadow] duration-200 ease-brand placeholder:text-muted disabled:cursor-not-allowed motion-reduce:transition-none',
           error
-            ? 'border-destructive shadow-[inset_0_-2px_0_var(--color-destructive)]'
-            : 'border-border-strong focus:border-foreground focus:shadow-[inset_0_-2px_0_var(--color-accent)]'
+            ? 'border-destructive bg-background shadow-focus-destructive'
+            : 'border-border-strong bg-surface focus:border-foreground focus:bg-background focus:shadow-focus'
         )
       "
       v-bind="$attrs" />

@@ -1,5 +1,4 @@
 import { Icon } from "@/components/ui/Icon";
-import { LoadingMark } from "@/components/ui/LoadingMark";
 import { cx } from "@/lib/classNames";
 
 export type TransferStepTone = "waiting" | "active" | "done" | "failed";
@@ -20,15 +19,22 @@ interface TransferStepListProps {
 }
 
 const MARKER_CLASSES: Record<TransferStepTone, string> = {
-  waiting: "border-border-strong text-muted",
-  active: "border-foreground bg-surface text-foreground",
-  done: "border-foreground text-foreground",
-  failed: "border-destructive text-destructive",
+  waiting: "border-border-strong bg-background text-muted",
+  active: "border-accent bg-surface",
+  done: "border-success bg-success text-on-primary",
+  failed: "border-destructive bg-background text-destructive",
+};
+
+const STATUS_CLASSES: Record<TransferStepTone, string> = {
+  waiting: "text-muted",
+  active: "font-medium text-foreground",
+  done: "text-success",
+  failed: "text-destructive",
 };
 
 function renderStepMarker(tone: TransferStepTone, index: number) {
   if (tone === "active") {
-    return <LoadingMark />;
+    return <span className="block size-[7px] rounded-full bg-accent motion-safe:animate-op-pulse" />;
   }
 
   if (tone === "done") {
@@ -44,7 +50,7 @@ function renderStepMarker(tone: TransferStepTone, index: number) {
 
 export function TransferStepList({ steps, label = "Transfer steps" }: TransferStepListProps) {
   return (
-    <ol aria-label={label} className="grid border-t border-border">
+    <ol aria-label={label} className="grid overflow-hidden rounded-lg border border-border bg-surface">
       {steps.map((step, index) => (
         <li
           key={step.key}
@@ -52,13 +58,13 @@ export function TransferStepList({ steps, label = "Transfer steps" }: TransferSt
           data-state={step.tone}
           aria-current={step.tone === "active" ? "step" : undefined}
           className={cx(
-            "flex min-w-0 items-center gap-3 border-b border-l-2 border-b-border py-3 pr-1 pl-3",
-            step.tone === "active" ? "border-l-accent bg-surface" : "border-l-transparent"
+            "flex min-w-0 items-center gap-3 border-b border-border px-4 py-3 last:border-b-0",
+            step.tone === "active" && "bg-background"
           )}>
           <span
             aria-hidden="true"
             className={cx(
-              "grid size-7 flex-none place-items-center border font-mono text-mono-label",
+              "grid size-7 flex-none place-items-center rounded-full border font-mono text-mono-label",
               MARKER_CLASSES[step.tone]
             )}>
             {renderStepMarker(step.tone, index)}
@@ -68,19 +74,13 @@ export function TransferStepList({ steps, label = "Transfer steps" }: TransferSt
             <span className="truncate text-caption text-muted">{step.detail}</span>
           </span>
           <span className="grid flex-none justify-items-end gap-1">
-            <span
-              className={cx(
-                "font-mono text-mono-label uppercase",
-                step.tone === "failed" ? "text-destructive" : step.tone === "waiting" ? "text-muted" : "text-foreground"
-              )}>
-              {step.statusLabel}
-            </span>
+            <span className={cx("text-caption", STATUS_CLASSES[step.tone])}>{step.statusLabel}</span>
             {step.explorerHref && (
               <a
                 href={step.explorerHref}
                 target="_blank"
                 rel="noreferrer"
-                className="focus-ring inline-flex items-center gap-1 text-caption text-foreground underline decoration-border-strong underline-offset-4">
+                className="focus-ring inline-flex items-center gap-1 rounded-sm text-caption text-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-200 ease-brand hover:decoration-foreground motion-reduce:transition-none">
                 {step.explorerLabel ?? "View transaction"}
                 <span className="sr-only">for {step.title}</span>
                 <Icon name="arrow-up-right" className="size-icon-sm" />

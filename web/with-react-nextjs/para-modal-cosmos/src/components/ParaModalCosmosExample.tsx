@@ -40,7 +40,7 @@ export function ParaModalCosmosExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. Your wallet is created the first time you sign in."
+          description="Connect your wallet to sign Cosmos messages in Acme."
           network={COSMOS_HUB.name}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

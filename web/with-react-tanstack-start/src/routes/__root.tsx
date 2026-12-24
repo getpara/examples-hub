@@ -19,7 +19,7 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: globalsCss },
       { rel: "stylesheet", href: paraCss },
-      { rel: "icon", href: "/para-mark.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/acme-mark.svg", type: "image/svg+xml" },
     ],
   }),
   errorComponent: DefaultCatchBoundary,

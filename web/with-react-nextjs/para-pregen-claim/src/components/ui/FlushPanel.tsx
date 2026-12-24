@@ -5,5 +5,5 @@ interface FlushPanelProps {
 }
 
 export function FlushPanel({ children }: FlushPanelProps) {
-  return <div className="px-gutter pt-8 md:px-sheet-x">{children}</div>;
+  return <div className="px-gutter pt-8 pb-6 md:px-sheet-x">{children}</div>;
 }

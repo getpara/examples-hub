@@ -42,7 +42,7 @@ export function CosmWasmContainer() {
     <RouteWorkbench
       nav={<DemoNav items={DEMOS} currentHref="/cosmwasm-interaction" />}
       aside={
-        <>
+        <div className="grid content-start divide-y divide-border">
           <ResultPanel
             title="Query result"
             status={getResultStatus({
@@ -76,7 +76,7 @@ export function CosmWasmContainer() {
             errorTitle="Execution failed"
             errorMessage={formatErrorMessage(execution.error?.message ?? null)}
           />
-        </>
+        </div>
       }>
       <form onSubmit={runQuery}>
         <ActionPanel

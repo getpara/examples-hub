@@ -23,7 +23,7 @@ export function SelectField({ label, options, hint, id, className, disabled, ...
       <label htmlFor={selectId} className="truncate text-label tracking-ui">
         {label}
       </label>
-      <div className="relative flex min-h-control-md items-stretch border border-border-strong bg-surface transition-[border-color,box-shadow] duration-200 ease-brand focus-within:border-foreground focus-within:shadow-[inset_0_-2px_0_var(--color-accent)] motion-reduce:transition-none">
+      <div className="relative flex min-h-control-md items-stretch rounded-md border border-border-strong bg-surface transition-[border-color,background-color,box-shadow] duration-200 ease-brand focus-within:border-foreground focus-within:bg-background focus-within:shadow-focus motion-reduce:transition-none">
         <select
           id={selectId}
           disabled={disabled}

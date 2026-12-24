@@ -41,7 +41,12 @@ export function ChromeExtensionExample() {
   if (wallet.isRestoring) {
     return (
       <AppShell header={header} footer={footer}>
-        <LoadingPanel message="Loading Para…" />
+        <LoadingPanel
+          title="Loading Acme"
+          subtitle="Checking for your saved session in this browser."
+          compactTitle="Restoring wallet"
+          compactSubtitle="Loading your saved Para session."
+        />
       </AppShell>
     );
   }
@@ -50,7 +55,7 @@ export function ChromeExtensionExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Sign in here once. After that, the toolbar button opens your wallet as a popup."
+          description="Sign in to Acme once in this tab. After that, the toolbar button opens your wallet popup."
           network={SEPOLIA.networkLabel}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

@@ -9,7 +9,7 @@ interface StepPanelProps extends ComponentProps<typeof ActionPanel> {
 export function StepPanel({ eyebrow, className, ...panelProps }: StepPanelProps) {
   return (
     <div className="grid content-start gap-6 pt-8">
-      <p className="px-gutter font-mono text-mono-label text-accent uppercase md:px-sheet-x">{eyebrow}</p>
+      <p className="px-gutter text-caption text-muted md:px-sheet-x">{eyebrow}</p>
       <ActionPanel className={cx("pt-0!", className)} {...panelProps} />
     </div>
   );

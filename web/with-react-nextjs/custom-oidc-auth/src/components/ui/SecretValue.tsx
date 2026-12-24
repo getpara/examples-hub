@@ -10,7 +10,7 @@ export function SecretValue({ label, value, testId }: SecretValueProps) {
       <span className="text-caption text-muted">{label}</span>
       <code
         data-testid={testId}
-        className="border border-border bg-background p-3 font-mono text-code tracking-[0.02em] [overflow-wrap:anywhere]">
+        className="rounded-md border border-border bg-surface p-3 font-mono text-code tracking-mono [overflow-wrap:anywhere]">
         {value}
       </code>
     </div>

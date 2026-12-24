@@ -35,7 +35,7 @@ export function EthersV6Example({ children }: { children: ReactNode }) {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. Your wallet is created the first time you sign in."
+          description="Connect your wallet to sign and send transactions in Acme."
           network={HOLESKY.networkLabel}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para

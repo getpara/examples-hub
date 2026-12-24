@@ -17,7 +17,7 @@ withDefaults(defineProps<{ label: string; isWide?: boolean; isMedium?: boolean; 
         isWide ? 'md:flex-[2.4_1_0]' : isMedium ? 'md:flex-[1.6_1_0]' : 'md:flex-[1_1_0]'
       )
     ">
-    <span class="font-mono text-mono-label text-muted uppercase">{{ label }}</span>
+    <span class="text-caption text-muted">{{ label }}</span>
     <div class="flex min-h-7 min-w-0 items-center gap-2"><slot /></div>
   </div>
 </template>

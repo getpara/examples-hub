@@ -12,11 +12,11 @@ interface AlertProps {
   testId?: string;
 }
 
-const EDGE_CLASSES: Record<AlertVariant, string> = {
-  info: "border-l-foreground",
-  success: "border-l-success",
-  warning: "border-l-warning",
-  destructive: "border-l-destructive",
+const BORDER_CLASSES: Record<AlertVariant, string> = {
+  info: "border-border",
+  success: "border-success",
+  warning: "border-warning",
+  destructive: "border-destructive",
 };
 
 const ICON_CLASSES: Record<AlertVariant, string> = {
@@ -39,8 +39,8 @@ export function Alert({ variant = "info", title, children, className, testId }: 
       role={variant === "destructive" ? "alert" : "status"}
       data-testid={testId}
       className={cx(
-        "flex items-start gap-3 border border-l-2 border-border bg-surface p-4 text-foreground",
-        EDGE_CLASSES[variant],
+        "flex items-start gap-3 rounded-md border bg-surface p-4 text-foreground",
+        BORDER_CLASSES[variant],
         className
       )}>
       <Icon name={ICON_NAMES[variant]} className={cx("mt-0.5 size-icon-md", ICON_CLASSES[variant])} />

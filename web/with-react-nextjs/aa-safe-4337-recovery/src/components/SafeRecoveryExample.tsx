@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { Countdown } from "@/components/ui/Countdown";
 import { Facts } from "@/components/ui/Facts";
 import { Icon } from "@/components/ui/Icon";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import { SignInPanel } from "@/components/ui/SignInPanel";
 import { SmartAccountCell } from "@/components/ui/SmartAccountCell";
 import { StepList } from "@/components/ui/StepList";
@@ -35,6 +36,17 @@ import type { RecoveryAction } from "@/lib/safeRecoveryState";
 import { useCopyToClipboard } from "@/lib/useCopyToClipboard";
 import { useSecondsRemaining } from "@/lib/useSecondsRemaining";
 import { useStepProgress } from "@/lib/useStepProgress";
+
+const ACTION_PROGRESS_TITLES: Record<RecoveryAction, string> = {
+  create: "Creating Safe",
+  protect: "Adding guardian",
+  fund: "Requesting funds",
+  use: "Sending transaction",
+  prove: "Running proof",
+  start: "Starting recovery",
+  veto: "Vetoing recovery",
+  finalize: "Finalizing recovery",
+};
 
 interface StepActionOptions {
   label: string;
@@ -118,14 +130,14 @@ export function SafeRecoveryExample() {
       isComplete: Boolean(recovery.createTxHash),
     }),
     renderAction({
-      label: "Enable Recovery Module",
+      label: "Enable recovery module",
       action: "protect",
       onRun: recovery.protectSafe,
       canRun: availability.canProtectSafe,
       isComplete: Boolean(recovery.protectUserOpHash),
     }),
     renderAction({
-      label: "Request Faucet Funds",
+      label: "Request faucet funds",
       action: "fund",
       onRun: recovery.requestGuardianFunds,
       canRun: availability.canRequestFunds,
@@ -133,7 +145,7 @@ export function SafeRecoveryExample() {
       isRepeatable: true,
     }),
     renderAction({
-      label: "Send Owner Transaction",
+      label: "Send owner transaction",
       action: "use",
       onRun: recovery.sendOwnerTransaction,
       canRun: availability.canSendOwnerTransaction,
@@ -141,7 +153,7 @@ export function SafeRecoveryExample() {
       isRepeatable: true,
     }),
     renderAction({
-      label: "Run Negative Proof",
+      label: "Run negative proof",
       action: "prove",
       onRun: recovery.proveGuardianCannotSpend,
       canRun: availability.canProveGuardianCannotSpend,
@@ -159,7 +171,7 @@ export function SafeRecoveryExample() {
       <>
         {!recovery.finalizeTxHash &&
           renderAction({
-            label: "Veto Recovery",
+            label: "Veto recovery",
             action: "veto",
             onRun: recovery.vetoRecovery,
             canRun: availability.canVetoRecovery,
@@ -167,7 +179,7 @@ export function SafeRecoveryExample() {
             isRepeatable: true,
           })}
         {renderAction({
-          label: "Finalize Recovery",
+          label: "Finalize recovery",
           action: "finalize",
           onRun: recovery.finalizeRecovery,
           canRun: availability.canFinalizeRecovery,
@@ -176,7 +188,7 @@ export function SafeRecoveryExample() {
       </>
     ) : (
       renderAction({
-        label: "Start Recovery",
+        label: "Start recovery",
         action: "start",
         onRun: recovery.startRecovery,
         canRun: availability.canStartRecovery,
@@ -220,6 +232,21 @@ export function SafeRecoveryExample() {
         nav={<StepList variant="rail" heading="Recovery steps" steps={progress.items} />}
         aside={
           <Aside title="Safe">
+            {recovery.activeAction ? (
+              <OperationProgress
+                variant="panel"
+                size="compact"
+                title={ACTION_PROGRESS_TITLES[recovery.activeAction]}
+                subtitle={recovery.status ?? undefined}
+              />
+            ) : needsGuardian ? (
+              <OperationProgress
+                variant="panel"
+                size="compact"
+                title="Loading guardian"
+                subtitle="Preparing your Para guardian account."
+              />
+            ) : null}
             <Facts rows={getSafeFacts(recovery, wallet.address)} />
           </Aside>
         }>
@@ -229,7 +256,6 @@ export function SafeRecoveryExample() {
           title={step.title}
           api={step.api}
           description={stepIndex === 5 ? recoveryDescription : step.description}
-          hint={recovery.status ?? (needsGuardian ? "Loading the Para guardian account." : undefined)}
           actions={
             <>
               {stepActions[stepIndex]}

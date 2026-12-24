@@ -45,7 +45,7 @@
   aria-label={label}
   aria-disabled={disabled || undefined}
   onkeydown={moveSelection}
-  class={cx("flex border border-border bg-surface text-label tracking-ui", className)}>
+  class={cx("flex gap-1 rounded-md border border-border bg-surface-2 p-1 text-label tracking-ui", className)}>
   {#each options as option, index (option.value)}
     {@const isSelected = option.value === value}
     <button
@@ -57,9 +57,8 @@
       data-testid={option.testId}
       onclick={() => onChange(option.value)}
       class={cx(
-        "focus-ring inline-flex min-h-[calc(var(--spacing-control-md)-2px)] flex-1 items-center justify-center gap-2 px-3 whitespace-nowrap transition-colors duration-200 ease-brand motion-reduce:transition-none",
-        index > 0 && "border-l border-border",
-        isSelected ? "bg-primary text-on-primary" : "text-muted",
+        "focus-ring inline-flex min-h-control-md flex-1 items-center justify-center gap-2 rounded-sm px-3 whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 ease-brand motion-reduce:transition-none",
+        isSelected ? "bg-background font-semibold text-foreground shadow-sm" : "text-muted",
         !isSelected && !disabled && "cursor-pointer hover:text-foreground",
         !isSelected && disabled && "cursor-not-allowed opacity-50"
       )}>

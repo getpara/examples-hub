@@ -61,7 +61,7 @@ export function AccountMenu({
         <section
           role="dialog"
           aria-labelledby={titleId}
-          className="grid w-90 max-w-full gap-5 border border-border-strong bg-background p-6 text-foreground shadow-menu">
+          className="grid w-90 max-w-full gap-5 rounded-lg border border-border bg-surface-raised p-6 text-foreground shadow-md">
           <header className="flex items-center justify-between gap-4">
             <h2 id={titleId} className="text-heading tracking-snug">
               {title}
@@ -71,8 +71,10 @@ export function AccountMenu({
             </Button>
           </header>
           <div className="grid gap-2">
-            <span className="font-mono text-mono-label text-muted uppercase">{connectionLabel}</span>
-            <code className="border border-border bg-surface p-3 font-mono text-code [overflow-wrap:anywhere]">{address}</code>
+            <span className="text-caption text-muted">{connectionLabel}</span>
+            <code className="rounded-md border border-border bg-surface p-3 font-mono text-code [overflow-wrap:anywhere]">
+              {address}
+            </code>
           </div>
           {(onCopyAddress || explorerHref) && (
             <div className="flex flex-wrap gap-2">
@@ -90,7 +92,7 @@ export function AccountMenu({
                   href={explorerHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="focus-ring state-layer inline-flex min-h-control-md items-center gap-2 px-control-x text-label tracking-ui text-foreground">
+                  className="focus-ring state-layer inline-flex min-h-control-md items-center gap-2 rounded-md px-control-x text-label font-medium tracking-ui text-foreground">
                   <Icon name="arrow-up-right" className="size-icon-md" />
                   {explorerLabel}
                 </a>

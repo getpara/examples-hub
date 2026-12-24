@@ -27,30 +27,27 @@ withDefaults(
 );
 
 const CHIP_CLASS =
-  "inline-flex min-h-control-sm items-center gap-2 border border-border-strong bg-surface px-3 font-mono text-code text-foreground";
+  "inline-flex min-h-control-sm items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-code text-foreground";
 </script>
 
 <template>
-  <header class="sticky top-0 z-10 border-b border-border bg-background">
+  <header class="@container sticky top-0 z-10 border-b border-border bg-background">
     <h1 class="sr-only">{{ scope }}</h1>
-    <div
-      class="mx-auto flex min-h-header max-w-sheet items-center gap-3 border-border px-gutter md:gap-6 md:border-x md:px-sheet-x">
+    <div class="mx-auto flex min-h-header max-w-sheet items-center gap-6 px-sheet-x @max-[440px]:gap-3 @max-[440px]:px-gutter">
       <a
         :href="homeHref"
+        aria-label="Acme"
         class="focus-ring inline-flex min-w-0 items-center gap-3 text-foreground">
-        <img
-          src="/para-logo.svg"
-          alt="Para"
-          width="86"
-          height="22"
-          class="hidden h-[22px] w-auto md:block" />
-        <img
-          src="/para-mark.svg"
-          alt="Para"
-          width="23"
-          height="22"
-          class="block h-[22px] w-auto md:hidden" />
-        <span class="truncate border-l border-border-strong pl-3 font-mono text-mono-label text-muted uppercase">
+        <span class="inline-flex flex-none items-center gap-2 border-r border-border pr-3">
+          <img
+            src="/acme-mark.svg"
+            alt=""
+            width="24"
+            height="24"
+            class="size-icon-lg flex-none" />
+          <span class="text-body font-semibold tracking-snug text-foreground @max-[440px]:hidden">Acme</span>
+        </span>
+        <span class="truncate text-label tracking-ui text-muted">
           {{ scope }}
         </span>
       </a>
@@ -64,11 +61,11 @@ const CHIP_CLASS =
           :aria-expanded="isAccountOpen"
           data-testid="account-address-display"
           :data-address="address"
-          :class="`${CHIP_CLASS} focus-ring cursor-pointer transition-colors duration-200 ease-brand hover:bg-surface-2`"
+          :class="`${CHIP_CLASS} focus-ring cursor-pointer transition-[background-color,border-color] duration-200 ease-brand hover:border-border-strong hover:bg-surface-2 motion-reduce:transition-none`"
           @click="onOpenAccount">
           <span
             aria-hidden="true"
-            class="size-2 flex-none bg-success" />
+            class="size-2 flex-none rounded-full bg-success" />
           <span>{{ shortenAddress(address) }}</span>
           <Icon
             name="caret-down"
@@ -81,7 +78,7 @@ const CHIP_CLASS =
           :class="CHIP_CLASS">
           <span
             aria-hidden="true"
-            class="size-2 flex-none bg-success" />
+            class="size-2 flex-none rounded-full bg-success" />
           <span>{{ shortenAddress(address) }}</span>
         </span>
         <Button
@@ -95,10 +92,10 @@ const CHIP_CLASS =
         <span
           v-else
           role="status"
-          class="inline-flex items-center gap-2 font-mono text-mono-label text-muted uppercase">
+          class="inline-flex items-center gap-2 text-caption text-muted">
           <span
             aria-hidden="true"
-            class="size-2 flex-none border border-border-strong" />
+            class="size-2 flex-none rounded-full border border-border-strong" />
           Signed out
         </span>
       </div>

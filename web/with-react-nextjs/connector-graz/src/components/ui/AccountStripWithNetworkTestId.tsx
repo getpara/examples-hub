@@ -45,7 +45,7 @@ export function AccountStripWithNetworkTestId({
 
   return (
     <section aria-label="Account" className="border-b border-border bg-surface">
-      <div className="mx-auto flex max-w-sheet flex-wrap border-border md:min-h-[88px] md:flex-nowrap md:border-x max-md:*:basis-1/2 max-md:[&>*:first-child]:basis-full max-md:[&>*:nth-child(n+2)]:border-t max-md:[&>*:nth-child(2n+3)]:border-l md:[&>*+*]:border-l">
+      <div className="mx-auto flex max-w-sheet flex-wrap md:min-h-[88px] md:flex-nowrap max-md:*:basis-1/2 max-md:[&>*:first-child]:basis-full max-md:[&>*:nth-child(n+2)]:border-t max-md:[&>*:nth-child(2n+3)]:border-l md:[&>*+*]:border-l">
         <AccountStripCell label={addressLabel} isWide>
           <span data-testid={addressTestId} className="truncate font-mono text-code">
             {address}
@@ -75,7 +75,7 @@ export function AccountStripWithNetworkTestId({
         {showsBalance && (
           <AccountStripCell label={balanceLabel} isBusy={isBalanceLoading}>
             {isBalanceLoading ? (
-              <span aria-hidden="true" className="h-3 w-full max-w-24 bg-surface-muted" />
+              <span aria-hidden="true" className="h-3 w-full max-w-24 rounded-sm bg-border motion-safe:animate-skeleton-pulse" />
             ) : (
               <span data-testid="account-balance-display" className="truncate font-mono text-data tabular-nums">
                 {balance}

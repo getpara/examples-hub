@@ -22,7 +22,7 @@ export function SmartAccountCell({
   return (
     <AccountStripCell label={label} isMedium isBusy={isLoading}>
       {isLoading ? (
-        <span aria-hidden="true" className="h-3 w-full max-w-70 bg-surface-muted" />
+        <span aria-hidden="true" className="h-3 w-full max-w-70 rounded-sm bg-border motion-safe:animate-skeleton-pulse" />
       ) : address ? (
         <>
           <span data-testid={addressTestId} title={address} className="truncate font-mono text-code">

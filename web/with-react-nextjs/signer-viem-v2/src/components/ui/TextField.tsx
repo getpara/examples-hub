@@ -17,15 +17,15 @@ export function TextField({ label, hint, error, prefix, trailing, id, className,
 
   return (
     <div className={cx("grid min-w-0 gap-2", disabled && "opacity-50", className)}>
-      <label htmlFor={inputId} className="truncate text-label tracking-ui">
+      <label htmlFor={inputId} className={cx("truncate text-label tracking-ui", error && "text-destructive")}>
         {label}
       </label>
       <div
         className={cx(
-          "flex min-h-control-lg items-stretch border bg-surface transition-[border-color,box-shadow] duration-200 ease-brand motion-reduce:transition-none",
+          "flex min-h-control-lg items-stretch rounded-md border transition-[border-color,background-color,box-shadow] duration-200 ease-brand motion-reduce:transition-none",
           error
-            ? "border-destructive shadow-[inset_0_-2px_0_var(--color-destructive)]"
-            : "border-border-strong focus-within:border-foreground focus-within:shadow-[inset_0_-2px_0_var(--color-accent)]"
+            ? "border-destructive bg-background shadow-focus-destructive"
+            : "border-border-strong bg-surface focus-within:border-foreground focus-within:bg-background focus-within:shadow-focus"
         )}>
         {prefix && (
           <span className="flex flex-none items-center gap-1 border-r border-border pr-3 pl-4 text-body font-medium">

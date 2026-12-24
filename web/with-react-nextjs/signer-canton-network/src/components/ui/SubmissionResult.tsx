@@ -3,12 +3,13 @@ import { Aside } from "@/components/ui/Aside";
 import { AsideEmpty } from "@/components/ui/AsideEmpty";
 import { Badge } from "@/components/ui/Badge";
 import { Facts, type FactRow } from "@/components/ui/Facts";
-import { LoadingMark } from "@/components/ui/LoadingMark";
+import { OperationProgress } from "@/components/ui/OperationProgress";
 import type { ResultStatus } from "@/lib/resultStatus";
 
 interface SubmissionResultProps {
   status: ResultStatus;
   emptyMessage: string;
+  pendingTitle?: string;
   pendingMessage?: string;
   successLabel?: string;
   successTitle: string;
@@ -21,6 +22,7 @@ interface SubmissionResultProps {
 export function SubmissionResult({
   status,
   emptyMessage,
+  pendingTitle = "Submitting to Canton",
   pendingMessage = "Approve the request in the Para window.",
   successLabel = "Accepted",
   successTitle,
@@ -32,23 +34,10 @@ export function SubmissionResult({
   return (
     <Aside
       title="Result"
-      status={
-        <div role="status" className="flex items-center">
-          {status === "pending" && (
-            <span className="inline-flex items-center gap-2 text-label">
-              <LoadingMark />
-              Pending
-              <span className="sr-only">{pendingMessage}</span>
-            </span>
-          )}
-          {status === "success" && <Badge variant="success">{successLabel}</Badge>}
-        </div>
-      }>
+      status={status === "success" ? <Badge variant="success">{successLabel}</Badge> : undefined}>
       {status === "empty" && <AsideEmpty>{emptyMessage}</AsideEmpty>}
       {status === "pending" && (
-        <p aria-hidden="true" className="text-caption text-muted">
-          {pendingMessage}
-        </p>
+        <OperationProgress variant="panel" size="compact" title={pendingTitle} subtitle={pendingMessage} />
       )}
       {status === "success" && (
         <Alert variant="success" title={successTitle}>

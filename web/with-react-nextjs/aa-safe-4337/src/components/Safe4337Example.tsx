@@ -57,6 +57,8 @@ export function Safe4337Example() {
     );
   }
 
+  const isCreatingAccount = smartAccount.isLoading && !smartAccount.smartAccount;
+
   return (
     <AppShell header={header} footer={footer}>
       <AccountStrip
@@ -81,12 +83,17 @@ export function Safe4337Example() {
         aside={
           <ResultPanel
             status={getResultStatus({
-              isPending: transaction.isPending,
+              isPending: isCreatingAccount || transaction.isPending,
               errorMessage: transaction.errorMessage,
               value: transaction.transactionHash,
             })}
             emptyMessage="The transaction hash appears here after you send."
-            pendingMessage="Sending gas-sponsored UserOperation."
+            pendingLabel={isCreatingAccount ? "Setting up smart account" : "Sending transaction"}
+            pendingMessage={
+              isCreatingAccount
+                ? "Setting up your Safe ERC-4337 smart account."
+                : "Sending gas-sponsored UserOperation."
+            }
             successLabel="Confirmed"
             fields={
               transaction.transactionHash
@@ -111,10 +118,10 @@ export function Safe4337Example() {
             <Button
               size="lg"
               isLoading={transaction.isPending}
-              disabled={!smartAccount.smartAccount}
+              disabled={!smartAccount.smartAccount || smartAccount.isLoading}
               onClick={() => void transaction.send()}
               data-testid="send-sponsored-transaction-button">
-              Send Sponsored Transaction
+              Send sponsored transaction
             </Button>
           }>
           {smartAccount.errorMessage && (

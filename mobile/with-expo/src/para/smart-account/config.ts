@@ -1,0 +1,9 @@
+export const ALCHEMY_API_KEY = process.env.EXPO_PUBLIC_ALCHEMY_API_KEY ?? '';
+export const ALCHEMY_GAS_POLICY_ID = process.env.EXPO_PUBLIC_ALCHEMY_GAS_POLICY_ID || undefined;
+export const BICONOMY_API_KEY = process.env.EXPO_PUBLIC_BICONOMY_API_KEY ?? '';
+export const CDP_RPC_TOKEN = process.env.EXPO_PUBLIC_CDP_RPC_TOKEN ?? '';
+export const PIMLICO_API_KEY = process.env.EXPO_PUBLIC_PIMLICO_API_KEY ?? '';
+export const THIRDWEB_CLIENT_ID = process.env.EXPO_PUBLIC_THIRDWEB_CLIENT_ID ?? '';
+export const ZERODEV_PROJECT_ID = process.env.EXPO_PUBLIC_ZERODEV_PROJECT_ID ?? '';
+export const GELATO_API_KEY = process.env.EXPO_PUBLIC_GELATO_API_KEY ?? '';
+export const RHINESTONE_API_KEY = process.env.EXPO_PUBLIC_RHINESTONE_API_KEY || undefined;

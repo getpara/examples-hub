@@ -12,7 +12,7 @@
   import Badge from "@/components/ui/Badge.svelte";
   import CopyButton from "@/components/ui/CopyButton.svelte";
   import Icon from "@/components/ui/Icon.svelte";
-  import LoadingMark from "@/components/ui/LoadingMark.svelte";
+  import OperationProgress, { type OperationProgressStep } from "@/components/ui/OperationProgress.svelte";
   import type { ResultStatus } from "@/lib/resultStatus";
   import type { CopyStatus } from "@/lib/useCopyToClipboard.svelte.js";
 
@@ -22,6 +22,8 @@
     emptyMessage?: string;
     pendingLabel?: string;
     pendingMessage?: string;
+    pendingContext?: string;
+    pendingSteps?: OperationProgressStep[];
     successLabel?: string;
     fields?: ResultField[];
     copyLabel?: string;
@@ -41,8 +43,10 @@
     status,
     title = "Result",
     emptyMessage = "The result appears here.",
-    pendingLabel = "Pending",
+    pendingLabel = "Processing request",
     pendingMessage,
+    pendingContext,
+    pendingSteps,
     successLabel,
     fields = [],
     copyLabel = "Copy",
@@ -63,43 +67,41 @@
   const showsActions = $derived(status === "success" && (onCopy || explorerHref));
 </script>
 
-<section aria-labelledby={titleId} class="grid content-start gap-5 px-gutter py-8 md:px-sheet-x">
+<section aria-labelledby={titleId} aria-live="polite" class="grid content-start gap-5 px-gutter py-8 md:px-sheet-x">
   <header class="flex min-h-7 items-center gap-3">
-    <h2 id={titleId} class="mr-auto font-mono text-mono-label text-muted uppercase">{title}</h2>
-    <div role="status" class="flex items-center">
-      {#if status === "pending"}
-        <span class="inline-flex items-center gap-2 text-label">
-          <LoadingMark />
-          {pendingLabel}
-          {#if pendingMessage}
-            <span class="sr-only">{pendingMessage}</span>
-          {/if}
-        </span>
-      {/if}
-      {#if status === "success" && successLabel}
-        <Badge variant="outline">{successLabel}</Badge>
-      {/if}
-    </div>
+    <h2 id={titleId} class="mr-auto text-label tracking-ui text-muted">{title}</h2>
+    {#if status === "success" && successLabel}
+      <Badge variant="success">{successLabel}</Badge>
+    {/if}
   </header>
 
   {#if status === "empty"}
     <div
-      class="grid min-h-60 place-content-center justify-items-center gap-4 border border-dashed border-border-strong p-6 text-center text-caption text-muted">
-      <span aria-hidden="true" class="pixel-grid size-10"></span>
+      class="grid min-h-60 place-content-center justify-items-center gap-4 rounded-lg border border-dashed border-border bg-surface p-6 text-center text-caption text-muted">
+      <span aria-hidden="true" class="pixel-grid size-10 rounded-md border border-border bg-background"></span>
       <p class="max-w-[28ch]">{emptyMessage}</p>
     </div>
   {/if}
 
-  {#if status === "pending" && pendingMessage}
-    <p aria-hidden="true" class="text-caption text-muted">{pendingMessage}</p>
+  {#if status === "pending"}
+    <OperationProgress
+      variant="panel"
+      title={pendingLabel}
+      subtitle={pendingMessage}
+      context={pendingContext}
+      steps={pendingSteps} />
   {/if}
 
   {#if showsFields}
     <dl class="grid gap-4">
       {#each fields as field (field.label)}
         <div class="grid gap-2">
-          <dt class="font-mono text-mono-label text-muted uppercase">{field.label}</dt>
-          <dd data-testid={field.testId} class="border border-border bg-surface p-4 font-mono text-code [overflow-wrap:anywhere]">{field.value}</dd>
+          <dt class="text-caption text-muted">{field.label}</dt>
+          <dd
+            data-testid={field.testId}
+            class="rounded-md border border-border bg-surface p-4 font-mono text-code [overflow-wrap:anywhere]">
+            {field.value}
+          </dd>
         </div>
       {/each}
     </dl>

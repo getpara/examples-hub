@@ -49,7 +49,7 @@ export function SegmentedControl<Value extends string>({
       aria-label={label}
       aria-disabled={disabled || undefined}
       onKeyDown={moveSelection}
-      className={cx("flex border border-border bg-surface text-label tracking-ui", className)}>
+      className={cx("flex gap-1 rounded-md border border-border bg-surface-muted p-1 text-label tracking-ui", className)}>
       {options.map((option, index) => {
         const isSelected = option.value === value;
 
@@ -64,9 +64,8 @@ export function SegmentedControl<Value extends string>({
             data-testid={option.testId}
             onClick={() => onChange(option.value)}
             className={cx(
-              "focus-ring inline-flex min-h-[calc(var(--spacing-control-md)-2px)] flex-1 items-center justify-center gap-2 px-3 whitespace-nowrap transition-colors duration-200 ease-brand motion-reduce:transition-none",
-              index > 0 && "border-l border-border",
-              isSelected ? "bg-primary text-on-primary" : "text-muted",
+              "focus-ring inline-flex min-h-control-md flex-1 items-center justify-center gap-2 rounded-sm px-3 whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 ease-brand motion-reduce:transition-none",
+              isSelected ? "bg-background font-semibold text-foreground shadow-sm" : "text-muted",
               !isSelected && !disabled && "cursor-pointer hover:text-foreground",
               !isSelected && disabled && "cursor-not-allowed opacity-50"
             )}>

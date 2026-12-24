@@ -41,7 +41,7 @@ export function RainbowKitExample() {
       <AppShell header={header} footer={footer}>
         <SignInPanel
           title="Connect a wallet"
-          description="Open RainbowKit and choose Para. Your wallet is created the first time you sign in."
+          description="Open RainbowKit and choose Para to sign messages in Acme."
           network={SEPOLIA.networkLabel}>
           <Button size="lg" fullWidth onClick={wallet.openConnect} data-testid="auth-connect-button">
             Connect with RainbowKit

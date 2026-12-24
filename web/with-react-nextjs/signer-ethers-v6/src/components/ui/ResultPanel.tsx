@@ -3,7 +3,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Icon } from "@/components/ui/Icon";
-import { LoadingMark } from "@/components/ui/LoadingMark";
+import { OperationProgress, type OperationProgressStep } from "@/components/ui/OperationProgress";
 import type { ResultStatus } from "@/lib/resultStatus";
 import type { CopyStatus } from "@/lib/useCopyToClipboard";
 
@@ -19,6 +19,8 @@ interface ResultPanelProps {
   emptyMessage?: string;
   pendingLabel?: string;
   pendingMessage?: string;
+  pendingContext?: string;
+  pendingSteps?: OperationProgressStep[];
   successLabel?: string;
   fields?: ResultField[];
   copyLabel?: string;
@@ -38,8 +40,10 @@ export function ResultPanel({
   status,
   title = "Result",
   emptyMessage = "The result appears here.",
-  pendingLabel = "Pending",
+  pendingLabel = "Processing request",
   pendingMessage,
+  pendingContext,
+  pendingSteps,
   successLabel,
   fields = [],
   copyLabel = "Copy",
@@ -61,44 +65,40 @@ export function ResultPanel({
   return (
     <section
       aria-labelledby={titleId}
+      aria-live="polite"
       className="grid content-start gap-5 px-gutter py-8 md:px-sheet-x">
       <header className="flex min-h-7 items-center gap-3">
-        <h2 id={titleId} className="mr-auto font-mono text-mono-label text-muted uppercase">
+        <h2 id={titleId} className="mr-auto text-label tracking-ui text-muted">
           {title}
         </h2>
-        <div role="status" className="flex items-center">
-          {status === "pending" && (
-            <span className="inline-flex items-center gap-2 text-label">
-              <LoadingMark />
-              {pendingLabel}
-              {pendingMessage && <span className="sr-only">{pendingMessage}</span>}
-            </span>
-          )}
-          {status === "success" && successLabel && <Badge variant="outline">{successLabel}</Badge>}
-        </div>
+        {status === "success" && successLabel && <Badge variant="success">{successLabel}</Badge>}
       </header>
 
       {status === "empty" && (
-        <div className="grid min-h-60 place-content-center justify-items-center gap-4 border border-dashed border-border-strong p-6 text-center text-caption text-muted">
-          <span aria-hidden="true" className="pixel-grid size-10" />
+        <div className="grid min-h-60 place-content-center justify-items-center gap-4 rounded-lg border border-dashed border-border bg-surface p-6 text-center text-caption text-muted">
+          <span aria-hidden="true" className="pixel-grid size-10 rounded-md border border-border bg-background" />
           <p className="max-w-[28ch]">{emptyMessage}</p>
         </div>
       )}
 
-      {status === "pending" && pendingMessage && (
-        <p aria-hidden="true" className="text-caption text-muted">
-          {pendingMessage}
-        </p>
+      {status === "pending" && (
+        <OperationProgress
+          variant="panel"
+          title={pendingLabel}
+          subtitle={pendingMessage}
+          context={pendingContext}
+          steps={pendingSteps}
+        />
       )}
 
       {showsFields && (
         <dl className="grid gap-4">
           {fields.map((field) => (
             <div key={field.label} className="grid gap-2">
-              <dt className="font-mono text-mono-label text-muted uppercase">{field.label}</dt>
+              <dt className="text-caption text-muted">{field.label}</dt>
               <dd
                 data-testid={field.testId}
-                className="border border-border bg-surface p-4 font-mono text-code [overflow-wrap:anywhere]">
+                className="rounded-md border border-border bg-surface p-4 font-mono text-code [overflow-wrap:anywhere]">
                 {field.value}
               </dd>
             </div>

@@ -42,7 +42,7 @@ export function ParaModalExample() {
     return (
       <AppShell header={header} footer={footer}>
         <SignInPanel
-          description="Connect to continue. Your wallet is created the first time you sign in."
+          description="Connect your wallet to sign messages in Acme."
           network={SEPOLIA.networkLabel}>
           <Button size="lg" fullWidth onClick={() => wallet.openModal()} data-testid="auth-connect-button">
             Connect with Para
@@ -71,13 +71,21 @@ export function ParaModalExample() {
       <Workbench
         aside={
           <ResultPanel
-            status={getResultStatus({
-              isPending: signing.isPending,
-              errorMessage: signing.errorMessage,
-              value: signing.signature,
-            })}
+            status={
+              wallet.isRestoring
+                ? "pending"
+                : getResultStatus({
+                    isPending: signing.isPending,
+                    errorMessage: signing.errorMessage,
+                    value: signing.signature,
+                  })
+            }
             emptyMessage="The signature appears here after you sign."
-            pendingMessage="Approve the request in the Para window."
+            pendingMessage={
+              wallet.isRestoring
+                ? "Restoring your saved Para session."
+                : "Approve the request in the Para window."
+            }
             successLabel="Signed"
             fields={
               signing.signature
