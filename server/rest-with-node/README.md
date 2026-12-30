@@ -146,8 +146,14 @@ if (![PARA_API_KEY, WALLET_ID, RECIPIENT, TOKEN_MINT, TOKEN_AMOUNT, PAYOUT_FILE]
 const initial = {
   walletId: WALLET_ID,
   idempotencyKey: randomUUID(),
-  body: { sponsoredGas: true, network: 'SOLANA_DEVNET', kind: 'SPL',
-    to: RECIPIENT, tokenAddress: TOKEN_MINT, value: TOKEN_AMOUNT },
+  body: {
+    sponsoredGas: true,
+    network: 'SOLANA_DEVNET',
+    kind: 'SPL',
+    to: RECIPIENT,
+    tokenAddress: TOKEN_MINT,
+    value: TOKEN_AMOUNT,
+  },
 };
 try {
   await writeFile(PAYOUT_FILE, JSON.stringify(initial, null, 2), { flag: 'wx', mode: 0o600 });
@@ -158,7 +164,8 @@ const saved = JSON.parse(await readFile(PAYOUT_FILE, 'utf8'));
 const base = 'https://api.beta.getpara.com/v1';
 const headers = { 'X-API-Key': PARA_API_KEY, 'Content-Type': 'application/json' };
 const response = await fetch(`${base}/wallets/${encodeURIComponent(saved.walletId)}/transfer`, {
-  method: 'POST', headers: { ...headers, 'Idempotency-Key': saved.idempotencyKey },
+  method: 'POST',
+  headers: { ...headers, 'Idempotency-Key': saved.idempotencyKey },
   body: JSON.stringify(saved.body),
 });
 const result = await response.json();
@@ -167,7 +174,9 @@ if (response.status !== 202 || result.sponsoredGas !== true || !result.transacti
 }
 console.log('Tracking ID:', result.transactionId);
 for (let attempt = 0; attempt < 24; attempt++) {
-  const lookup = await fetch(`${base}/wallets/${encodeURIComponent(saved.walletId)}/transactions/${result.transactionId}`, { headers });
+  const lookup = await fetch(`${base}/wallets/${encodeURIComponent(saved.walletId)}/transactions/${result.transactionId}`, {
+    headers,
+  });
   if (!lookup.ok) throw new Error(`Lookup failed (${lookup.status}); retain the saved payment file`);
   const record = await lookup.json();
   console.log(record.status, record.stage, record.hash);
@@ -192,28 +201,59 @@ for policy review/resume, billing, and eligibility. Do not send `chainId`, nonce
 
 All routes live under `/rest/*` to make them easy to spot:
 
-| Route | Description |
-| --- | --- |
-| `POST /rest/wallets` | Minimal wrapper around `POST /v1/wallets`. Body: `type`, `userIdentifier`, `userIdentifierType`. |
-| `GET /rest/wallets/:walletId` | Reads wallet metadata (status, address, etc). Returns the bare wallet object (no wrapping). |
-| `POST /rest/wallets/:walletId/sign-raw` | Signs raw bytes. Body: `{ "data": "0x..." }`. |
-| `POST /rest/wallets/:walletId/sign-transaction` | Signs an EVM transaction. Body: `{ "transaction": { "to", "chainId", ... } }`. Returns `{ "signedTransaction": "0x..." }`. |
-| `POST /rest/wallets/:walletId/archive` | Archives an unclaimed wallet. No body. Returns the wallet with `"status": "archived"`. |
-| `POST /rest/wallets/:walletId/restore` | Restores an archived wallet. No body. Returns the wallet as it was before archiving. |
-| `POST /rest/wallets/:walletId/bridge` | Bridges USDC between EVM chains and Solana. Header: `Idempotency-Key`. Body: `chainId`, `destinationChainId` (EVM chain ID, `"SOLANA"` or `"SOLANA_DEVNET"`), `recipient`, `amount`, optional `speed` and `screeningRelease`. |
-| `GET /rest/wallets/:walletId/bridge/operations/:operationId` | Reads a bridge operation's status and transactions. |
+| Route                                                        | Description                                                                                                                                                                                                                   |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /rest/wallets`                                         | Minimal wrapper around `POST /v1/wallets`. Body: `type`, `userIdentifier`, `userIdentifierType`.                                                                                                                              |
+| `GET /rest/wallets/:walletId`                                | Reads wallet metadata (status, address, etc). Returns the bare wallet object (no wrapping).                                                                                                                                   |
+| `POST /rest/wallets/:walletId/sign-raw`                      | Signs raw bytes. Body: `{ "data": "0x..." }`.                                                                                                                                                                                 |
+| `POST /rest/wallets/:walletId/sign-transaction`              | Signs an EVM transaction. Body: `{ "transaction": { "to", "chainId", ... } }`. Returns `{ "signedTransaction": "0x..." }`.                                                                                                    |
+| `POST /rest/wallets/:walletId/archive`                       | Archives an unclaimed wallet. No body. Returns the wallet with `"status": "archived"`.                                                                                                                                        |
+| `POST /rest/wallets/:walletId/restore`                       | Restores an archived wallet. No body. Returns the wallet as it was before archiving.                                                                                                                                          |
+| `POST /rest/wallets/:walletId/bridge`                        | Bridges USDC between EVM chains and Solana. Header: `Idempotency-Key`. Body: `chainId`, `destinationChainId` (EVM chain ID, `"SOLANA"` or `"SOLANA_DEVNET"`), `recipient`, `amount`, optional `speed` and `screeningRelease`. |
+| `GET /rest/wallets/:walletId/bridge/operations/:operationId` | Reads a bridge operation's status and transactions.                                                                                                                                                                           |
+| `POST /rest/ramps/brale/bank-accounts`                       | Adds a bank. Body: `linkMethod` (`direct` with the account details and payout `rails`, or `plaid`).                                                                                                                           |
+| `POST /rest/ramps/brale/orders`                              | Creates a deposit or off-ramp order for an app-owned wallet. Header: `Idempotency-Key`. Body: `direction`, `walletId`, `amountUsd`, `bankAccountId`, optional `payoutRail` for off-ramps.                                     |
+| `GET /rest/ramps/brale/orders/:orderId`                      | Reads an order, its legs and its `confirmationRevision`.                                                                                                                                                                      |
+| `POST /rest/ramps/handoffs`                                  | Creates a Portal Handoff with `action: "ramp"`. Body: `email` and `target`.                                                                                                                                                   |
+| `POST /webhooks/para`                                        | Verifies a Para webhook and handles `offramp.*` events.                                                                                                                                                                       |
 
 Every handler calls the same helper (`callPara`) so you can inspect one tiny function to understand the HTTP wiring
 (headers, base URL, JSON parsing, and error handling).
+
+## Bank accounts and ramp orders
+
+A server has no browser, so a person does the interactive steps in the Para Portal through a Portal Handoff link.
+
+1. Add the payout bank with `POST /rest/ramps/brale/bank-accounts` and `linkMethod: "direct"`.
+2. Create the off-ramp with `POST /rest/ramps/brale/orders`.
+3. Create a link with `POST /rest/ramps/handoffs` and
+   `{ "email": "...", "target": { "kind": "order_confirmation", "orderId": "...", "revision": 1 } }`. Use the order's
+   `confirmationRevision`. Send the returned `url` to that person.
+4. Receive `offramp.completed`, `offramp.cancelled` or `offramp.reversed` on `POST /webhooks/para`. Register that URL as
+   a webhook endpoint that subscribes to these events.
+
+`ramp_order.*` and `offramp.*` events go to any subscribed endpoint. They always use the version 2 payload, including on
+an endpoint set to version 1. If one endpoint also receives version 1 events, narrow on `event.version`.
+
+The link URL is single-use. Send it only to the person who must use it, and do not log it.
+
+`POST /v1/ramps/brale/orders` always creates an unconfirmed draft (`awaiting_confirmation`). A person confirms an app-owned
+order in Para Portal through a Portal Handoff link. The Para API accepts `EMAIL`, `PHONE`, `USER_ID` or `CUSTOM_OIDC` as
+`expectedIdentity`; this example's route sends `EMAIL`. For an app-owned ACH deposit, only the person who linked the bank
+account can confirm the debit.
+
+To debit a bank for a deposit, add it with `linkMethod: "plaid"`, then send a link with
+`"target": { "kind": "bank_link", "bankAccountId": "..." }` before you create the order.
 
 ## Configuration
 
 All settings live in `.env`:
 
-| Key | Required | Default | Notes |
-| --- | --- | --- | --- |
-| `PARA_API_KEY` | ✅ | — | Your REST API key (keep it server-side). |
-| `PARA_REST_BASE_URL` | | `https://api.beta.getpara.com` | Use `https://api.getpara.com` for production. |
+| Key                   | Required | Default                        | Notes                                                                           |
+| --------------------- | -------- | ------------------------------ | ------------------------------------------------------------------------------- |
+| `PARA_API_KEY`        | ✅       | —                              | Your REST API key (keep it server-side).                                        |
+| `PARA_WEBHOOK_SECRET` |          | —                              | The `whsec_` secret of your webhook endpoint. Needed for `POST /webhooks/para`. |
+| `PARA_REST_BASE_URL`  |          | `https://api.beta.getpara.com` | Use `https://api.getpara.com` for production.                                   |
 
 ## Next steps
 

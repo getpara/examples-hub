@@ -8,7 +8,7 @@ const queryClient = new QueryClient();
 export function ParaAppProvider({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <ParaProvider paraClientConfig={para} config={{ appName: 'Para Expo Example' }}>
+      <ParaProvider paraClientConfig={para} config={{ appName: 'Para Expo' }}>
         {children}
       </ParaProvider>
     </QueryClientProvider>

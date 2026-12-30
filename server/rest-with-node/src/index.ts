@@ -1,15 +1,17 @@
 import express, { Request, Response } from 'express';
 import dotenv from 'dotenv';
-import { randomUUID } from 'crypto';
+import { createHmac, randomUUID, timingSafeEqual } from 'crypto';
 
 dotenv.config();
 
 const app = express();
+app.post('/webhooks/para', express.raw({ type: 'application/json' }), handleParaWebhook);
 app.use(express.json());
 
 const PORT = Number(process.env.PORT ?? 4000);
 const PARA_API_KEY = process.env.PARA_API_KEY;
 const PARA_REST_BASE_URL = process.env.PARA_REST_BASE_URL ?? 'https://api.beta.getpara.com';
+const PARA_WEBHOOK_SECRET = process.env.PARA_WEBHOOK_SECRET;
 
 if (!PARA_API_KEY) {
   console.warn('PARA_API_KEY is not set. Requests to Para will fail until you add it to .env');
@@ -349,6 +351,120 @@ app.get('/rest/wallets/:walletId/bridge/operations/:operationId', async (req: Re
     handleError(res, error);
   }
 });
+
+type BankAccount = { id: string; status: string; bankName: string | null; accountNumberMask: string | null };
+
+type DirectBankBody = {
+  accountHolderName: string;
+  accountType: 'checking' | 'savings';
+  routingNumber: string;
+  accountNumber: string;
+  bankName: string;
+  rails: Array<'ach_credit' | 'same_day_ach_credit' | 'fednow_credit' | 'wire'>;
+};
+
+type BankAccountBody = ({ linkMethod: 'direct' } & DirectBankBody) | { linkMethod: 'plaid' };
+
+type RampOrderBody = {
+  direction: 'onramp' | 'offramp';
+  walletId: string;
+  amountUsd: string;
+  bankAccountId: string;
+  payoutRail?: DirectBankBody['rails'][number];
+};
+
+type RampOrder = { id: string; status: string; confirmationRevision: number };
+
+type RampTarget =
+  | { kind: 'bank_link'; bankAccountId: string }
+  | { kind: 'order_confirmation'; orderId: string; revision: number };
+
+app.post('/rest/ramps/brale/bank-accounts', async (req: Request<object, object, BankAccountBody>, res: Response) => {
+  try {
+    const result = await callPara<{ bankAccount: BankAccount }>('/v1/ramps/brale/bank-accounts', {
+      method: 'POST',
+      body: req.body,
+    });
+    res.status(201).json(result);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.post('/rest/ramps/brale/orders', async (req: Request<object, object, RampOrderBody>, res: Response) => {
+  const idempotencyKey = req.header('Idempotency-Key');
+  if (!idempotencyKey) {
+    return res.status(400).json({ error: 'Idempotency-Key header is required' });
+  }
+
+  try {
+    const order = await callPara<RampOrder>('/v1/ramps/brale/orders', {
+      method: 'POST',
+      body: { ...req.body, provider: 'BRALE' },
+      idempotencyKey,
+    });
+    res.status(201).json(order);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.get('/rest/ramps/brale/orders/:orderId', async (req: Request<{ orderId: string }>, res: Response) => {
+  try {
+    const order = await callPara<RampOrder>(`/v1/ramps/brale/orders/${encodeURIComponent(req.params.orderId)}`);
+    res.json(order);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+app.post(
+  '/rest/ramps/handoffs',
+  async (req: Request<object, object, { email: string; target: RampTarget }>, res: Response) => {
+    const { email, target } = req.body;
+    if (!email || !target) {
+      return res.status(400).json({ error: 'email and target are required' });
+    }
+
+    try {
+      const handoff = await callPara<{ id: string; url: string; expiresAt: string }>('/v1/portal-handoffs', {
+        method: 'POST',
+        body: { action: 'ramp', target, expectedIdentity: { type: 'EMAIL', email } },
+      });
+      res.status(201).json(handoff);
+    } catch (error) {
+      handleError(res, error);
+    }
+  },
+);
+
+function hasValidSignature(rawBody: string, timestamp: string, signatureHeader: string, secret: string): boolean {
+  const expected = Buffer.from(createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('base64'));
+  return signatureHeader.split(' ').some((entry) => {
+    const received = Buffer.from(entry.replace(/^v1,/, ''));
+    return received.length === expected.length && timingSafeEqual(received, expected);
+  });
+}
+
+function handleParaWebhook(req: Request, res: Response) {
+  const timestamp = req.header('webhook-timestamp');
+  const signature = req.header('webhook-signature');
+  const rawBody = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : '';
+  const isFresh = Math.abs(Date.now() / 1000 - Number(timestamp)) <= 300;
+
+  if (!PARA_WEBHOOK_SECRET || !timestamp || !signature || !isFresh) {
+    return res.status(401).json({ error: 'Unverified webhook' });
+  }
+  if (!hasValidSignature(rawBody, timestamp, signature, PARA_WEBHOOK_SECRET)) {
+    return res.status(401).json({ error: 'Unverified webhook' });
+  }
+
+  const event: { id: string; type: string; data: { orderId?: string } } = JSON.parse(rawBody);
+  if (['offramp.completed', 'offramp.cancelled', 'offramp.reversed'].includes(event.type)) {
+    console.log(`Order ${event.data.orderId}: ${event.type} (${event.id})`);
+  }
+  res.status(204).end();
+}
 
 app.listen(PORT, () => {
   console.log(`Para REST example listening on http://localhost:${PORT}`);

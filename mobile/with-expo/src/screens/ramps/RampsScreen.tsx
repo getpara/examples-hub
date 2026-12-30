@@ -7,6 +7,7 @@ import { useWalletList } from '@/para/wallets/useWalletList';
 import {
   rampApplePayHref,
   rampBankHref,
+  rampBankWithdrawHref,
   rampCardHref,
   rampPortalHref,
 } from '@/screens/ramps/rampRoutes';
@@ -81,6 +82,17 @@ export function RampsScreen() {
     }
   };
 
+  const openBankWithdraw = () => {
+    if (options.bankWithdrawAsset) {
+      router.push(
+        rampBankWithdrawHref({
+          assetImplementationId: options.bankWithdrawAsset.assetImplementationId,
+          amountUsd,
+        })
+      );
+    }
+  };
+
   const selectNetwork = (networkName: string) => {
     const onNetwork = options.assets.filter((candidate) => candidate.networkName === networkName);
     const sameSymbol = asset
@@ -134,6 +146,10 @@ export function RampsScreen() {
         }
       }}
       onBank={openBank}
+      showBankWithdraw={
+        options.bankWithdrawAsset !== null && (options.bankWithdrawInRange || routesDisabled)
+      }
+      onBankWithdraw={openBankWithdraw}
       onProviders={() => setMode('providers')}
       onWithdrawProviders={() => setMode('providers-sell')}
       reusableKycEnabled={options.reusableKycEnabled}

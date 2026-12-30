@@ -11,7 +11,9 @@ export type RampCatalog = {
 };
 
 export function useRampCatalog(): RampCatalog {
-  const catalog = useOnRampCatalog('', CATALOG_PAGE_SIZE);
+  const catalog = useOnRampCatalog('', CATALOG_PAGE_SIZE, {
+    includeHeadlessOfframps: true,
+  });
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = catalog;
   const hasMorePages = hasNextPage && !isFetchNextPageError;
 

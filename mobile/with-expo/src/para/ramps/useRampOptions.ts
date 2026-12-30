@@ -13,7 +13,13 @@ import {
 import { WALLET_CHAINS } from '@/lib/chains';
 import { errorMessage } from '@/lib/errors';
 import { toParaWalletType } from '@/para/networks';
-import { backsDirection, purchaseTypeOf, toRampAsset } from '@/para/ramps/catalog';
+import {
+  backsDirection,
+  isBraleBankSell,
+  purchaseTypeOf,
+  toRampAsset,
+  withBraleWithdrawalLimits,
+} from '@/para/ramps/catalog';
 import { toOnRampProvider } from '@/para/ramps/providers';
 import { useRampCatalog } from '@/para/ramps/useRampCatalog';
 import type {
@@ -50,6 +56,8 @@ export type RampOptions = {
   assets: RampAsset[];
   asset: RampAsset | null;
   bankAsset: RampAsset | null;
+  bankWithdrawAsset: RampAsset | null;
+  bankWithdrawInRange: boolean;
   offersApplePay: boolean;
   offersProviders: boolean;
   cardProviders: RampProviderOption[];
@@ -101,15 +109,17 @@ export function useRampOptions({
     items[0] ??
     null;
 
+  const normalizedItem = item ? withBraleWithdrawalLimits(item, direction) : null;
+
   const purchaseType = purchaseTypeOf(direction);
   const offered = deriveOnRampOptions(
-    item ?? undefined,
+    normalizedItem ?? undefined,
     undefined,
     purchaseType,
     ALL_PAYMENT_FLOWS
   );
   const inRange = deriveOnRampOptions(
-    item ?? undefined,
+    normalizedItem ?? undefined,
     amountUsd,
     purchaseType,
     ALL_PAYMENT_FLOWS
@@ -120,8 +130,8 @@ export function useRampOptions({
       ? findBankTransferImpl([item], { type: item.walletType, isExternal: false })
       : undefined;
 
-  const backing = item
-    ? item.providers.filter((support) => backsDirection(support, direction))
+  const backing = normalizedItem
+    ? normalizedItem.providers.filter((support) => backsDirection(support, direction))
     : [];
   const minimums = backing
     .map((support) => minimumAmount(support, direction))
@@ -130,6 +140,11 @@ export function useRampOptions({
   const servesAmount = backing.some((support) =>
     providerAmountInRange(amountUsd, support, purchaseType)
   );
+
+  const bankSells =
+    direction === 'sell' ? (normalizedItem?.providers.filter(isBraleBankSell) ?? []) : [];
+  const sellAsset =
+    normalizedItem && bankSells.length > 0 ? toRampAsset(normalizedItem, 'sell') : null;
 
   const configData = config.data;
   const loadError = config.error ?? catalog.error;
@@ -150,6 +165,10 @@ export function useRampOptions({
     assets: items.map((candidate) => toRampAsset(candidate, direction)),
     asset: item ? toRampAsset(item, direction) : null,
     bankAsset: bankItem ? toRampAsset(bankItem, 'buy') : null,
+    bankWithdrawAsset: sellAsset?.chain ? sellAsset : null,
+    bankWithdrawInRange: bankSells.some((support) =>
+      providerAmountInRange(amountUsd, support, purchaseType)
+    ),
     offersApplePay:
       Platform.OS === 'ios' &&
       (configData?.inlineApplePayProviders ?? []).some((provider) => provider === 'CDP') &&

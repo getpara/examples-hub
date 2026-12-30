@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Para Expo Example",
+    "name": "Para Expo",
     "slug": "para-expo-example",
     "version": "1.0.0",
     "scheme": "para-expo-example",
@@ -27,7 +27,7 @@
       "package": "com.getpara.expoexample",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#161514"
       }
     }
   }
