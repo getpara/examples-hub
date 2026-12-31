@@ -18,6 +18,10 @@ export function rampBankHref(params: RampCheckoutParams) {
   return { pathname: '/ramps/bank' as const, params };
 }
 
+export function rampBankWithdrawHref(params: RampCheckoutParams) {
+  return { pathname: '/ramps/bank-withdraw' as const, params };
+}
+
 export function rampApplePayHref(params: RampCheckoutParams) {
   return { pathname: '/ramps/apple-pay' as const, params };
 }

@@ -201,11 +201,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@getpara/rest-sdk@npm:3.34.0":
-  version: 3.34.0
-  resolution: "@getpara/rest-sdk@npm:3.34.0"
+"@getpara/rest-sdk@npm:3.35.0":
+  version: 3.35.0
+  resolution: "@getpara/rest-sdk@npm:3.35.0"
   dependencies:
-    "@getpara/shared": "npm:^1.47.0"
+    "@getpara/shared": "npm:^1.50.0"
   peerDependencies:
     "@solana/addresses": ^2.2.1
     "@solana/keys": ^2.2.1
@@ -226,16 +226,16 @@ __metadata:
       optional: true
     viem:
       optional: true
-  checksum: 10c0/8a55689ace15018cf3552782d1c279ccc577c1991dc0a38d011d3a2157db58113885420f5d80ffeaee5e7217accdd399d49c9a8a808fab7dc71ee7e8dff55759
+  checksum: 10c0/efd3322a2a2555e4b69c25f2d4c3c3d3c42cf912a5e6c2efd8ce2888e16326fbd997daedaed1a5e72e99528ac2f8c0b9d8ca1afa9cb815b9c70549e48ee14547
   languageName: node
   linkType: hard
 
-"@getpara/shared@npm:^1.47.0":
-  version: 1.47.0
-  resolution: "@getpara/shared@npm:1.47.0"
+"@getpara/shared@npm:^1.50.0":
+  version: 1.50.0
+  resolution: "@getpara/shared@npm:1.50.0"
   dependencies:
     zod: "npm:^4.6.7"
-  checksum: 10c0/2fcd14e1683945352f2b59537bf5a34f882bb350729f0ddd1605fc9dc95eb8cd97ed514512f2b9b580fe47dcf039840ebf821464574e5b81dd8f9066a49bf30e
+  checksum: 10c0/4f908ee2e9c5a1f3ed4c8a18983e75b4c888225171497d44d7f7e461caa0b5346a099b84c48f298e9f7e8d62c5a5e8be4eb169c2625759251a26d696415051a8
   languageName: node
   linkType: hard
 
@@ -889,7 +889,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "rest-with-typed-sdk@workspace:."
   dependencies:
-    "@getpara/rest-sdk": "npm:3.34.0"
+    "@getpara/rest-sdk": "npm:3.35.0"
     "@solana/addresses": "npm:^2.2.1"
     "@solana/keys": "npm:^2.2.1"
     "@solana/signers": "npm:^2.2.1"

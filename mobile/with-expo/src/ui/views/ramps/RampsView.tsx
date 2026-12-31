@@ -76,6 +76,8 @@ export type RampsViewProps = {
   showProviders: boolean;
   onApplePay: () => void;
   onBank: () => void;
+  showBankWithdraw: boolean;
+  onBankWithdraw: () => void;
   onProviders: () => void;
   onWithdrawProviders: () => void;
   reusableKycEnabled: boolean;
@@ -115,6 +117,17 @@ export function RampsView(props: RampsViewProps) {
           subtitle: 'Native review and Plaid Link',
           testID: rampTestId('ramp-provider', 'BRALE'),
           onPress: props.onBank,
+        },
+      ]
+    : [];
+  const bankSellRows: RampRouteRow[] = props.showBankWithdraw
+    ? [
+        {
+          id: 'BRALE',
+          title: 'Withdraw to bank (Brale)',
+          subtitle: 'Instant FedNow, ACH, or wire',
+          testID: rampTestId('ramp-provider', 'BRALE'),
+          onPress: props.onBankWithdraw,
         },
       ]
     : [];
@@ -168,27 +181,30 @@ export function RampsView(props: RampsViewProps) {
         scroll
         flush>
         <View style={styles.groups}>
-          <View style={styles.group}>
-            <GroupHeading
-              label={
-                asset ? `Withdraw ${formatUsd(props.amountUsd)} in ${asset.symbol}` : 'Withdraw'
-              }
-            />
-            {sellRows.map((row, index) => (
-              <PressableRow
-                key={row.id}
-                title={row.title}
-                subtitle={row.subtitle}
-                trailingIcon="caret-right"
-                group={rowGroup(index, sellRows.length)}
-                compact
-                plain
-                onPress={row.onPress}
-                testID={row.testID}
+          <ProviderGroup heading="Bank" rows={bankSellRows} />
+          {sellRows.length > 0 ? (
+            <View style={styles.group}>
+              <GroupHeading
+                label={
+                  asset ? `Withdraw ${formatUsd(props.amountUsd)} in ${asset.symbol}` : 'Withdraw'
+                }
               />
-            ))}
-          </View>
-          {sellRows.length === 0 ? (
+              {sellRows.map((row, index) => (
+                <PressableRow
+                  key={row.id}
+                  title={row.title}
+                  subtitle={row.subtitle}
+                  trailingIcon="caret-right"
+                  group={rowGroup(index, sellRows.length)}
+                  compact
+                  plain
+                  onPress={row.onPress}
+                  testID={row.testID}
+                />
+              ))}
+            </View>
+          ) : null}
+          {bankSellRows.length + sellRows.length === 0 ? (
             <NoRoutesNotice />
           ) : (
             <View style={styles.inset}>
@@ -333,10 +349,26 @@ export function RampsView(props: RampsViewProps) {
               </View>
             ) : (
               <View style={styles.actions}>
-                <AuthorizationText text="Confirm the sale in Para Portal, then sign the crypto deposit in this app." />
+                <AuthorizationText
+                  text={
+                    props.showBankWithdraw
+                      ? 'Withdraw directly to a U.S. bank with Brale, or choose a hosted provider in Para Portal.'
+                      : 'Confirm the sale in Para Portal, then sign the crypto deposit in this app.'
+                  }
+                />
+                {props.showBankWithdraw ? (
+                  <Button
+                    label="Withdraw to bank (Brale)"
+                    variant="primary"
+                    size="lg"
+                    disabled={props.routesDisabled}
+                    onPress={props.onBankWithdraw}
+                    testID="bank-withdraw-button"
+                  />
+                ) : null}
                 <Button
                   label="Choose withdraw provider"
-                  variant="primary"
+                  variant={props.showBankWithdraw ? 'outline' : 'primary'}
                   size="lg"
                   disabled={props.routesDisabled}
                   onPress={props.onWithdrawProviders}

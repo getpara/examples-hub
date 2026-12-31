@@ -7,6 +7,7 @@ import { StatusLine } from '@/ui/components/StatusLine';
 import { SuccessState } from '@/ui/components/SuccessState';
 import { SummaryList } from '@/ui/components/SummaryList';
 import { Button } from '@/ui/primitives/Button';
+import { InlineAlert } from '@/ui/primitives/InlineAlert';
 import { Input } from '@/ui/primitives/Input';
 import { space } from '@/ui/tokens';
 import { AuthorizationText } from '@/ui/views/ramps/AuthorizationText';
@@ -19,8 +20,12 @@ export type BankReviewMode = 'first' | 'saved' | 'reconnect';
 
 export type RampBankViewProps = {
   onBack: () => void;
+  onHardwareBack?: () => void;
   phase: 'loading' | 'review' | 'submitted' | 'failed';
   reviewMode: BankReviewMode;
+  plaidLinkMode: 'create' | 'update' | null;
+  balanceCheck: 'sufficient' | 'insufficient' | 'unknown' | null;
+  testMode: boolean;
   isLinking: boolean;
   isSubmitting: boolean;
   amountUsd: number;
@@ -64,20 +69,32 @@ const REVIEW_COPY: Record<BankReviewMode, { title: string; lede: string }> = {
 export function RampBankView(props: RampBankViewProps) {
   const { phase: stage, reviewMode, isLinking, isSubmitting } = props;
   const isBusy = isLinking || isSubmitting;
+  const isUpdateReconnect = reviewMode === 'reconnect' && props.plaidLinkMode === 'update';
+  const collectsOwnership = reviewMode !== 'saved' && !isUpdateReconnect;
+  const showsSavedBank = reviewMode === 'saved' || isUpdateReconnect;
   const debitAmount = formatUsd(props.amountUsd);
   const receive = props.symbol ? `${props.symbol} · ${props.network}` : '';
+  const reviewReceive = props.testMode ? 'SBC (testnet)' : receive;
+  const submittedReceive = props.testMode ? 'SBC (testnet)' : receive;
   const destination = props.walletAddress ? `${props.walletAddress} · ${props.network}` : '';
   const bankAccount = props.savedBankLabel ?? 'Saved bank account';
   const legalNameError = props.isIdentityMismatch
     ? "Your bank account wasn't linked. Check that your name, email, and phone match what your bank has."
     : props.legalNameError;
   const submittedBank = props.debitBankLabel ?? props.savedBankLabel ?? 'your bank';
+  const submittedMessage = props.testMode
+    ? `Simulated debit of ${debitAmount} from ${submittedBank}. Test SBC arrives on a testnet once the simulated debit clears.`
+    : `Debiting ${debitAmount} from ${submittedBank}. ${props.symbol || 'Funds'} arrive once the bank debit clears.`;
   const failureMessage =
     checkoutErrorMessage(props.missing, props.error) ??
     "Plaid Link couldn't open, so no debit was submitted. Try again in a moment.";
 
   return (
-    <Screen testID="ramp-bank-screen" nav={{ title: 'Bank transfer', onBack: props.onBack }} scroll>
+    <Screen
+      testID="ramp-bank-screen"
+      nav={{ title: 'Bank transfer', onBack: props.onBack }}
+      onHardwareBack={props.onHardwareBack}
+      scroll>
       <RampBody fill>
         {stage === 'loading' ? (
           <OperationProgress
@@ -93,20 +110,42 @@ export function RampBankView(props: RampBankViewProps) {
             <SummaryList
               accessibilityLabel="Bank transfer review"
               rows={
-                reviewMode === 'saved'
+                showsSavedBank
                   ? [
                       { label: 'Bank account', value: bankAccount },
                       { label: 'Debit amount', value: `${debitAmount} USD`, role: 'data' },
-                      { label: 'You receive', value: receive },
+                      { label: 'You receive', value: reviewReceive },
+                      { label: 'Arrives', value: '1–3 business days' },
                     ]
                   : [
                       { label: 'Debit amount', value: `${debitAmount} USD`, role: 'data' },
-                      { label: 'You receive', value: receive },
+                      { label: 'You receive', value: reviewReceive },
                       { label: 'Destination', value: destination },
+                      { label: 'Arrives', value: '1–3 business days' },
                     ]
               }
             />
-            {reviewMode !== 'saved' ? (
+            {props.testMode ? (
+              <InlineAlert
+                tone="warning"
+                title="Test mode"
+                message={
+                  reviewMode === 'saved'
+                    ? "Your bank won't be charged. You'll receive test SBC on a testnet."
+                    : "Your bank won't be charged. You'll still link it in Plaid, and receive test SBC on a testnet."
+                }
+                testID="bank-test-mode-alert"
+              />
+            ) : null}
+            {props.balanceCheck === 'insufficient' ? (
+              <InlineAlert
+                tone="warning"
+                title="Low bank balance"
+                message="Your linked bank account may not have enough funds to cover this transfer. You can still continue."
+                testID="bank-low-balance-alert"
+              />
+            ) : null}
+            {collectsOwnership ? (
               <>
                 <Input
                   label="Legal name"
@@ -153,33 +192,33 @@ export function RampBankView(props: RampBankViewProps) {
               </>
             ) : null}
             {props.authorizationText ? (
-              <AuthorizationText text={props.authorizationText} />
+              <AuthorizationText text={props.authorizationText} testID="bank-authorization-text" />
             ) : (
               <StatusLine label="Loading authorization text" />
             )}
             <View style={styles.actions}>
               {reviewMode === 'saved' ? (
-                <>
-                  <Button
-                    label={`Confirm ${debitAmount} transfer`}
-                    variant="primary"
-                    size="lg"
-                    loading={isBusy}
-                    loadingLabel="Submitting transfer"
-                    disabled={!props.authorizationText}
-                    onPress={props.onContinue}
-                    testID="confirm-transfer-button"
-                  />
-                  <Button
-                    label="Link a different bank"
-                    variant="link"
-                    disabled={isBusy}
-                    onPress={props.onLinkDifferentBank}
-                  />
-                </>
+                <Button
+                  label={`Confirm ${debitAmount} transfer`}
+                  variant="primary"
+                  size="lg"
+                  loading={isBusy}
+                  loadingLabel="Submitting transfer"
+                  disabled={!props.authorizationText}
+                  onPress={props.onContinue}
+                  testID="confirm-transfer-button"
+                />
               ) : (
                 <Button
-                  label={props.isIdentityMismatch ? 'Link bank again' : 'Continue to link bank'}
+                  label={
+                    isUpdateReconnect
+                      ? 'Reconnect bank & pay'
+                      : props.isIdentityMismatch
+                        ? 'Link bank again'
+                        : reviewMode === 'reconnect'
+                          ? 'Reconnect bank & pay'
+                          : 'Link bank & pay'
+                  }
                   variant="primary"
                   size="lg"
                   loading={isBusy}
@@ -189,6 +228,15 @@ export function RampBankView(props: RampBankViewProps) {
                   testID="link-bank-button"
                 />
               )}
+              {showsSavedBank ? (
+                <Button
+                  label="Link a different bank"
+                  variant="link"
+                  disabled={isBusy}
+                  onPress={props.onLinkDifferentBank}
+                  testID="link-different-bank-button"
+                />
+              ) : null}
             </View>
           </>
         ) : null}
@@ -200,13 +248,21 @@ export function RampBankView(props: RampBankViewProps) {
                 size="compact"
                 status="Submitted"
                 title="Transfer submitted"
-                message={`Debiting ${debitAmount} from ${submittedBank}. ${props.symbol || 'Funds'} arrive once the bank debit clears.`}
+                message={submittedMessage}
               />
+              {props.testMode ? (
+                <InlineAlert
+                  tone="warning"
+                  title="Test mode"
+                  message="Your bank wasn't charged. Test SBC arrives on a testnet once the simulated debit clears."
+                  testID="bank-test-mode-alert"
+                />
+              ) : null}
               <SummaryList
                 accessibilityLabel="Submitted bank transfer"
                 rows={[
                   { label: 'Debit amount', value: `${debitAmount} USD`, role: 'data' },
-                  { label: 'You receive', value: receive },
+                  { label: 'You receive', value: submittedReceive },
                   { label: 'Bank account', value: submittedBank },
                   { label: 'Settlement', value: '1 to 3 business days' },
                 ]}

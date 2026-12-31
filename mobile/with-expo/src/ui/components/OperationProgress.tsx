@@ -16,7 +16,7 @@ import { colors, motion, radius, shadow, size, space, stroke } from '@/ui/tokens
 
 export type OperationStep = {
   label: string;
-  state: 'done' | 'active' | 'next';
+  state: 'done' | 'active' | 'next' | 'failed';
 };
 
 export type OperationProgressProps = {
@@ -32,6 +32,7 @@ const STEP_META: Record<OperationStep['state'], string> = {
   done: 'DONE',
   active: 'NOW',
   next: 'NEXT',
+  failed: 'FAILED',
 };
 
 function ActivePulse() {
@@ -126,11 +127,14 @@ export function OperationProgress({
                   styles.marker,
                   step.state === 'done' ? styles.markerDone : null,
                   step.state === 'active' ? styles.markerActive : null,
+                  step.state === 'failed' ? styles.markerFailed : null,
                 ]}>
                 {step.state === 'done' ? (
                   <Icon name="check" size={12} color="onPrimary" />
                 ) : step.state === 'active' ? (
                   <ActivePulse />
+                ) : step.state === 'failed' ? (
+                  <Icon name="x" size={12} color="onDestructive" />
                 ) : null}
               </View>
               <View style={styles.stepLabel}>
@@ -147,7 +151,9 @@ export function OperationProgress({
                     ? 'success'
                     : step.state === 'active'
                       ? 'foreground'
-                      : 'muted'
+                      : step.state === 'failed'
+                        ? 'destructive'
+                        : 'muted'
                 }>
                 {STEP_META[step.state]}
               </Text>
@@ -243,6 +249,10 @@ const styles = StyleSheet.create({
   markerActive: {
     borderColor: colors.accent,
     backgroundColor: colors.surface,
+  },
+  markerFailed: {
+    borderColor: colors.destructive,
+    backgroundColor: colors.destructive,
   },
   pulse: {
     width: 7,

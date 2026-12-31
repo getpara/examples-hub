@@ -1,19 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { create, open, usePlaidEmitter } from 'react-native-plaid-link-sdk';
 import {
   BRALE_IDENTITY_MISMATCH_ERROR,
   openBralePlaidLink,
-  useBraleAchCheckout,
+  resolveOnRampTestMode,
+  useBraleAchCheckoutSessionWithClient,
+  useClient,
   type BraleAchCheckoutStep,
   type BraleAchReviewMode,
   type PlaidLinkEvent,
 } from '@getpara/react-native-wallet';
+import { PARA_ENVIRONMENT } from '@/para/config';
 
 type BankCheckoutParams = {
   walletId: string | null;
   assetImplementationId: string;
   amountUsd: string;
+  linkNewBank?: boolean;
 };
 
 export type BankCheckoutPhase = 'loading' | 'review' | 'submitted' | 'failed';
@@ -24,6 +28,7 @@ export type BankCheckout = {
   phase: BankCheckoutPhase;
   isLinking: boolean;
   isSubmitting: boolean;
+  isNavigationBlocked: boolean;
   reviewMode: BankReviewMode;
   error: string | null;
   authorizationText: string | null;
@@ -36,12 +41,14 @@ export type BankCheckout = {
   phone: string;
   phoneError: string | null;
   isIdentityMismatch: boolean;
+  plaidLinkMode: 'create' | 'update' | null;
+  balanceCheck: 'sufficient' | 'insufficient' | 'unknown' | null;
+  testMode: boolean;
   setLegalName: (legalName: string) => void;
   setEmail: (email: string) => void;
   setPhone: (phone: string) => void;
   confirm: () => void;
   retry: () => void;
-  linkDifferentBank: () => void;
 };
 
 const PHASES: Record<BraleAchCheckoutStep, BankCheckoutPhase> = {
@@ -64,16 +71,22 @@ export function useBankCheckout({
   walletId,
   assetImplementationId,
   amountUsd,
+  linkNewBank,
 }: BankCheckoutParams): BankCheckout {
-  const [linkNewBank, setLinkNewBank] = useState(false);
-  const checkout = useBraleAchCheckout({
-    walletId: walletId ?? undefined,
-    assetImplementationId,
-    amountUsd,
-    linkNewBank,
-    platform: Platform.OS === 'ios' ? 'ios' : 'android',
-  });
-  const { start, plaidLinkToken, completeBankLink, exitBankLink } = checkout;
+  const para = useClient();
+  const checkout = useBraleAchCheckoutSessionWithClient(
+    {
+      walletId: walletId ?? undefined,
+      assetImplementationId,
+      amountUsd,
+      linkNewBank,
+      platform: Platform.OS === 'ios' ? 'ios' : 'android',
+    },
+    para,
+    undefined,
+    { requireOwnershipDetails: true, surface: 'PARTNER_MOBILE' }
+  );
+  const { start, plaidLinkToken, plaidLinkMode, completeBankLink, exitBankLink } = checkout;
 
   const plaidEventRef = useRef<((event: PlaidLinkEvent) => void) | null>(null);
   usePlaidEmitter((event) => plaidEventRef.current?.(event));
@@ -87,35 +100,59 @@ export function useBankCheckout({
     void start();
   }, [walletId, start]);
 
-  const relinkStartedRef = useRef(false);
-  useEffect(() => {
-    if (!linkNewBank || relinkStartedRef.current) {
-      return;
-    }
-    relinkStartedRef.current = true;
-    void start();
-  }, [linkNewBank, start]);
+  const callbacksRef = useRef({ completeBankLink, exitBankLink, plaidLinkMode });
+  callbacksRef.current = { completeBankLink, exitBankLink, plaidLinkMode };
 
+  const openedTokenRef = useRef<string | null>(null);
+  const activeLinkGenerationRef = useRef(0);
   useEffect(() => {
     if (!plaidLinkToken) {
+      activeLinkGenerationRef.current += 1;
       plaidEventRef.current = null;
+      openedTokenRef.current = null;
       return;
     }
+    if (openedTokenRef.current === plaidLinkToken) {
+      return;
+    }
+    openedTokenRef.current = plaidLinkToken;
+    const generation = activeLinkGenerationRef.current + 1;
+    activeLinkGenerationRef.current = generation;
     plaidEventRef.current = openBralePlaidLink({
       plaidLinkToken,
+      plaidLinkMode: callbacksRef.current.plaidLinkMode,
       plaidSdk: { create, open },
-      completeBankLink,
-      exitBankLink,
+      completeBankLink: (token, bank) => {
+        if (activeLinkGenerationRef.current !== generation) {
+          return;
+        }
+        activeLinkGenerationRef.current += 1;
+        return callbacksRef.current.completeBankLink(token, bank);
+      },
+      exitBankLink: (message, mismatch) => {
+        if (activeLinkGenerationRef.current !== generation) {
+          return;
+        }
+        activeLinkGenerationRef.current += 1;
+        callbacksRef.current.exitBankLink(message, mismatch);
+      },
     });
-    return () => {
+  }, [plaidLinkToken]);
+
+  useEffect(
+    () => () => {
+      activeLinkGenerationRef.current += 1;
       plaidEventRef.current = null;
-    };
-  }, [plaidLinkToken, completeBankLink, exitBankLink]);
+    },
+    []
+  );
 
   return {
     phase: PHASES[checkout.step],
     isLinking: checkout.step === 'LINKING',
     isSubmitting: checkout.step === 'SUBMITTING',
+    isNavigationBlocked:
+      checkout.step === 'STARTING' || checkout.step === 'LINKING' || checkout.step === 'SUBMITTING',
     reviewMode: REVIEW_MODES[checkout.reviewMode],
     error: checkout.error,
     authorizationText: checkout.authorizationText,
@@ -128,13 +165,17 @@ export function useBankCheckout({
     phone: checkout.phone,
     phoneError: checkout.phoneError,
     isIdentityMismatch: checkout.legalNameError === BRALE_IDENTITY_MISMATCH_ERROR,
+    plaidLinkMode,
+    balanceCheck: checkout.balanceCheck,
+    testMode: resolveOnRampTestMode(PARA_ENVIRONMENT),
     setLegalName: checkout.setLegalName,
     setEmail: checkout.setEmail,
     setPhone: checkout.setPhone,
-    confirm: checkout.confirm,
+    confirm: () => {
+      checkout.confirm(checkout.authorizationText ?? undefined);
+    },
     retry: () => {
       void checkout.retry();
     },
-    linkDifferentBank: () => setLinkNewBank(true),
   };
 }

@@ -101,7 +101,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - para-react-native-wallet (3.33.0):
+  - para-react-native-wallet (3.34.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2645,7 +2645,7 @@ SPEC CHECKSUMS:
   MeldReactNative: 50e853fd9f34e5f4c79a342c21259d13e03b7392
   MeldSDK: 716fe79632b4e154f27b84584c387f672912d6ba
   NitroModules: 2eeca4b43c7432c1b4aac71c033e08c05079bf8f
-  para-react-native-wallet: e9516bf4569bf10381c8c770946028d9df3a4ebe
+  para-react-native-wallet: 6f1a10145172b854a46f40cb053a683f23238079
   Primer3DS: 33e1b308853e0001a5df8c942ed52e3a9583fc16
   PrimerBDCCore: df0d137681a077b29bbc14c636f69644d8cd8053
   PrimerBDCEngine: a59f9a405bf6ef018f8a286a8c25f9d2d6c19b3d
@@ -2656,7 +2656,7 @@ SPEC CHECKSUMS:
   PrimerSDK: 501b9ca72958ed6ecfe595fb0270dfaf10c4685c
   PrimerStepResolver: 577c50ea73dec6c81230f3949e458972057e0599
   PrimerUI: 02f81715ef703015bb3c3191316b560d3db88f35
-  QuickCrypto: 259bc9b19f353f570ed468190dcff356bd83ad40
+  QuickCrypto: 2111afc8af5a3d65b2c0da70144c3ea2889ed2e8
   RCTDeprecation: 943572d4be82d480a48f4884f670135ae30bf990
   RCTRequired: 8f3cfc90cc25cf6e420ddb3e7caaaabc57df6043
   RCTTypeSafety: 16a4144ca3f959583ab019b57d5633df10b5e97c
@@ -2746,6 +2746,6 @@ SPEC CHECKSUMS:
   StripeUICore: 9e2582b98669b7e6e2d39bcada4667dc79e8223e
   Yoga: 5934998fbeaef7845dbf698f698518695ab4cd1a
 
-PODFILE CHECKSUM: e316d920a2ad89b4f3dbcd00d7300f7a8ed65a6d
+PODFILE CHECKSUM: b8a6504e723ae3ca86eefc6522b2ee207ffd5d8f
 
 COCOAPODS: 1.17.0
